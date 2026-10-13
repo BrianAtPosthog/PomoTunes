@@ -93,13 +93,17 @@ final class WebPlayer: NSObject, WKNavigationDelegate, WKUIDelegate {
               var titleEl = document.querySelector('.title.ytmusic-player-bar');
               var title = titleEl ? titleEl.textContent.trim() : '';
               var bar = document.querySelector('#play-pause-button');
-              if (!v) {
-                if (want) {
-                  var pagePlay = document.querySelector('ytmusic-play-button-renderer');
-                  if (pagePlay) { pagePlay.click(); return 'started-page|' + title; }
-                  if (bar) { bar.click(); return 'started-bar|' + title; }
-                }
-                return 'no-video|' + title;
+              // On playlist/album pages nothing is queued until the page's own Play button is
+              // pressed: the <video> exists but has no source, and play() on it does nothing.
+              var loaded = !!(v && v.currentSrc);
+              if (!loaded) {
+                if (!want) return 'idle|' + title;
+                var pagePlay = document.querySelector('ytmusic-play-button-renderer')
+                  || Array.prototype.find.call(document.querySelectorAll('ytmusic-responsive-header-renderer button, ytmusic-detail-header-renderer button'),
+                       function (b) { return /^play/i.test(b.getAttribute('aria-label') || b.textContent.trim()); });
+                if (pagePlay) { pagePlay.click(); return 'started-page|' + title; }
+                if (bar) { bar.click(); return 'started-bar|' + title; }
+                return 'nothing-to-play|' + title;
               }
               if (want) {
                 if (v.paused) {
