@@ -5,7 +5,8 @@ import WidgetKit
 /// Developer conveniences driven by environment variables, used to exercise the app from a
 /// terminal without clicking through the menu bar:
 ///
-///   POMOTUNES_AUTOSTART="focusSec,breakSec,count[,url]"  start a session immediately
+///   POMOTUNES_AUTOSTART="focusSec,breakSec,count[,focusURL[,breakURL]]"  start a session immediately
+///   POMOTUNES_PAUSE_AT=seconds                            pause 5s into that, resume 5s later
 ///   POMOTUNES_SNAPSHOT_DIR=/some/dir                      render the main views to PNGs
 ///   POMOTUNES_EXIT_AFTER=seconds                          quit after N seconds
 ///
@@ -26,14 +27,19 @@ enum DebugHooks {
     }
 
     @MainActor private static func autostart(engine: PomodoroEngine, spec: String) {
-        let parts = spec.split(separator: ",", maxSplits: 3).map(String.init)
+        let parts = spec.split(separator: ",", maxSplits: 4).map(String.init)
         guard parts.count >= 3, let f = Int(parts[0]), let b = Int(parts[1]), let n = Int(parts[2]) else {
             print("[debug] bad POMOTUNES_AUTOSTART spec"); return
         }
         engine.debugDurations = (f, b)
         engine.config.pomodoroCount = n
-        if parts.count == 4, let pick = engine.library.add(parts[3]) {
-            engine.config.focusPickID = pick.id
+        engine.config.focusPickID = nil
+        engine.config.breakPickID = nil
+        if parts.count >= 4, let pick = engine.library.add(parts[3]) { engine.config.focusPickID = pick.id }
+        if parts.count >= 5, let pick = engine.library.add(parts[4]) { engine.config.breakPickID = pick.id }
+        if let at = Double(ProcessInfo.processInfo.environment["POMOTUNES_PAUSE_AT"] ?? "") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + at) { engine.pause() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + at + 5) { engine.resume() }
         }
         engine.onPhaseChange = { state in
             print("[debug] state phase=\(state.phase.rawValue) running=\(state.isRunning) remaining=\(state.remaining()) pomodoro=\(state.currentPomodoro)/\(state.totalPomodoros) group=\(AppGroup.identifier ?? "none")")
@@ -43,7 +49,7 @@ enum DebugHooks {
         // Periodically report music state so playback can be verified from the log.
         Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
             MainActor.assumeIsolated {
-                print("[debug] t=\(formatClock(engine.remainingSeconds)) phase=\(engine.state.phase.rawValue) music=\(engine.music.status) ♪ \(engine.music.nowPlaying)")
+                print("[debug] t=\(formatClock(engine.remainingSeconds)) phase=\(engine.state.phase.rawValue) running=\(engine.state.isRunning) music=\(engine.music.status) ♪ \(engine.music.nowPlaying)")
             }
         }
     }
