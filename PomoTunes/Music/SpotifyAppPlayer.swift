@@ -29,6 +29,9 @@ final class SpotifyAppPlayer: MusicPlayer {
     /// Set once we've told Spotify to play our URI, so a later "paused" means resume, not restart.
     private var started = false
     private var pausedTrackID: String?
+    /// The track Spotify actually played for our URI (it may substitute a regional variant with a
+    /// different ID), so looping compares against what Spotify chose, not the link.
+    private var ownTrackID: String?
     private var launchRequested = false
     private var inFlight = false
     private let queue = DispatchQueue(label: "PomoTunes.SpotifyAppPlayer", qos: .userInitiated)
@@ -40,6 +43,7 @@ final class SpotifyAppPlayer: MusicPlayer {
             uri = Self.uri(for: newPick.url)
             started = false
             pausedTrackID = nil
+            ownTrackID = nil
             nowPlaying = ""
         }
         launchIfNeeded()
@@ -65,7 +69,7 @@ final class SpotifyAppPlayer: MusicPlayer {
         guard app.isFinishedLaunching else { lastStatus = "launching"; return }
 
         let input = StepInput(uri: uri, want: desiredPlaying, isSingle: pick?.isSingleTrack ?? true,
-                              loop: loopSingleTrack, started: started, pausedTrackID: pausedTrackID)
+                              loop: loopSingleTrack, started: started, pausedTrackID: pausedTrackID, ownTrackID: ownTrackID)
         inFlight = true
         if lastStatus == "idle" { lastStatus = "asking-permission" }   // first call may wait on the consent dialog
         queue.async {
@@ -77,6 +81,7 @@ final class SpotifyAppPlayer: MusicPlayer {
                     self.nowPlaying = result.nowPlaying
                     self.started = result.started
                     self.pausedTrackID = result.pausedTrackID
+                    self.ownTrackID = result.ownTrackID
                 }
             }
         }
@@ -97,10 +102,10 @@ final class SpotifyAppPlayer: MusicPlayer {
 
     private struct StepInput {
         var uri: String; var want: Bool; var isSingle: Bool; var loop: Bool
-        var started: Bool; var pausedTrackID: String?
+        var started: Bool; var pausedTrackID: String?; var ownTrackID: String?
     }
     private struct StepResult {
-        var status: String; var nowPlaying: String; var started: Bool; var pausedTrackID: String?
+        var status: String; var nowPlaying: String; var started: Bool; var pausedTrackID: String?; var ownTrackID: String?
     }
     private struct Info { var state: String; var repeating: Bool; var trackID: String; var name: String; var artist: String }
 
@@ -109,17 +114,22 @@ final class SpotifyAppPlayer: MusicPlayer {
         var status = ""
         var started = i.started
         var pausedTrackID = i.pausedTrackID
+        var ownTrackID = i.ownTrackID
         guard let info = query(status: &status) else {
-            return StepResult(status: status, nowPlaying: "", started: started, pausedTrackID: pausedTrackID)
+            return StepResult(status: status, nowPlaying: "", started: started, pausedTrackID: pausedTrackID, ownTrackID: ownTrackID)
         }
         let nowPlaying = info.name.isEmpty ? "" : (info.artist.isEmpty ? info.name : "\(info.name) · \(info.artist)")
         let trackID = info.trackID
 
         if i.want {
             if info.state == "playing" {
-                if i.isSingle, i.loop, trackID != i.uri {
+                if started, ownTrackID == nil, !trackID.isEmpty {
+                    ownTrackID = trackID   // whatever Spotify chose for our link is "our" track
+                }
+                if i.isSingle, i.loop, let own = ownTrackID, trackID != own {
                     // Spotify moved on to something else (autoplay); bring our track back.
                     run("tell application \"Spotify\" to play track \"\(i.uri)\"", status: &status)
+                    ownTrackID = nil
                     if status.isEmpty { status = "requeue" }
                 } else if !i.isSingle, !info.repeating {
                     run("tell application \"Spotify\" to set repeating to true", status: &status)
@@ -128,12 +138,13 @@ final class SpotifyAppPlayer: MusicPlayer {
                     status = "playing"
                 }
             } else {
-                let canResume = started && (trackID == pausedTrackID || (i.isSingle && trackID == i.uri))
+                let canResume = started && (trackID == pausedTrackID || (i.isSingle && trackID == ownTrackID))
                 if canResume {
                     run("tell application \"Spotify\" to play", status: &status)
                 } else {
                     run("tell application \"Spotify\" to play track \"\(i.uri)\"", status: &status)
                     started = true
+                    ownTrackID = nil
                 }
                 if status.isEmpty { status = "play" }
             }
@@ -146,7 +157,7 @@ final class SpotifyAppPlayer: MusicPlayer {
                 status = "paused"
             }
         }
-        return StepResult(status: status, nowPlaying: nowPlaying, started: started, pausedTrackID: pausedTrackID)
+        return StepResult(status: status, nowPlaying: nowPlaying, started: started, pausedTrackID: pausedTrackID, ownTrackID: ownTrackID)
     }
 
     nonisolated private static func query(status: inout String) -> Info? {
