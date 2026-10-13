@@ -2,12 +2,14 @@ import AppKit
 import Foundation
 import Observation
 
-/// Owns the two web players (focus music and break music) and maps timer phases onto them.
+/// Owns the players (focus music and break music) and maps timer phases onto them.
 /// Players are created lazily and never torn down, so the web view is independent of the popover.
 @MainActor @Observable
 final class MusicController {
-    @ObservationIgnored private var focusPlayer: WebPlayer?
-    @ObservationIgnored private var breakPlayer: WebPlayer?
+    @ObservationIgnored private var webPlayers: [Phase: WebPlayer] = [:]
+    @ObservationIgnored private var spotifyPlayers: [Phase: SpotifyAppPlayer] = [:]
+    @ObservationIgnored private var focusPlayer: (any MusicPlayer)?
+    @ObservationIgnored private var breakPlayer: (any MusicPlayer)?
     @ObservationIgnored private var reconcileTimer: Timer?
 
     private(set) var currentPhase: Phase = .idle
@@ -24,15 +26,21 @@ final class MusicController {
     func prepare(focus: MusicPick?, breakPick: MusicPick?, loopSingleTrack: Bool) {
         focusPick = focus
         self.breakPick = breakPick
+        // Quiet anything left over from a previous session before wiring up the new picks.
+        for p in allPlayers { p.desiredPlaying = false; p.reconcile() }
+        focusPlayer = nil
+        breakPlayer = nil
         if let focus {
-            let p = player(for: .focus)
+            let p = player(for: .focus, provider: focus.provider)
             p.loopSingleTrack = loopSingleTrack
             p.load(focus)
+            focusPlayer = p
         }
         if let breakPick {
-            let p = player(for: .shortBreak)
+            let p = player(for: .shortBreak, provider: breakPick.provider)
             p.loopSingleTrack = loopSingleTrack
             p.load(breakPick)
+            breakPlayer = p
         }
         startReconciling()
     }
@@ -54,35 +62,46 @@ final class MusicController {
         currentPhase = .idle
         playing = false
         pushState()
+        for p in allPlayers where p.desiredPlaying { p.desiredPlaying = false; p.reconcile() }
         stopReconciling()
         nowPlaying = ""
         status = ""
     }
 
-    /// Shows the player window for the given provider so the user can sign in or browse.
+    /// Brings up the YouTube Music window (to sign in or browse) or the Spotify app.
     func showPlayer(for provider: MusicProvider) {
-        let p = focusPlayer ?? player(for: .focus)
-        p.openHome(provider)
+        switch provider {
+        case .youtubeMusic:
+            (player(for: .focus, provider: .youtubeMusic) as? WebPlayer)?.openHome()
+        case .spotify:
+            SpotifyAppPlayer.activateApp()
+        }
     }
 
     func showActivePlayer() {
         let active = currentPhase == .shortBreak && breakPick != nil ? breakPlayer : focusPlayer
-        (active ?? focusPlayer ?? player(for: .focus)).show()
+        (active ?? focusPlayer)?.show()
     }
 
     // MARK: Private
 
-    private func player(for phase: Phase) -> WebPlayer {
-        if phase == .shortBreak {
-            if let breakPlayer { return breakPlayer }
-            let p = WebPlayer(title: "PomoTunes – Break Music")
-            breakPlayer = p
+    private var allPlayers: [any MusicPlayer] {
+        Array(webPlayers.values) as [any MusicPlayer] + Array(spotifyPlayers.values) as [any MusicPlayer]
+    }
+
+    private func player(for phase: Phase, provider: MusicProvider) -> any MusicPlayer {
+        switch provider {
+        case .spotify:
+            if let p = spotifyPlayers[phase] { return p }
+            let p = SpotifyAppPlayer()
+            spotifyPlayers[phase] = p
+            return p
+        case .youtubeMusic:
+            if let p = webPlayers[phase] { return p }
+            let p = WebPlayer(title: phase == .shortBreak ? "PomoTunes – Break Music" : "PomoTunes – Music")
+            webPlayers[phase] = p
             return p
         }
-        if let focusPlayer { return focusPlayer }
-        let p = WebPlayer(title: "PomoTunes – Music")
-        focusPlayer = p
-        return p
     }
 
     private func pushState() {

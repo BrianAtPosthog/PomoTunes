@@ -35,6 +35,10 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
+        # Drive the Spotify desktop app with Apple Events (play/pause).
+        com.apple.security.automation.apple-events: true
+        com.apple.security.temporary-exception.apple-events:
+          - com.spotify.client
         # $(TeamIdentifierPrefix) expands to "<YOUR TEAM ID>." at build time, so the group
         # is automatically team-prefixed as macOS 15+ requires. The app reads the final
         # value back from its own entitlements at runtime (see Shared/AppGroup.swift).
@@ -46,6 +50,7 @@ targets:
         CFBundleDisplayName: PomoTunes
         CFBundleName: PomoTunes
         LSUIElement: true            # menu bar only, no Dock icon
+        NSAppleEventsUsageDescription: PomoTunes plays and pauses Spotify in step with the timer.
         LSApplicationCategoryType: public.app-category.productivity
         NSHumanReadableCopyright: "© 2026 Brian Young"
         LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"

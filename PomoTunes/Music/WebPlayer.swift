@@ -1,11 +1,11 @@
 import AppKit
 import WebKit
 
-/// One embedded web player (YouTube Music or Spotify) living in its own window.
+/// The embedded YouTube Music web player, living in its own window.
 /// The window is created hidden and stays alive for the whole app lifetime, so audio keeps
 /// playing whether or not the menu bar popover (or this window) is showing.
 @MainActor
-final class WebPlayer: NSObject, WKNavigationDelegate, WKUIDelegate {
+final class WebPlayer: NSObject, MusicPlayer, WKNavigationDelegate, WKUIDelegate {
     /// Safari's user agent. YouTube Music refuses WebKit's default UA ("not optimized for your
     /// browser") and Google sign-in is happier with it too.
     static let safariUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"
@@ -51,11 +51,9 @@ final class WebPlayer: NSObject, WKNavigationDelegate, WKUIDelegate {
         webView.load(URLRequest(url: newPick.url))
     }
 
-    /// Opens the provider's home page so the user can sign in or browse.
-    func openHome(_ provider: MusicProvider) {
-        if webView.url == nil || webView.url?.host?.contains(provider == .spotify ? "spotify" : "youtube") == false {
-            webView.load(URLRequest(url: provider.homeURL))
-        }
+    /// Opens YouTube Music's home page so the user can sign in or browse.
+    func openHome() {
+        if webView.url == nil { webView.load(URLRequest(url: MusicProvider.youtubeMusic.homeURL)) }
         show()
     }
 
@@ -123,30 +121,7 @@ final class WebPlayer: NSObject, WKNavigationDelegate, WKUIDelegate {
             })()
             """
         case .spotify:
-            let repeatLabel = pick.isSingleTrack ? (loopSingleTrack ? "Disable repeat" : "") : "Enable repeat one"
-            return """
-            (function () {
-              var want = \(play);
-              var bar = document.querySelector('[data-testid="control-button-playpause"]');
-              var label = bar ? (bar.getAttribute('aria-label') || '') : '';
-              var playing = /pause/i.test(label);
-              var t = document.querySelector('[data-testid="context-item-info-title"], [data-testid="now-playing-widget"] a');
-              var title = t ? t.textContent.trim() : '';
-              if (want && !playing) {
-                var main = document.querySelector('[data-testid="action-bar-row"] [data-testid="play-button"], [data-testid="play-button"]');
-                if (main) { main.click(); return 'play-page|' + title; }
-                if (bar) { bar.click(); return 'play-bar|' + title; }
-                return 'no-controls|' + title;
-              }
-              if (!want && playing) { bar.click(); return 'pause|' + title; }
-              if (want) {
-                var wantRepeat = '\(repeatLabel)';
-                var r = document.querySelector('[data-testid="control-button-repeat"]');
-                if (wantRepeat && r && (r.getAttribute('aria-label') || '') !== wantRepeat) { r.click(); return 'repeat|' + title; }
-              }
-              return (playing ? 'playing|' : 'paused|') + title;
-            })()
-            """
+            return "'unsupported|'"   // Spotify is driven through the desktop app, see SpotifyAppPlayer
         }
     }
 

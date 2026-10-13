@@ -29,6 +29,7 @@ cat > "$OUT/Contents/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSAppleEventsUsageDescription</key><string>PomoTunes plays and pauses Spotify in step with the timer.</string>
 </dict></plist>
 PLIST
 # Ad-hoc sign with sandbox + network (no app group here: ad-hoc builds have no Team ID).
@@ -38,6 +39,8 @@ cat > dist/dev.entitlements <<ENT
 <plist version="1.0"><dict>
   <key>com.apple.security.app-sandbox</key><true/>
   <key>com.apple.security.network.client</key><true/>
+  <key>com.apple.security.automation.apple-events</key><true/>
+  <key>com.apple.security.temporary-exception.apple-events</key><array><string>com.spotify.client</string></array>
 </dict></plist>
 ENT
 codesign --force --sign - --entitlements dist/dev.entitlements "$OUT"

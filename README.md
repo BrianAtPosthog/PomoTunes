@@ -1,6 +1,6 @@
 # PomoTunes
 
-A small macOS menu bar Pomodoro timer that plays YouTube Music (or Spotify) while you focus.
+A small macOS menu bar Pomodoro timer that plays YouTube Music or Spotify while you focus.
 
 - Lives in the menu bar: no Dock icon, the countdown shows right in the bar.
 - Before a session you pick the focus length, break length, how many pomodoros, and what to play.
@@ -9,8 +9,9 @@ A small macOS menu bar Pomodoro timer that plays YouTube Music (or Spotify) whil
 - A desktop widget (small and medium) shows time left, the phase, and progress like "2 of 4".
 - Single songs loop for the whole pomodoro; playlists and albums play through with repeat on.
 
-It works by embedding the YouTube Music / Spotify web player in a hidden window and letting the
-timer press play and pause for you. Sign in once in that window and you stay signed in.
+YouTube Music works by embedding its web player in a hidden window and letting the timer press
+play and pause for you; sign in once in that window and you stay signed in. Spotify works by
+controlling the Spotify desktop app directly, so it needs the Spotify app installed and signed in.
 
 ## Requirements
 
@@ -64,18 +65,21 @@ Click the timer in the menu bar.
    - YouTube Music songs, albums, and playlists (`music.youtube.com/...`)
    - Plain YouTube videos and playlists (`youtube.com/watch?v=...`, `youtu.be/...`,
      `youtube.com/playlist?list=...`). These play inside the YouTube Music player.
-   - Spotify tracks, albums, and playlists (`open.spotify.com/...`). Spotify needs you to be
-     signed in to play anything, and Premium to avoid shuffle/ads.
+   - Spotify tracks, albums, and playlists (`open.spotify.com/...`). These play in the Spotify
+     desktop app, which PomoTunes launches in the background if needed. The first time, macOS
+     asks "PomoTunes wants access to control Spotify"; click OK. If you clicked Don't Allow,
+     fix it in System Settings → Privacy & Security → Automation → PomoTunes.
 
    Saved links show up in the **Focus** and **Break** menus. "Pause the music" for Break means the
    focus music pauses during the break and resumes where it left off.
 3. **Start Session.** The countdown appears in the menu bar and in the widget. Open the popover
    again for Pause, Skip, and Reset.
 
-**Signing in.** Click **Open Player** at the bottom of the popover and pick YouTube Music or
-Spotify. A normal browser-like window opens; sign in there like you would in Safari. You can
-close that window afterwards and the music keeps playing. (Google sign-in works in this embedded
-view; it was tested with the Safari user agent the app uses.)
+**Signing in to YouTube Music.** Click **Open Player** at the bottom of the popover and pick
+YouTube Music. A normal browser-like window opens; sign in there like you would in Safari. You
+can close that window afterwards and the music keeps playing. (Google sign-in works in this
+embedded view; it was tested with the Safari user agent the app uses.) **Open Player → Spotify**
+just brings the Spotify app to the front.
 
 **Without signing in**, YouTube Music still plays individual songs and public playlists, with ads.
 
@@ -105,7 +109,10 @@ want to regenerate (`brew install xcodegen && xcodegen generate`).
 - `PomoTunes/Music/WebPlayer.swift` wraps a `WKWebView` in its own always-alive window (one for
   focus music, one for break music). It uses Safari's user agent (YouTube Music rejects WebKit's
   default one) and a small JavaScript routine that re-asserts play/pause/repeat every couple of
-  seconds, because the sites occasionally ignore a single `play()`.
+  seconds, because the site occasionally ignores a single `play()`.
+- `PomoTunes/Music/SpotifyAppPlayer.swift` drives the Spotify desktop app with Apple Events
+  (play a URI, pause, resume, read the current track). Single tracks are looped by re-queuing
+  them when Spotify moves on; albums and playlists get repeat turned on.
 - `Shared/` is compiled into both the app and the widget: the `TimerState` model, the widget's
   view, and `AppGroup`, which reads the App Group ID back from the process's own code-signing
   entitlements. The entitlements use `$(TeamIdentifierPrefix)com.brianyoung.pomotunes`, so the
@@ -116,8 +123,7 @@ want to regenerate (`brew install xcodegen && xcodegen generate`).
 
 ## Known limits
 
-- Spotify playback was not verified end to end (it needs an account to play). The web view does
-  support FairPlay DRM, which is what Spotify uses in Safari, so it is expected to work.
+- Spotify needs the desktop app. If it isn't installed the session still runs, just silently.
 - YouTube Music's page structure can change. If play/pause stops working, the selectors in
   `WebPlayer.swift` are the place to look.
 - The widget only updates when the app is running (that is what writes the shared state).
