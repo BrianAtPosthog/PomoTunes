@@ -1,0 +1,39 @@
+import SwiftUI
+
+/// Root of the menu bar popover: setup when idle, the running session otherwise.
+struct PopoverView: View {
+    @Environment(PomodoroEngine.self) private var engine
+
+    var body: some View {
+        Group {
+            switch engine.state.phase {
+            case .idle: SetupView()
+            case .focus, .shortBreak, .finished: SessionView()
+            }
+        }
+        .frame(width: 320)
+    }
+}
+
+/// Shared bottom row: open the player window and quit.
+struct FooterBar: View {
+    @Environment(PomodoroEngine.self) private var engine
+
+    var body: some View {
+        HStack {
+            Menu {
+                Button("YouTube Music") { engine.music.showPlayer(for: .youtubeMusic) }
+                Button("Spotify") { engine.music.showPlayer(for: .spotify) }
+            } label: {
+                Label("Open Player", systemImage: "music.note.tv")
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            Spacer()
+            Button("Quit") { NSApplication.shared.terminate(nil) }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+        }
+        .font(.callout)
+    }
+}

@@ -1,0 +1,83 @@
+import AppKit
+import SwiftUI
+import WidgetKit
+
+/// Developer conveniences driven by environment variables, used to exercise the app from a
+/// terminal without clicking through the menu bar:
+///
+///   POMOTUNES_AUTOSTART="focusSec,breakSec,count[,url]"  start a session immediately
+///   POMOTUNES_SNAPSHOT_DIR=/some/dir                      render the main views to PNGs
+///   POMOTUNES_EXIT_AFTER=seconds                          quit after N seconds
+///
+/// Normal launches (no variables set) do nothing here.
+enum DebugHooks {
+    @MainActor static func runIfRequested() {
+        let env = ProcessInfo.processInfo.environment
+        guard env["POMOTUNES_AUTOSTART"] != nil || env["POMOTUNES_SNAPSHOT_DIR"] != nil || env["POMOTUNES_EXIT_AFTER"] != nil else { return }
+        setlinebuf(stdout)   // so logs show up immediately when piped to a file
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            let engine = PomodoroEngine.shared
+            if let dir = env["POMOTUNES_SNAPSHOT_DIR"] { snapshot(engine: engine, to: dir) }
+            if let spec = env["POMOTUNES_AUTOSTART"] { autostart(engine: engine, spec: spec) }
+            if let s = env["POMOTUNES_EXIT_AFTER"], let secs = Double(s) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + secs) { NSApp.terminate(nil) }
+            }
+        }
+    }
+
+    @MainActor private static func autostart(engine: PomodoroEngine, spec: String) {
+        let parts = spec.split(separator: ",", maxSplits: 3).map(String.init)
+        guard parts.count >= 3, let f = Int(parts[0]), let b = Int(parts[1]), let n = Int(parts[2]) else {
+            print("[debug] bad POMOTUNES_AUTOSTART spec"); return
+        }
+        engine.debugDurations = (f, b)
+        engine.config.pomodoroCount = n
+        if parts.count == 4, let pick = engine.library.add(parts[3]) {
+            engine.config.focusPickID = pick.id
+        }
+        engine.onPhaseChange = { state in
+            print("[debug] state phase=\(state.phase.rawValue) running=\(state.isRunning) remaining=\(state.remaining()) pomodoro=\(state.currentPomodoro)/\(state.totalPomodoros) group=\(AppGroup.identifier ?? "none")")
+            print("[debug] music status=\(engine.music.status) nowPlaying=\(engine.music.nowPlaying)")
+        }
+        engine.start()
+        // Periodically report music state so playback can be verified from the log.
+        Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
+            MainActor.assumeIsolated {
+                print("[debug] t=\(formatClock(engine.remainingSeconds)) phase=\(engine.state.phase.rawValue) music=\(engine.music.status) ♪ \(engine.music.nowPlaying)")
+            }
+        }
+    }
+
+    /// Renders the setup view, the running view, and the widget at both sizes to PNG files.
+    @MainActor private static func snapshot(engine: PomodoroEngine, to dir: String) {
+        // The app is sandboxed, so arbitrary paths are refused; fall back to the sandbox container.
+        var url = URL(fileURLWithPath: dir, isDirectory: true)
+        if !FileManager.default.isWritableFile(atPath: dir) {
+            url = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true).appendingPathComponent("Snapshots", isDirectory: true)
+        }
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        print("[debug] snapshots go to \(url.path)")
+        var running = TimerState.preview
+        running.isRunning = false
+        running.remainingSeconds = 14 * 60 + 32
+
+        func write<V: View>(_ view: V, name: String, size: CGSize) {
+            let renderer = ImageRenderer(content: view.frame(width: size.width, height: size.height))
+            renderer.scale = 2
+            if let img = renderer.nsImage, let tiff = img.tiffRepresentation,
+               let rep = NSBitmapImageRep(data: tiff), let png = rep.representation(using: .png, properties: [:]) {
+                do { try png.write(to: url.appendingPathComponent("\(name).png")); print("[debug] wrote \(name).png") }
+                catch { print("[debug] could not write \(name).png: \(error.localizedDescription)") }
+            } else {
+                print("[debug] failed to render \(name)")
+            }
+        }
+        // Note: ImageRenderer draws SwiftUI content only; AppKit-backed controls (steppers, pickers,
+        // text fields, progress bars) show up as placeholders. Use Xcode previews for those.
+        write(SetupView().environment(engine), name: "setup", size: CGSize(width: 320, height: 520))
+        write(SessionView(previewState: running).environment(engine), name: "session", size: CGSize(width: 320, height: 300))
+        write(SessionWidgetView(state: running).padding(16), name: "widget-small", size: CGSize(width: 170, height: 170))
+        write(SessionWidgetView(state: running, familyOverride: .systemMedium).padding(16), name: "widget-medium", size: CGSize(width: 364, height: 170))
+        write(SessionWidgetView(state: TimerState()).padding(16), name: "widget-idle", size: CGSize(width: 170, height: 170))
+    }
+}
