@@ -21,7 +21,13 @@ enum DebugHooks {
             if let dir = env["POMOTUNES_SNAPSHOT_DIR"] { snapshot(engine: engine, to: dir) }
             if let spec = env["POMOTUNES_AUTOSTART"] { autostart(engine: engine, spec: spec) }
             if let s = env["POMOTUNES_EXIT_AFTER"], let secs = Double(s) {
-                DispatchQueue.main.asyncAfter(deadline: .now() + secs) { NSApp.terminate(nil) }
+                DispatchQueue.main.asyncAfter(deadline: .now() + secs) {
+                    for w in NSApp.windows {
+                        print("[debug] window \(type(of: w)) visible=\(w.isVisible) frame=\(w.frame) title=\(w.title)")
+                    }
+                    print("[debug] activationPolicy=\(NSApp.activationPolicy().rawValue)")
+                    NSApp.terminate(nil)
+                }
             }
         }
     }

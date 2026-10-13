@@ -7,7 +7,8 @@ import Observation
 @MainActor @Observable
 final class MusicController {
     @ObservationIgnored private var webPlayers: [Phase: WebPlayer] = [:]
-    @ObservationIgnored private var spotifyPlayers: [Phase: SpotifyAppPlayer] = [:]
+    /// One controller for the one Spotify app, shared by focus and break picks.
+    @ObservationIgnored private var spotifyPlayer: SpotifyAppPlayer?
     @ObservationIgnored private var focusPlayer: (any MusicPlayer)?
     @ObservationIgnored private var breakPlayer: (any MusicPlayer)?
     @ObservationIgnored private var reconcileTimer: Timer?
@@ -86,15 +87,15 @@ final class MusicController {
     // MARK: Private
 
     private var allPlayers: [any MusicPlayer] {
-        Array(webPlayers.values) as [any MusicPlayer] + Array(spotifyPlayers.values) as [any MusicPlayer]
+        Array(webPlayers.values) as [any MusicPlayer] + (spotifyPlayer.map { [$0] } ?? [])
     }
 
     private func player(for phase: Phase, provider: MusicProvider) -> any MusicPlayer {
         switch provider {
         case .spotify:
-            if let p = spotifyPlayers[phase] { return p }
+            if let spotifyPlayer { return spotifyPlayer }
             let p = SpotifyAppPlayer()
-            spotifyPlayers[phase] = p
+            spotifyPlayer = p
             return p
         case .youtubeMusic:
             if let p = webPlayers[phase] { return p }
@@ -104,13 +105,22 @@ final class MusicController {
         }
     }
 
+    /// Exactly one player (the one for the current phase) may play; every other player is told
+    /// to pause. Players are deduplicated first because focus and break can share the Spotify
+    /// controller, and two controllers fighting over one app would pause/resume it in a loop.
     private func pushState() {
-        let focusShouldPlay = playing && currentPhase == .focus
-        let breakShouldPlay = playing && currentPhase == .shortBreak && breakPick != nil
-        focusPlayer?.desiredPlaying = focusShouldPlay && focusPick != nil
-        breakPlayer?.desiredPlaying = breakShouldPlay
-        focusPlayer?.reconcile()
-        breakPlayer?.reconcile()
+        let activePick: MusicPick? = currentPhase == .focus ? focusPick : (currentPhase == .shortBreak ? breakPick : nil)
+        let activePlayer: (any MusicPlayer)? = currentPhase == .focus ? focusPlayer : (currentPhase == .shortBreak ? breakPlayer : nil)
+        var seen = Set<ObjectIdentifier>()
+        for p in [focusPlayer, breakPlayer].compactMap({ $0 }) where seen.insert(ObjectIdentifier(p)).inserted {
+            if let activePlayer, p === activePlayer, let activePick {
+                p.load(activePick)          // no-op when that pick is already loaded
+                p.desiredPlaying = playing
+            } else {
+                p.desiredPlaying = false
+            }
+            p.reconcile()
+        }
     }
 
     private func startReconciling() {
