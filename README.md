@@ -1,0 +1,140 @@
+# PomoTunes
+
+A small macOS menu bar Pomodoro timer that plays YouTube Music (or Spotify) while you focus.
+
+- Lives in the menu bar: no Dock icon, the countdown shows right in the bar.
+- Before a session you pick the focus length, break length, how many pomodoros, and what to play.
+- Music plays during focus. During breaks it either pauses or switches to a different pick.
+- Breaks and the next pomodoro start on their own, with a notification and a chime.
+- A desktop widget (small and medium) shows time left, the phase, and progress like "2 of 4".
+- Single songs loop for the whole pomodoro; playlists and albums play through with repeat on.
+
+It works by embedding the YouTube Music / Spotify web player in a hidden window and letting the
+timer press play and pause for you. Sign in once in that window and you stay signed in.
+
+## Requirements
+
+- macOS 14 (Sonoma) or newer. Built and tested on macOS 26.
+- Xcode 26 or newer (free, from the Mac App Store).
+- A free Apple ID. No paid developer membership needed.
+
+## Running it for the first time (no Xcode experience needed)
+
+1. **Install Xcode** from the Mac App Store (search "Xcode"). It is big, 10+ GB, so start the
+   download early. Open it once after installing and accept the license.
+
+2. **Get the code.** In Terminal:
+
+   ```bash
+   git clone https://github.com/<your-github-user>/PomoTunes.git
+   ```
+
+   Or download the ZIP from GitHub and unzip it.
+
+3. **Open the project.** Double-click `PomoTunes.xcodeproj`.
+
+4. **Add your Apple ID to Xcode** (one time): Xcode menu → Settings → Accounts → "+" →
+   Apple ID → sign in. Xcode creates a "Personal Team" for you automatically.
+
+5. **Pick your team for both targets.** In the left sidebar click the blue "PomoTunes" project
+   icon at the top. Under TARGETS, select **PomoTunes**, open the **Signing & Capabilities** tab,
+   and choose your name "(Personal Team)" in the Team menu. Do the same for the
+   **PomoTunesWidget** target. Xcode may say it is registering the bundle identifier; wait for it.
+
+   If Xcode complains the bundle identifier is taken, change `com.brianyoung.pomotunes` to
+   something with your own name in both targets (keep the widget's as `<yours>.widget`).
+
+6. **Run.** Make sure the scheme at the top of the window says "PomoTunes" (not the widget), then
+   press the ▶ Run button or ⌘R. A timer icon appears in the menu bar. There is no Dock icon.
+
+   The first time, macOS may ask to allow notifications. Say yes if you want the phase-change
+   banners.
+
+7. **Add the widget.** Right-click the desktop → Edit Widgets… (or open Notification Center and
+   click Edit Widgets). Search for "PomoTunes" and add the small or medium "Pomodoro Session"
+   widget. If it is not listed, run the app once from Xcode first, and wait a minute; macOS
+   indexes new widgets lazily.
+
+## Using it
+
+Click the timer in the menu bar.
+
+1. **Session**: set Focus minutes, Break minutes, and how many Pomodoros.
+2. **Music**: paste a link and press Add. Supported links:
+   - YouTube Music songs, albums, and playlists (`music.youtube.com/...`)
+   - Plain YouTube videos and playlists (`youtube.com/watch?v=...`, `youtu.be/...`,
+     `youtube.com/playlist?list=...`). These play inside the YouTube Music player.
+   - Spotify tracks, albums, and playlists (`open.spotify.com/...`). Spotify needs you to be
+     signed in to play anything, and Premium to avoid shuffle/ads.
+
+   Saved links show up in the **Focus** and **Break** menus. "Pause the music" for Break means the
+   focus music pauses during the break and resumes where it left off.
+3. **Start Session.** The countdown appears in the menu bar and in the widget. Open the popover
+   again for Pause, Skip, and Reset.
+
+**Signing in.** Click **Open Player** at the bottom of the popover and pick YouTube Music or
+Spotify. A normal browser-like window opens; sign in there like you would in Safari. You can
+close that window afterwards and the music keeps playing. (Google sign-in works in this embedded
+view; it was tested with the Safari user agent the app uses.)
+
+**Without signing in**, YouTube Music still plays individual songs and public playlists, with ads.
+
+## Building from the command line
+
+With Xcode installed:
+
+```bash
+scripts/build.sh
+```
+
+Add `--no-sign` for a compile-only check that doesn't need an Apple ID.
+
+Without Xcode (Command Line Tools only), `scripts/build-without-xcode.sh` compiles just the app
+(no widget) into `dist/PomoTunes.app` with ad-hoc signing. That is how the app was developed and
+smoke-tested; it is not how you should run it day to day.
+
+The Xcode project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+The generated `PomoTunes.xcodeproj` is committed, so you only need XcodeGen if you add files and
+want to regenerate (`brew install xcodegen && xcodegen generate`).
+
+## How it works
+
+- `PomoTunes/Timer/PomodoroEngine.swift` is the state machine: focus → break → focus … → finished.
+  It ticks once a second, writes a `TimerState` snapshot to the shared App Group, and asks
+  WidgetKit to reload on every phase change.
+- `PomoTunes/Music/WebPlayer.swift` wraps a `WKWebView` in its own always-alive window (one for
+  focus music, one for break music). It uses Safari's user agent (YouTube Music rejects WebKit's
+  default one) and a small JavaScript routine that re-asserts play/pause/repeat every couple of
+  seconds, because the sites occasionally ignore a single `play()`.
+- `Shared/` is compiled into both the app and the widget: the `TimerState` model, the widget's
+  view, and `AppGroup`, which reads the App Group ID back from the process's own code-signing
+  entitlements. The entitlements use `$(TeamIdentifierPrefix)com.brianyoung.pomotunes`, so the
+  group is automatically prefixed with whatever Team ID you sign with (macOS 15+ wants that), and
+  both targets agree without you editing anything.
+- `PomoTunesWidget/` is the WidgetKit extension. The countdown is `Text(timerInterval:)`, which
+  counts down by itself, so the widget never needs per-second refreshes.
+
+## Known limits
+
+- Spotify playback was not verified end to end (it needs an account to play). The web view does
+  support FairPlay DRM, which is what Spotify uses in Safari, so it is expected to work.
+- YouTube Music's page structure can change. If play/pause stops working, the selectors in
+  `WebPlayer.swift` are the place to look.
+- The widget only updates when the app is running (that is what writes the shared state).
+
+## Sharing the app with other people
+
+The free Personal Team cannot sign apps for distribution:
+
+- **Mac App Store** requires the paid Apple Developer Program (US$99/year), plus App Review.
+- **A download from your own website** also needs the paid program for Developer ID signing and
+  notarization. Without it, macOS Gatekeeper blocks the app on other Macs, and the user has to
+  go to System Settings → Privacy & Security → "Open Anyway" after the first launch attempt.
+  You can still publish the source and a zip of the app on GitHub with those instructions.
+
+For now the practical free option is: people clone the repo and run it from Xcode with their own
+free Apple ID, exactly as described above.
+
+## License
+
+MIT. See `LICENSE`.
