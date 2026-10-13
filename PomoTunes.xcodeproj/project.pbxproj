@@ -1,0 +1,578 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0410E75DD4D4AE758E5731B5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E3296FE11275EB581BB001A /* SwiftUI.framework */; };
+		0B7B16E1D4CF1F54EE06B882 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A35A6743A72414205ED4FD8 /* Notifier.swift */; };
+		1B667DE7E099C72486B05157 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04611E44CA238256617D671A /* AppGroup.swift */; };
+		1C3230F588A2BE4CBFEF0B3F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
+		3621823550E0080F154B5FEF /* MusicController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501281647ED0D0127630A862 /* MusicController.swift */; };
+		3B2BCDE5478D0DA2C0280A3A /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4470F40F3E5798F825EE077E /* MenuBarLabel.swift */; };
+		3C57DC34BB87B657A9910354 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C428C9D3A3B1588AEA436EE0 /* WebKit.framework */; };
+		4192BDB1EBA4C64E6A890179 /* MusicLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A4BC1FF4FDFE3F9A618151 /* MusicLibrary.swift */; };
+		5E2962A0219842943FFC816F /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21598420E5C4343C1356434B /* PopoverView.swift */; };
+		73659171B6598C1BAB8F272E /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824AF8BD0B502AB9469F4119 /* SetupView.swift */; };
+		7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */; };
+		892C6B1203A173A730AC4AAB /* PomoTunesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3FACB9165B7E6EB3CB43E1 /* PomoTunesApp.swift */; };
+		8F71BD570A35A0A77F177CD2 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A47341EBE89BCC299A30BD36 /* UserNotifications.framework */; };
+		9B4FC4225E9D1A59884ED905 /* MusicPick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC9DC12A28F517478A13F1E /* MusicPick.swift */; };
+		A1994E7B6978701890613748 /* PomoTunesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1395A787315B0480D4D8839 /* DebugHooks.swift */; };
+		B3B17C18BF48C0889AD29E5E /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04611E44CA238256617D671A /* AppGroup.swift */; };
+		B470C7A45639FB90452CA18D /* PomodoroEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F37CE9FA94280371EA5652 /* PomodoroEngine.swift */; };
+		BEA9F40C0C20C290E0D69519 /* SessionConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9299C94F0C772B075F02ED0 /* SessionConfig.swift */; };
+		BEAFE1108B0E4193B4555A98 /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E13128F4765F0901905840 /* TimerState.swift */; };
+		D9A789F20E6A770F0B906984 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */; };
+		E6975DF34BFE2C15477FB82F /* WebPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B589B4298DA22E606879BCAC /* WebPlayer.swift */; };
+		EDB9FF03A41CD004009C23FD /* SessionWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */; };
+		F1AE5A00247897977FEDDEBC /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E13128F4765F0901905840 /* TimerState.swift */; };
+		F2E1E9ADD4CD9E11ED55DEAA /* SessionWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */; };
+		FBE42ED840B7B8274BB5F064 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		18D522E938CD8180FF1A7500 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E2FE4E5CC99BF629D49A8018 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3589D9577658C1411D5ADB14;
+			remoteInfo = PomoTunesWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C24CDB638807C1E3308AD09A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1994E7B6978701890613748 /* PomoTunesWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04611E44CA238256617D671A /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
+		0B3FACB9165B7E6EB3CB43E1 /* PomoTunesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomoTunesApp.swift; sourceTree = "<group>"; };
+		0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PomoTunesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		142201D69AE437B4D9284D71 /* PomoTunes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PomoTunes.entitlements; sourceTree = "<group>"; };
+		21598420E5C4343C1356434B /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
+		3A35A6743A72414205ED4FD8 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		3E3296FE11275EB581BB001A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		4470F40F3E5798F825EE077E /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
+		493312D010E975BA493D722A /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		4EC9DC12A28F517478A13F1E /* MusicPick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicPick.swift; sourceTree = "<group>"; };
+		501281647ED0D0127630A862 /* MusicController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicController.swift; sourceTree = "<group>"; };
+		5109F4E456104C6858CF4DC0 /* PomoTunesWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PomoTunesWidget.entitlements; sourceTree = "<group>"; };
+		820B0CB9DBF45E329C4E1879 /* PomoTunes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PomoTunes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		824AF8BD0B502AB9469F4119 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		989620AAF171BAB58464FCD6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A1395A787315B0480D4D8839 /* DebugHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
+		A47341EBE89BCC299A30BD36 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		A639A34B59A00DCD5DA3EFEF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A9299C94F0C772B075F02ED0 /* SessionConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionConfig.swift; sourceTree = "<group>"; };
+		B4A4BC1FF4FDFE3F9A618151 /* MusicLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicLibrary.swift; sourceTree = "<group>"; };
+		B589B4298DA22E606879BCAC /* WebPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPlayer.swift; sourceTree = "<group>"; };
+		C428C9D3A3B1588AEA436EE0 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionWidgetView.swift; sourceTree = "<group>"; };
+		E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		F4E13128F4765F0901905840 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
+		F8F37CE9FA94280371EA5652 /* PomodoroEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroEngine.swift; sourceTree = "<group>"; };
+		FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomoTunesWidget.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		15E0563BF73BE6248CF2F7BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FBE42ED840B7B8274BB5F064 /* WidgetKit.framework in Frameworks */,
+				3C57DC34BB87B657A9910354 /* WebKit.framework in Frameworks */,
+				8F71BD570A35A0A77F177CD2 /* UserNotifications.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E500183A4A9F6B83374FCD04 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C3230F588A2BE4CBFEF0B3F /* WidgetKit.framework in Frameworks */,
+				0410E75DD4D4AE758E5731B5 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		041B611289F58DF562FD50BE /* PomoTunes */ = {
+			isa = PBXGroup;
+			children = (
+				A1395A787315B0480D4D8839 /* DebugHooks.swift */,
+				A639A34B59A00DCD5DA3EFEF /* Info.plist */,
+				142201D69AE437B4D9284D71 /* PomoTunes.entitlements */,
+				0B3FACB9165B7E6EB3CB43E1 /* PomoTunesApp.swift */,
+				8D114059D29DD691891E51B1 /* Music */,
+				B52EAFFCA25F05FD68304AEB /* Timer */,
+				C9F5DF966D5FFAB802B949A3 /* UI */,
+			);
+			path = PomoTunes;
+			sourceTree = "<group>";
+		};
+		5996A87CEFFDBBCF5C163639 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				820B0CB9DBF45E329C4E1879 /* PomoTunes.app */,
+				0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		653A0D69A6735973C4CFD648 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3E3296FE11275EB581BB001A /* SwiftUI.framework */,
+				A47341EBE89BCC299A30BD36 /* UserNotifications.framework */,
+				C428C9D3A3B1588AEA436EE0 /* WebKit.framework */,
+				493312D010E975BA493D722A /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		88ACA37BE0A859ACDBC6B6FF /* PomoTunesWidget */ = {
+			isa = PBXGroup;
+			children = (
+				989620AAF171BAB58464FCD6 /* Info.plist */,
+				5109F4E456104C6858CF4DC0 /* PomoTunesWidget.entitlements */,
+				FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */,
+			);
+			path = PomoTunesWidget;
+			sourceTree = "<group>";
+		};
+		8D114059D29DD691891E51B1 /* Music */ = {
+			isa = PBXGroup;
+			children = (
+				501281647ED0D0127630A862 /* MusicController.swift */,
+				B4A4BC1FF4FDFE3F9A618151 /* MusicLibrary.swift */,
+				4EC9DC12A28F517478A13F1E /* MusicPick.swift */,
+				B589B4298DA22E606879BCAC /* WebPlayer.swift */,
+			);
+			path = Music;
+			sourceTree = "<group>";
+		};
+		91FB4B9C72C16211387B763A = {
+			isa = PBXGroup;
+			children = (
+				041B611289F58DF562FD50BE /* PomoTunes */,
+				88ACA37BE0A859ACDBC6B6FF /* PomoTunesWidget */,
+				F026A11FECE30E6F121748FA /* Shared */,
+				653A0D69A6735973C4CFD648 /* Frameworks */,
+				5996A87CEFFDBBCF5C163639 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B52EAFFCA25F05FD68304AEB /* Timer */ = {
+			isa = PBXGroup;
+			children = (
+				3A35A6743A72414205ED4FD8 /* Notifier.swift */,
+				F8F37CE9FA94280371EA5652 /* PomodoroEngine.swift */,
+				A9299C94F0C772B075F02ED0 /* SessionConfig.swift */,
+			);
+			path = Timer;
+			sourceTree = "<group>";
+		};
+		C9F5DF966D5FFAB802B949A3 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				4470F40F3E5798F825EE077E /* MenuBarLabel.swift */,
+				21598420E5C4343C1356434B /* PopoverView.swift */,
+				E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */,
+				824AF8BD0B502AB9469F4119 /* SetupView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		F026A11FECE30E6F121748FA /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				04611E44CA238256617D671A /* AppGroup.swift */,
+				CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */,
+				F4E13128F4765F0901905840 /* TimerState.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3589D9577658C1411D5ADB14 /* PomoTunesWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1BC6B150F32A21D83293FCD3 /* Build configuration list for PBXNativeTarget "PomoTunesWidget" */;
+			buildPhases = (
+				2CBAD112A3402CE4D8B55843 /* Sources */,
+				E500183A4A9F6B83374FCD04 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PomoTunesWidget;
+			packageProductDependencies = (
+			);
+			productName = PomoTunesWidget;
+			productReference = 0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		4EAFC5EDCBCF42EB795D3767 /* PomoTunes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8DF0DE46C447EFBCE6F6E2B /* Build configuration list for PBXNativeTarget "PomoTunes" */;
+			buildPhases = (
+				5EC9EB06D09FFEE78CE956A3 /* Sources */,
+				15E0563BF73BE6248CF2F7BE /* Frameworks */,
+				C24CDB638807C1E3308AD09A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				85E549B1053AC2ED4C023575 /* PBXTargetDependency */,
+			);
+			name = PomoTunes;
+			packageProductDependencies = (
+			);
+			productName = PomoTunes;
+			productReference = 820B0CB9DBF45E329C4E1879 /* PomoTunes.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E2FE4E5CC99BF629D49A8018 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3589D9577658C1411D5ADB14 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					4EAFC5EDCBCF42EB795D3767 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0EE4A7EA261D91A5DB8C93EA /* Build configuration list for PBXProject "PomoTunes" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 91FB4B9C72C16211387B763A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5996A87CEFFDBBCF5C163639 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4EAFC5EDCBCF42EB795D3767 /* PomoTunes */,
+				3589D9577658C1411D5ADB14 /* PomoTunesWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2CBAD112A3402CE4D8B55843 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3B17C18BF48C0889AD29E5E /* AppGroup.swift in Sources */,
+				7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */,
+				EDB9FF03A41CD004009C23FD /* SessionWidgetView.swift in Sources */,
+				F1AE5A00247897977FEDDEBC /* TimerState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5EC9EB06D09FFEE78CE956A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B667DE7E099C72486B05157 /* AppGroup.swift in Sources */,
+				A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */,
+				3B2BCDE5478D0DA2C0280A3A /* MenuBarLabel.swift in Sources */,
+				3621823550E0080F154B5FEF /* MusicController.swift in Sources */,
+				4192BDB1EBA4C64E6A890179 /* MusicLibrary.swift in Sources */,
+				9B4FC4225E9D1A59884ED905 /* MusicPick.swift in Sources */,
+				0B7B16E1D4CF1F54EE06B882 /* Notifier.swift in Sources */,
+				892C6B1203A173A730AC4AAB /* PomoTunesApp.swift in Sources */,
+				B470C7A45639FB90452CA18D /* PomodoroEngine.swift in Sources */,
+				5E2962A0219842943FFC816F /* PopoverView.swift in Sources */,
+				BEA9F40C0C20C290E0D69519 /* SessionConfig.swift in Sources */,
+				D9A789F20E6A770F0B906984 /* SessionView.swift in Sources */,
+				F2E1E9ADD4CD9E11ED55DEAA /* SessionWidgetView.swift in Sources */,
+				73659171B6598C1BAB8F272E /* SetupView.swift in Sources */,
+				BEAFE1108B0E4193B4555A98 /* TimerState.swift in Sources */,
+				E6975DF34BFE2C15477FB82F /* WebPlayer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		85E549B1053AC2ED4C023575 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3589D9577658C1411D5ADB14 /* PomoTunesWidget */;
+			targetProxy = 18D522E938CD8180FF1A7500 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6C6980978D41C7346D6E1A23 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PomoTunes/PomoTunes.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = PomoTunes/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brianyoung.pomotunes;
+				PRODUCT_NAME = PomoTunes;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		7D5C1DAC5E8AD2DB7A0F8A85 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = PomoTunesWidget/PomoTunesWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = PomoTunesWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brianyoung.pomotunes.widget;
+				PRODUCT_NAME = PomoTunesWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		92063DC343AEE38F1725C296 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AE2904E5F1C13D76B4633081 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = PomoTunes/PomoTunes.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = PomoTunes/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brianyoung.pomotunes;
+				PRODUCT_NAME = PomoTunes;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		D43667CF18A3C4A0B1B06E78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = PomoTunesWidget/PomoTunesWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = PomoTunesWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brianyoung.pomotunes.widget;
+				PRODUCT_NAME = PomoTunesWidget;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		E22CC014AFE0C856C9FFCB7E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0EE4A7EA261D91A5DB8C93EA /* Build configuration list for PBXProject "PomoTunes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E22CC014AFE0C856C9FFCB7E /* Debug */,
+				92063DC343AEE38F1725C296 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1BC6B150F32A21D83293FCD3 /* Build configuration list for PBXNativeTarget "PomoTunesWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D5C1DAC5E8AD2DB7A0F8A85 /* Debug */,
+				D43667CF18A3C4A0B1B06E78 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E8DF0DE46C447EFBCE6F6E2B /* Build configuration list for PBXNativeTarget "PomoTunes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C6980978D41C7346D6E1A23 /* Debug */,
+				AE2904E5F1C13D76B4633081 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E2FE4E5CC99BF629D49A8018 /* Project object */;
+}

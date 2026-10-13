@@ -1,0 +1,44 @@
+#!/bin/zsh
+# Builds PomoTunes.app with just the Command Line Tools (no Xcode), ad-hoc signed, into dist/.
+# This is a developer convenience for quick checks; the widget extension is NOT included because
+# app extensions need Xcode to build and sign properly. Use Xcode (or scripts/build.sh) for the real thing.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+OUT=dist/PomoTunes.app
+rm -rf "$OUT"; mkdir -p "$OUT/Contents/MacOS" "$OUT/Contents/Resources"
+# Prefer the macOS 26 SDK: the 27 SDK needs SwiftUI macro plugins that only ship inside Xcode.
+SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk
+[ -d "$SDK" ] || SDK=$(xcrun --show-sdk-path --sdk macosx)
+echo "SDK: $SDK"
+swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macosx14.0 -sdk "$SDK" \
+  -D DEBUG \
+  -framework AppKit -framework SwiftUI -framework WebKit -framework WidgetKit -framework UserNotifications \
+  -o "$OUT/Contents/MacOS/PomoTunes" \
+  PomoTunes/*.swift PomoTunes/*/*.swift Shared/*.swift
+cat > "$OUT/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleExecutable</key><string>PomoTunes</string>
+  <key>CFBundleIdentifier</key><string>com.brianyoung.pomotunes</string>
+  <key>CFBundleName</key><string>PomoTunes</string>
+  <key>CFBundleDisplayName</key><string>PomoTunes</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+</dict></plist>
+PLIST
+# Ad-hoc sign with sandbox + network (no app group here: ad-hoc builds have no Team ID).
+cat > dist/dev.entitlements <<ENT
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>com.apple.security.app-sandbox</key><true/>
+  <key>com.apple.security.network.client</key><true/>
+</dict></plist>
+ENT
+codesign --force --sign - --entitlements dist/dev.entitlements "$OUT"
+echo "Built $OUT"
