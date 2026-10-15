@@ -10,9 +10,15 @@ rm -rf "$OUT"; mkdir -p "$OUT/Contents/MacOS" "$OUT/Contents/Resources"
 SDK=/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk
 [ -d "$SDK" ] || SDK=$(xcrun --show-sdk-path --sdk macosx)
 echo "SDK: $SDK"
+# 1. The shared PomoCore package as a static library + module.
 swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macosx14.0 -sdk "$SDK" \
-  -D DEBUG \
-  -framework AppKit -framework SwiftUI -framework WebKit -framework WidgetKit -framework UserNotifications \
+  -module-name PomoCore -emit-module -emit-module-path dist/PomoCore.swiftmodule \
+  -emit-library -static -o dist/libPomoCore.a \
+  PomoCore/Sources/PomoCore/*.swift
+# 2. The app.
+swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macosx14.0 -sdk "$SDK" \
+  -D DEBUG -I dist -L dist -lPomoCore \
+  -framework AppKit -framework SwiftUI -framework WebKit -framework WidgetKit -framework UserNotifications -framework AVFoundation \
   -o "$OUT/Contents/MacOS/PomoTunes" \
   PomoTunes/*.swift PomoTunes/*/*.swift Shared/*.swift
 cat > "$OUT/Contents/Info.plist" <<PLIST

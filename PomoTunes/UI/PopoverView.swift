@@ -1,8 +1,10 @@
+import PomoCore
 import SwiftUI
 
 /// Root of the menu bar popover: setup when idle, the running session otherwise.
 struct PopoverView: View {
-    @Environment(PomodoroEngine.self) private var engine
+    @Environment(AppModel.self) private var model
+    private var engine: PomodoroEngine { model.engine }
 
     var body: some View {
         Group {
@@ -17,13 +19,13 @@ struct PopoverView: View {
 
 /// Shared bottom row: open the player window and quit.
 struct FooterBar: View {
-    @Environment(PomodoroEngine.self) private var engine
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         HStack {
             Menu {
-                Button("YouTube Music") { engine.music.showPlayer(for: .youtubeMusic) }
-                Button("Spotify") { engine.music.showPlayer(for: .spotify) }
+                Button("YouTube Music") { model.music.showPlayer(for: .youtubeMusic) }
+                Button("Spotify") { model.music.showPlayer(for: .spotify) }
             } label: {
                 Label("Open Player", systemImage: "music.note.tv")
             }

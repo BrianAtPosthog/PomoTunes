@@ -1,16 +1,17 @@
+import PomoCore
 import SwiftUI
 
 @main
 struct PomoTunesApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    private let engine = PomodoroEngine.shared
+    private let model = AppModel.shared
 
     var body: some Scene {
         MenuBarExtra {
             PopoverView()
-                .environment(engine)
+                .environment(model)
         } label: {
-            MenuBarLabel(engine: engine)
+            MenuBarLabel(engine: model.engine)
         }
         .menuBarExtraStyle(.window)
     }

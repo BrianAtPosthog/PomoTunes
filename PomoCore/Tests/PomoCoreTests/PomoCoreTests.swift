@@ -1,0 +1,65 @@
+import XCTest
+@testable import PomoCore
+
+final class LinkParsingTests: XCTestCase {
+    func testYouTubeLinksNormalizeToYouTubeMusic() {
+        let pick = MusicPick.parse("https://www.youtube.com/watch?v=abc123")
+        XCTAssertEqual(pick?.url.absoluteString, "https://music.youtube.com/watch?v=abc123")
+        XCTAssertEqual(pick?.provider, .youtubeMusic)
+        XCTAssertEqual(pick?.isSingleTrack, true)
+        XCTAssertEqual(MusicPick.parse("youtu.be/xyz")?.url.absoluteString, "https://music.youtube.com/watch?v=xyz")
+        XCTAssertEqual(MusicPick.parse("https://youtube.com/playlist?list=PL1")?.isSingleTrack, false)
+    }
+
+    func testSpotifyLinks() {
+        let pick = MusicPick.parse("https://open.spotify.com/intl-de/playlist/37i9?si=xyz")
+        XCTAssertEqual(pick?.url.absoluteString, "https://open.spotify.com/playlist/37i9")
+        XCTAssertEqual(pick?.isSingleTrack, false)
+    }
+
+    func testAmbientAndJunk() {
+        XCTAssertEqual(MusicPick.parse("pomotunes://ambient/brown")?.provider, .ambient)
+        XCTAssertNil(MusicPick.parse("https://example.com/nope"))
+        XCTAssertNil(MusicPick.parse(""))
+    }
+}
+
+@MainActor
+final class EngineTests: XCTestCase {
+    func testFullSessionRunsFocusBreakFocusThenFinishes() {
+        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        engine.config.pomodoroCount = 2
+        engine.debugDurations = (focus: 10, breakTime: 5)
+        var phases: [Phase] = []
+        engine.onEnterPhase = { phases.append($0) }
+        engine.start()
+        XCTAssertEqual(engine.state.phase, .focus)
+        XCTAssertEqual(engine.state.currentPomodoro, 1)
+        engine.skip()
+        XCTAssertEqual(engine.state.phase, .shortBreak)
+        engine.skip()
+        XCTAssertEqual(engine.state.phase, .focus)
+        XCTAssertEqual(engine.state.currentPomodoro, 2)
+        engine.skip()
+        XCTAssertEqual(engine.state.phase, .finished)
+        XCTAssertEqual(phases, [.focus, .shortBreak, .focus])
+    }
+
+    func testPauseKeepsRemaining() {
+        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        engine.debugDurations = (focus: 60, breakTime: 5)
+        engine.start()
+        engine.pause()
+        XCTAssertFalse(engine.state.isRunning)
+        XCTAssertEqual(engine.state.remainingSeconds, 60)
+        engine.resume()
+        XCTAssertTrue(engine.state.isRunning)
+        engine.reset()
+        XCTAssertEqual(engine.state.phase, .idle)
+    }
+
+    func testClockFormat() {
+        XCTAssertEqual(formatClock(65), "01:05")
+        XCTAssertEqual(formatClock(3600), "1:00:00")
+    }
+}

@@ -1,5 +1,6 @@
-import WidgetKit
+import PomoCore
 import SwiftUI
+import WidgetKit
 
 struct SessionEntry: TimelineEntry {
     let date: Date

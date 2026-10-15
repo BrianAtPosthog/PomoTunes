@@ -1,14 +1,15 @@
+import PomoCore
 import SwiftUI
 
 /// Pick durations, how many pomodoros, and the music, then start.
 struct SetupView: View {
-    @Environment(PomodoroEngine.self) private var engine
+    @Environment(AppModel.self) private var model
     @State private var linkText = ""
     @State private var linkError: String?
     @State private var showSaved = false
 
     var body: some View {
-        @Bindable var engine = engine
+        @Bindable var engine = model.engine
         VStack(alignment: .leading, spacing: 14) {
             header
 
@@ -31,13 +32,13 @@ struct SetupView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Picker("Focus", selection: $engine.config.focusPickID) {
                         Text("None").tag(UUID?.none)
-                        ForEach(engine.library.picks) { pick in
+                        ForEach(model.library.allPicks) { pick in
                             Text(pick.title).tag(Optional(pick.id))
                         }
                     }
                     Picker("Break", selection: $engine.config.breakPickID) {
                         Text("Pause the music").tag(UUID?.none)
-                        ForEach(engine.library.picks) { pick in
+                        ForEach(model.library.allPicks) { pick in
                             Text(pick.title).tag(Optional(pick.id))
                         }
                     }
@@ -57,19 +58,19 @@ struct SetupView: View {
                     if let linkError {
                         Text(linkError).font(.caption).foregroundStyle(.red)
                     }
-                    if !engine.library.picks.isEmpty {
+                    if !model.library.picks.isEmpty {
                         DisclosureGroup(isExpanded: $showSaved) {
                             VStack(alignment: .leading, spacing: 4) {
-                                ForEach(engine.library.picks) { pick in
+                                ForEach(model.library.picks) { pick in
                                     HStack {
                                         Image(systemName: pick.provider == .spotify ? "waveform" : "play.rectangle")
                                             .foregroundStyle(.secondary)
                                         Text(pick.title).lineLimit(1)
                                         Spacer()
                                         Button {
-                                            engine.library.remove(id: pick.id)
-                                            if engine.config.focusPickID == pick.id { engine.config.focusPickID = nil }
-                                            if engine.config.breakPickID == pick.id { engine.config.breakPickID = nil }
+                                            model.library.remove(id: pick.id)
+                                            if model.engine.config.focusPickID == pick.id { model.engine.config.focusPickID = nil }
+                                            if model.engine.config.breakPickID == pick.id { model.engine.config.breakPickID = nil }
                                         } label: { Image(systemName: "trash") }
                                         .buttonStyle(.plain)
                                         .foregroundStyle(.secondary)
@@ -79,7 +80,7 @@ struct SetupView: View {
                             }
                             .padding(.top, 4)
                         } label: {
-                            Text("Saved links (\(engine.library.picks.count))").font(.callout)
+                            Text("Saved links (\(model.library.picks.count))").font(.callout)
                         }
                     }
                 }
@@ -87,7 +88,7 @@ struct SetupView: View {
             }
 
             Button {
-                engine.start()
+                model.startSession()
             } label: {
                 Label("Start Session", systemImage: "play.fill")
                     .frame(maxWidth: .infinity)
@@ -114,8 +115,7 @@ struct SetupView: View {
     }
 
     private var totalDescription: String {
-        let c = engine.config
-        let minutes = c.focusMinutes * c.pomodoroCount + c.breakMinutes * max(0, c.pomodoroCount - 1)
+        let minutes = model.engine.config.totalMinutes
         return minutes >= 60 ? "\(minutes / 60) h \(minutes % 60) min" : "\(minutes) min"
     }
 
@@ -133,8 +133,8 @@ struct SetupView: View {
     private func addLink() {
         let text = linkText
         guard !text.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-        if let pick = engine.library.add(text) {
-            if engine.config.focusPickID == nil { engine.config.focusPickID = pick.id }
+        if let pick = model.library.add(text) {
+            if model.engine.config.focusPickID == nil { model.engine.config.focusPickID = pick.id }
             linkText = ""
             linkError = nil
             showSaved = true

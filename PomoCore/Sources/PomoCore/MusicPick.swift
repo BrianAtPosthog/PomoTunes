@@ -1,39 +1,79 @@
 import Foundation
 
-enum MusicProvider: String, Codable {
+public enum MusicProvider: String, Codable, Sendable {
     case youtubeMusic
     case spotify
+    /// Built-in generated sound (noise, rain). Works everywhere, offline, no account.
+    case ambient
 
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .youtubeMusic: return "YouTube Music"
         case .spotify: return "Spotify"
+        case .ambient: return "Ambient"
         }
     }
 
-    var homeURL: URL {
+    public var homeURL: URL {
         switch self {
         case .youtubeMusic: return URL(string: "https://music.youtube.com/")!
         case .spotify: return URL(string: "https://open.spotify.com/")!
+        case .ambient: return URL(string: "pomotunes://ambient")!
         }
     }
 }
 
+/// The built-in sounds. Their "links" are `pomotunes://ambient/<kind>` so they fit the same
+/// MusicPick model as streaming links.
+public enum AmbientSound: String, CaseIterable, Codable, Sendable {
+    case brown, pink, white, rain
+
+    public var title: String {
+        switch self {
+        case .brown: return "Brown noise"
+        case .pink: return "Pink noise"
+        case .white: return "White noise"
+        case .rain: return "Rain"
+        }
+    }
+
+    public var url: URL { URL(string: "pomotunes://ambient/\(rawValue)")! }
+
+    public var pick: MusicPick {
+        MusicPick(id: UUID(uuidString: "00000000-0000-0000-0000-00000000000\(AmbientSound.allCases.firstIndex(of: self)! + 1)")!,
+                  title: title, url: url, provider: .ambient, isSingleTrack: true)
+    }
+
+    public init?(url: URL) {
+        guard url.scheme == "pomotunes", url.host == "ambient" else { return nil }
+        self.init(rawValue: url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")))
+    }
+}
+
 /// A saved link the user can play during focus or break time.
-struct MusicPick: Codable, Identifiable, Hashable {
-    var id = UUID()
-    var title: String
-    var url: URL
-    var provider: MusicProvider
+public struct MusicPick: Codable, Identifiable, Hashable, Sendable {
+    public var id = UUID()
+    public var title: String
+    public var url: URL
+    public var provider: MusicProvider
     /// True for a single song/track (as opposed to a playlist or album).
-    var isSingleTrack: Bool
+    public var isSingleTrack: Bool
+
+    public init(id: UUID = UUID(), title: String, url: URL, provider: MusicProvider, isSingleTrack: Bool) {
+        self.id = id
+        self.title = title
+        self.url = url
+        self.provider = provider
+        self.isSingleTrack = isSingleTrack
+    }
 
     /// Parses what the user pasted. Accepts YouTube Music, plain YouTube (youtube.com / youtu.be),
     /// and Spotify links. Plain YouTube links are rewritten to music.youtube.com, which plays any
     /// YouTube video or playlist ID inside the YouTube Music player.
-    static func parse(_ raw: String) -> MusicPick? {
+    public static func parse(_ raw: String) -> MusicPick? {
         var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
+        if let u = URL(string: text), let sound = AmbientSound(url: u) { return sound.pick }
         if !text.lowercased().hasPrefix("http") { text = "https://" + text }
         guard let comps = URLComponents(string: text), let host = comps.host?.lowercased() else { return nil }
         let items = comps.queryItems ?? []
@@ -76,7 +116,7 @@ struct MusicPick: Codable, Identifiable, Hashable {
     }
 
     /// Best-effort human title via the services' oEmbed endpoints. Falls back to the parsed title.
-    func fetchTitle() async -> String {
+    public func fetchTitle() async -> String {
         guard let endpoint = oEmbedURL else { return title }
         do {
             let (data, _) = try await URLSession.shared.data(from: endpoint)
@@ -96,6 +136,8 @@ struct MusicPick: Codable, Identifiable, Hashable {
             let www = url.absoluteString.replacingOccurrences(of: "music.youtube.com", with: "www.youtube.com")
             guard !www.contains("/browse/") else { return nil }
             return URL(string: "https://www.youtube.com/oembed?format=json&url=" + (www.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? www))
+        case .ambient:
+            return nil
         case .spotify:
             return URL(string: "https://open.spotify.com/oembed?url=" + (url.absoluteString.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? url.absoluteString))
         }

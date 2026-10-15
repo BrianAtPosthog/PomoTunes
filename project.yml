@@ -17,6 +17,9 @@ settings:
     DEVELOPMENT_TEAM: ""
     ENABLE_HARDENED_RUNTIME: true
     SWIFT_STRICT_CONCURRENCY: minimal
+packages:
+  PomoCore:
+    path: PomoCore
 targets:
   PomoTunes:
     type: application
@@ -25,8 +28,10 @@ targets:
       - PomoTunes
       - Shared
     dependencies:
+      - package: PomoCore
       - target: PomoTunesWidget
         embed: true
+      - sdk: AVFoundation.framework
       - sdk: WidgetKit.framework
       - sdk: WebKit.framework
       - sdk: UserNotifications.framework
@@ -67,6 +72,7 @@ targets:
       - PomoTunesWidget
       - Shared
     dependencies:
+      - package: PomoCore
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
     entitlements:

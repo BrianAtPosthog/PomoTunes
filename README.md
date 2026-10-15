@@ -8,6 +8,8 @@ A small macOS menu bar Pomodoro timer that plays YouTube Music or Spotify while 
 - Breaks and the next pomodoro start on their own, with a notification and a chime.
 - A desktop widget (small and medium) shows time left, the phase, and progress like "2 of 4".
 - Single songs loop for the whole pomodoro; playlists and albums play through with repeat on.
+- Built-in ambient sounds (brown, pink, and white noise, rain) that need no account or network.
+- A next-track button for whatever is playing.
 
 YouTube Music works by embedding its web player in a hidden window and letting the timer press
 play and pause for you; sign in once in that window and you stay signed in. Spotify works by
@@ -103,13 +105,17 @@ want to regenerate (`brew install xcodegen && xcodegen generate`).
 
 ## How it works
 
-- `PomoTunes/Timer/PomodoroEngine.swift` is the state machine: focus → break → focus … → finished.
-  It ticks once a second, writes a `TimerState` snapshot to the shared App Group, and asks
-  WidgetKit to reload on every phase change.
+- `PomoCore/` is a Swift package shared by every Apple app (Mac now, iPhone and Watch later):
+  the `PomodoroEngine` state machine (focus → break → focus … → finished), the `TimerState`
+  snapshot, `SessionConfig`, link parsing, and App Group storage. It has unit tests
+  (`cd PomoCore && swift test`).
+- `PomoTunes/AppModel.swift` wires the engine to the Mac pieces: music players, notifications,
+  and widget reloads.
 - `PomoTunes/Music/WebPlayer.swift` wraps a `WKWebView` in its own always-alive window (one for
   focus music, one for break music). It uses Safari's user agent (YouTube Music rejects WebKit's
   default one) and a small JavaScript routine that re-asserts play/pause/repeat every couple of
   seconds, because the site occasionally ignores a single `play()`.
+- `PomoTunes/Music/AmbientPlayer.swift` generates the built-in sounds with AVAudioEngine.
 - `PomoTunes/Music/SpotifyAppPlayer.swift` drives the Spotify desktop app with Apple Events
   (play a URI, pause, resume, read the current track). Single tracks are looped by re-queuing
   them when Spotify moves on; albums and playlists get repeat turned on.

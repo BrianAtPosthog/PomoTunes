@@ -1,7 +1,9 @@
 import Foundation
+import PomoCore
 
-/// Something the timer can press play and pause on. Two implementations: the embedded web
-/// player (YouTube Music) and the Spotify desktop app driven with Apple Events.
+/// Something the timer can press play and pause on. Implementations: the embedded web player
+/// (YouTube Music), the Spotify desktop app driven with Apple Events, and the built-in ambient
+/// sound generator.
 @MainActor
 protocol MusicPlayer: AnyObject {
     /// What the timer wants right now. `reconcile()` pushes it to the real player.
@@ -13,6 +15,8 @@ protocol MusicPlayer: AnyObject {
     func load(_ pick: MusicPick?)
     /// Re-asserts play/pause/repeat. Called on phase changes and every couple of seconds.
     func reconcile()
+    /// Jumps to the next track (or the next ambient sound).
+    func skipTrack()
     /// Brings the player's UI forward (the web window, or the Spotify app).
     func show()
 }

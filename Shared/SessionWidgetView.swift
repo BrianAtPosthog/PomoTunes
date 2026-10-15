@@ -1,3 +1,4 @@
+import PomoCore
 import SwiftUI
 import WidgetKit
 

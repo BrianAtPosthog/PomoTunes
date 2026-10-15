@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import PomoCore
 
 /// Drives the Spotify desktop app with Apple Events (the same thing AppleScript uses).
 /// No web sign-in or DRM involved: Spotify itself does the playing, this just presses the buttons.
@@ -50,6 +51,13 @@ final class SpotifyAppPlayer: MusicPlayer {
     }
 
     func show() { Self.activateApp() }
+
+    func skipTrack() {
+        queue.async {
+            var status = ""
+            Self.run("tell application \"Spotify\" to next track", status: &status)
+        }
+    }
 
     static func activateApp() {
         guard let url = appURL else { return }

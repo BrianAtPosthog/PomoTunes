@@ -1,4 +1,5 @@
 import AppKit
+import PomoCore
 import SwiftUI
 import WidgetKit
 
@@ -17,9 +18,10 @@ enum DebugHooks {
         guard env["POMOTUNES_AUTOSTART"] != nil || env["POMOTUNES_SNAPSHOT_DIR"] != nil || env["POMOTUNES_EXIT_AFTER"] != nil else { return }
         setlinebuf(stdout)   // so logs show up immediately when piped to a file
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            let engine = PomodoroEngine.shared
-            if let dir = env["POMOTUNES_SNAPSHOT_DIR"] { snapshot(engine: engine, to: dir) }
-            if let spec = env["POMOTUNES_AUTOSTART"] { autostart(engine: engine, spec: spec) }
+            let model = AppModel.shared
+            let engine = model.engine
+            if let dir = env["POMOTUNES_SNAPSHOT_DIR"] { snapshot(model: model, to: dir) }
+            if let spec = env["POMOTUNES_AUTOSTART"] { autostart(model: model, spec: spec) }
             if let s = env["POMOTUNES_EXIT_AFTER"], let secs = Double(s) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + secs) {
                     for w in NSApp.windows {
@@ -32,7 +34,8 @@ enum DebugHooks {
         }
     }
 
-    @MainActor private static func autostart(engine: PomodoroEngine, spec: String) {
+    @MainActor private static func autostart(model: AppModel, spec: String) {
+        let engine = model.engine
         let parts = spec.split(separator: ",", maxSplits: 4).map(String.init)
         guard parts.count >= 3, let f = Int(parts[0]), let b = Int(parts[1]), let n = Int(parts[2]) else {
             print("[debug] bad POMOTUNES_AUTOSTART spec"); return
@@ -41,27 +44,31 @@ enum DebugHooks {
         engine.config.pomodoroCount = n
         engine.config.focusPickID = nil
         engine.config.breakPickID = nil
-        if parts.count >= 4, let pick = engine.library.add(parts[3]) { engine.config.focusPickID = pick.id }
-        if parts.count >= 5, let pick = engine.library.add(parts[4]) { engine.config.breakPickID = pick.id }
+        if parts.count >= 4, let pick = model.library.add(parts[3]) { engine.config.focusPickID = pick.id }
+        if parts.count >= 5, let pick = model.library.add(parts[4]) { engine.config.breakPickID = pick.id }
         if let at = Double(ProcessInfo.processInfo.environment["POMOTUNES_PAUSE_AT"] ?? "") {
             DispatchQueue.main.asyncAfter(deadline: .now() + at) { engine.pause() }
             DispatchQueue.main.asyncAfter(deadline: .now() + at + 5) { engine.resume() }
         }
-        engine.onPhaseChange = { state in
+        let publish = engine.onPublish
+        engine.onPublish = { state in
+            publish?(state)
             print("[debug] state phase=\(state.phase.rawValue) running=\(state.isRunning) remaining=\(state.remaining()) pomodoro=\(state.currentPomodoro)/\(state.totalPomodoros) group=\(AppGroup.identifier ?? "none")")
-            print("[debug] music status=\(engine.music.status) nowPlaying=\(engine.music.nowPlaying)")
         }
-        engine.start()
+        if let s = ProcessInfo.processInfo.environment["POMOTUNES_SKIP_TRACK_AT"], let at = Double(s) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + at) { model.skipTrack(); print("[debug] skip track") }
+        }
+        model.startSession()
         // Periodically report music state so playback can be verified from the log.
         Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
             MainActor.assumeIsolated {
-                print("[debug] t=\(formatClock(engine.remainingSeconds)) phase=\(engine.state.phase.rawValue) running=\(engine.state.isRunning) music=\(engine.music.status) ♪ \(engine.music.nowPlaying)")
+                print("[debug] t=\(formatClock(engine.remainingSeconds)) phase=\(engine.state.phase.rawValue) running=\(engine.state.isRunning) music=\(model.music.status) ♪ \(model.music.nowPlaying)")
             }
         }
     }
 
     /// Renders the setup view, the running view, and the widget at both sizes to PNG files.
-    @MainActor private static func snapshot(engine: PomodoroEngine, to dir: String) {
+    @MainActor private static func snapshot(model: AppModel, to dir: String) {
         // The app is sandboxed, so arbitrary paths are refused; fall back to the sandbox container.
         var url = URL(fileURLWithPath: dir, isDirectory: true)
         if !FileManager.default.isWritableFile(atPath: dir) {
@@ -86,8 +93,8 @@ enum DebugHooks {
         }
         // Note: ImageRenderer draws SwiftUI content only; AppKit-backed controls (steppers, pickers,
         // text fields, progress bars) show up as placeholders. Use Xcode previews for those.
-        write(SetupView().environment(engine), name: "setup", size: CGSize(width: 320, height: 520))
-        write(SessionView(previewState: running).environment(engine), name: "session", size: CGSize(width: 320, height: 300))
+        write(SetupView().environment(model), name: "setup", size: CGSize(width: 320, height: 520))
+        write(SessionView(previewState: running).environment(model), name: "session", size: CGSize(width: 320, height: 300))
         write(SessionWidgetView(state: running).padding(16), name: "widget-small", size: CGSize(width: 170, height: 170))
         write(SessionWidgetView(state: running, familyOverride: .systemMedium).padding(16), name: "widget-medium", size: CGSize(width: 364, height: 170))
         write(SessionWidgetView(state: TimerState()).padding(16), name: "widget-idle", size: CGSize(width: 170, height: 170))

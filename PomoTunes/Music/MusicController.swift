@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import Observation
+import PomoCore
 
 /// Owns the players (focus music and break music) and maps timer phases onto them.
 /// Players are created lazily and never torn down, so the web view is independent of the popover.
@@ -9,6 +10,7 @@ final class MusicController {
     @ObservationIgnored private var webPlayers: [Phase: WebPlayer] = [:]
     /// One controller for the one Spotify app, shared by focus and break picks.
     @ObservationIgnored private var spotifyPlayer: SpotifyAppPlayer?
+    @ObservationIgnored private var ambientPlayer: AmbientPlayer?
     @ObservationIgnored private var focusPlayer: (any MusicPlayer)?
     @ObservationIgnored private var breakPlayer: (any MusicPlayer)?
     @ObservationIgnored private var reconcileTimer: Timer?
@@ -76,7 +78,15 @@ final class MusicController {
             (player(for: .focus, provider: .youtubeMusic) as? WebPlayer)?.openHome()
         case .spotify:
             SpotifyAppPlayer.activateApp()
+        case .ambient:
+            break
         }
+    }
+
+    /// Next track on whichever player is active right now.
+    func skipTrack() {
+        let active = currentPhase == .shortBreak && breakPick != nil ? breakPlayer : focusPlayer
+        active?.skipTrack()
     }
 
     func showActivePlayer() {
@@ -87,7 +97,7 @@ final class MusicController {
     // MARK: Private
 
     private var allPlayers: [any MusicPlayer] {
-        Array(webPlayers.values) as [any MusicPlayer] + (spotifyPlayer.map { [$0] } ?? [])
+        Array(webPlayers.values) as [any MusicPlayer] + (spotifyPlayer.map { [$0] } ?? []) + (ambientPlayer.map { [$0] } ?? [])
     }
 
     private func player(for phase: Phase, provider: MusicProvider) -> any MusicPlayer {
@@ -96,6 +106,11 @@ final class MusicController {
             if let spotifyPlayer { return spotifyPlayer }
             let p = SpotifyAppPlayer()
             spotifyPlayer = p
+            return p
+        case .ambient:
+            if let ambientPlayer { return ambientPlayer }
+            let p = AmbientPlayer()
+            ambientPlayer = p
             return p
         case .youtubeMusic:
             if let p = webPlayers[phase] { return p }

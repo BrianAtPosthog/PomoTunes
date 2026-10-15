@@ -9,31 +9,29 @@
 /* Begin PBXBuildFile section */
 		0410E75DD4D4AE758E5731B5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E3296FE11275EB581BB001A /* SwiftUI.framework */; };
 		0B7B16E1D4CF1F54EE06B882 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A35A6743A72414205ED4FD8 /* Notifier.swift */; };
-		1B667DE7E099C72486B05157 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04611E44CA238256617D671A /* AppGroup.swift */; };
 		1C3230F588A2BE4CBFEF0B3F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
 		3621823550E0080F154B5FEF /* MusicController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501281647ED0D0127630A862 /* MusicController.swift */; };
 		3B2BCDE5478D0DA2C0280A3A /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4470F40F3E5798F825EE077E /* MenuBarLabel.swift */; };
 		3C57DC34BB87B657A9910354 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C428C9D3A3B1588AEA436EE0 /* WebKit.framework */; };
 		4192BDB1EBA4C64E6A890179 /* MusicLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A4BC1FF4FDFE3F9A618151 /* MusicLibrary.swift */; };
+		478EAA7834BDA30392C58664 /* PomoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 76C24F1874D42876DA113C32 /* PomoCore */; };
 		5E2962A0219842943FFC816F /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21598420E5C4343C1356434B /* PopoverView.swift */; };
 		66DE5A27954E37E771B15F4C /* SpotifyAppPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D936193115E36BBD276954A7 /* SpotifyAppPlayer.swift */; };
+		734FE392CF275D80EBF1459D /* AmbientPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436E49156CD1810F3A2ADE59 /* AmbientPlayer.swift */; };
 		73659171B6598C1BAB8F272E /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824AF8BD0B502AB9469F4119 /* SetupView.swift */; };
 		7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */; };
 		892C6B1203A173A730AC4AAB /* PomoTunesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3FACB9165B7E6EB3CB43E1 /* PomoTunesApp.swift */; };
 		8F71BD570A35A0A77F177CD2 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A47341EBE89BCC299A30BD36 /* UserNotifications.framework */; };
-		9B4FC4225E9D1A59884ED905 /* MusicPick.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EC9DC12A28F517478A13F1E /* MusicPick.swift */; };
 		A0DBA9FEEA6089E0E5A3716B /* MusicPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B8C2169C42AB538CE9A4C99 /* MusicPlayer.swift */; };
 		A1994E7B6978701890613748 /* PomoTunesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A19B740A8A37BA2E2428858C /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FF9A8ADE8CEBB9DDDACB4B5 /* AVFoundation.framework */; };
 		A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1395A787315B0480D4D8839 /* DebugHooks.swift */; };
-		B3B17C18BF48C0889AD29E5E /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04611E44CA238256617D671A /* AppGroup.swift */; };
-		B470C7A45639FB90452CA18D /* PomodoroEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F37CE9FA94280371EA5652 /* PomodoroEngine.swift */; };
-		BEA9F40C0C20C290E0D69519 /* SessionConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9299C94F0C772B075F02ED0 /* SessionConfig.swift */; };
-		BEAFE1108B0E4193B4555A98 /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E13128F4765F0901905840 /* TimerState.swift */; };
+		D388D10D7F4BE718E8F9A41C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47BD29F353D786C2CA2521C1 /* AppModel.swift */; };
 		D9A789F20E6A770F0B906984 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */; };
 		E6975DF34BFE2C15477FB82F /* WebPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B589B4298DA22E606879BCAC /* WebPlayer.swift */; };
 		EDB9FF03A41CD004009C23FD /* SessionWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */; };
-		F1AE5A00247897977FEDDEBC /* TimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E13128F4765F0901905840 /* TimerState.swift */; };
 		F2E1E9ADD4CD9E11ED55DEAA /* SessionWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */; };
+		F629B1714C17576F09A1D745 /* PomoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9D47316485F2F5B648D6FFD6 /* PomoCore */; };
 		FBE42ED840B7B8274BB5F064 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -62,7 +60,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		04611E44CA238256617D671A /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 		0B3FACB9165B7E6EB3CB43E1 /* PomoTunesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomoTunesApp.swift; sourceTree = "<group>"; };
 		0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PomoTunesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		142201D69AE437B4D9284D71 /* PomoTunes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PomoTunes.entitlements; sourceTree = "<group>"; };
@@ -70,9 +67,11 @@
 		2B8C2169C42AB538CE9A4C99 /* MusicPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicPlayer.swift; sourceTree = "<group>"; };
 		3A35A6743A72414205ED4FD8 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
 		3E3296FE11275EB581BB001A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		3FF9A8ADE8CEBB9DDDACB4B5 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		436E49156CD1810F3A2ADE59 /* AmbientPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientPlayer.swift; sourceTree = "<group>"; };
 		4470F40F3E5798F825EE077E /* MenuBarLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarLabel.swift; sourceTree = "<group>"; };
+		47BD29F353D786C2CA2521C1 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		493312D010E975BA493D722A /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
-		4EC9DC12A28F517478A13F1E /* MusicPick.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicPick.swift; sourceTree = "<group>"; };
 		501281647ED0D0127630A862 /* MusicController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicController.swift; sourceTree = "<group>"; };
 		5109F4E456104C6858CF4DC0 /* PomoTunesWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PomoTunesWidget.entitlements; sourceTree = "<group>"; };
 		820B0CB9DBF45E329C4E1879 /* PomoTunes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PomoTunes.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -81,15 +80,13 @@
 		A1395A787315B0480D4D8839 /* DebugHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
 		A47341EBE89BCC299A30BD36 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		A639A34B59A00DCD5DA3EFEF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		A9299C94F0C772B075F02ED0 /* SessionConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionConfig.swift; sourceTree = "<group>"; };
 		B4A4BC1FF4FDFE3F9A618151 /* MusicLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicLibrary.swift; sourceTree = "<group>"; };
 		B589B4298DA22E606879BCAC /* WebPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPlayer.swift; sourceTree = "<group>"; };
+		BB59573D0CA23AEF8BB826B3 /* PomoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PomoCore; path = PomoCore; sourceTree = SOURCE_ROOT; };
 		C428C9D3A3B1588AEA436EE0 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
 		CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionWidgetView.swift; sourceTree = "<group>"; };
 		D936193115E36BBD276954A7 /* SpotifyAppPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyAppPlayer.swift; sourceTree = "<group>"; };
 		E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
-		F4E13128F4765F0901905840 /* TimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerState.swift; sourceTree = "<group>"; };
-		F8F37CE9FA94280371EA5652 /* PomodoroEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroEngine.swift; sourceTree = "<group>"; };
 		FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomoTunesWidget.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -98,6 +95,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				478EAA7834BDA30392C58664 /* PomoCore in Frameworks */,
+				A19B740A8A37BA2E2428858C /* AVFoundation.framework in Frameworks */,
 				FBE42ED840B7B8274BB5F064 /* WidgetKit.framework in Frameworks */,
 				3C57DC34BB87B657A9910354 /* WebKit.framework in Frameworks */,
 				8F71BD570A35A0A77F177CD2 /* UserNotifications.framework in Frameworks */,
@@ -108,6 +107,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F629B1714C17576F09A1D745 /* PomoCore in Frameworks */,
 				1C3230F588A2BE4CBFEF0B3F /* WidgetKit.framework in Frameworks */,
 				0410E75DD4D4AE758E5731B5 /* SwiftUI.framework in Frameworks */,
 			);
@@ -119,6 +119,7 @@
 		041B611289F58DF562FD50BE /* PomoTunes */ = {
 			isa = PBXGroup;
 			children = (
+				47BD29F353D786C2CA2521C1 /* AppModel.swift */,
 				A1395A787315B0480D4D8839 /* DebugHooks.swift */,
 				A639A34B59A00DCD5DA3EFEF /* Info.plist */,
 				142201D69AE437B4D9284D71 /* PomoTunes.entitlements */,
@@ -142,6 +143,7 @@
 		653A0D69A6735973C4CFD648 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				3FF9A8ADE8CEBB9DDDACB4B5 /* AVFoundation.framework */,
 				3E3296FE11275EB581BB001A /* SwiftUI.framework */,
 				A47341EBE89BCC299A30BD36 /* UserNotifications.framework */,
 				C428C9D3A3B1588AEA436EE0 /* WebKit.framework */,
@@ -160,12 +162,20 @@
 			path = PomoTunesWidget;
 			sourceTree = "<group>";
 		};
+		8C23ACE34C09F086168A5F93 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				BB59573D0CA23AEF8BB826B3 /* PomoCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
 		8D114059D29DD691891E51B1 /* Music */ = {
 			isa = PBXGroup;
 			children = (
+				436E49156CD1810F3A2ADE59 /* AmbientPlayer.swift */,
 				501281647ED0D0127630A862 /* MusicController.swift */,
 				B4A4BC1FF4FDFE3F9A618151 /* MusicLibrary.swift */,
-				4EC9DC12A28F517478A13F1E /* MusicPick.swift */,
 				2B8C2169C42AB538CE9A4C99 /* MusicPlayer.swift */,
 				D936193115E36BBD276954A7 /* SpotifyAppPlayer.swift */,
 				B589B4298DA22E606879BCAC /* WebPlayer.swift */,
@@ -176,6 +186,7 @@
 		91FB4B9C72C16211387B763A = {
 			isa = PBXGroup;
 			children = (
+				8C23ACE34C09F086168A5F93 /* Packages */,
 				041B611289F58DF562FD50BE /* PomoTunes */,
 				88ACA37BE0A859ACDBC6B6FF /* PomoTunesWidget */,
 				F026A11FECE30E6F121748FA /* Shared */,
@@ -188,8 +199,6 @@
 			isa = PBXGroup;
 			children = (
 				3A35A6743A72414205ED4FD8 /* Notifier.swift */,
-				F8F37CE9FA94280371EA5652 /* PomodoroEngine.swift */,
-				A9299C94F0C772B075F02ED0 /* SessionConfig.swift */,
 			);
 			path = Timer;
 			sourceTree = "<group>";
@@ -208,9 +217,7 @@
 		F026A11FECE30E6F121748FA /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				04611E44CA238256617D671A /* AppGroup.swift */,
 				CF3662D30F08000D4F7F2E28 /* SessionWidgetView.swift */,
-				F4E13128F4765F0901905840 /* TimerState.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -231,6 +238,7 @@
 			);
 			name = PomoTunesWidget;
 			packageProductDependencies = (
+				9D47316485F2F5B648D6FFD6 /* PomoCore */,
 			);
 			productName = PomoTunesWidget;
 			productReference = 0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */;
@@ -251,6 +259,7 @@
 			);
 			name = PomoTunes;
 			packageProductDependencies = (
+				76C24F1874D42876DA113C32 /* PomoCore */,
 			);
 			productName = PomoTunes;
 			productReference = 820B0CB9DBF45E329C4E1879 /* PomoTunes.app */;
@@ -284,6 +293,9 @@
 			);
 			mainGroup = 91FB4B9C72C16211387B763A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3B9E738100266EC4655ABAA4 /* XCLocalSwiftPackageReference "PomoCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 5996A87CEFFDBBCF5C163639 /* Products */;
 			projectDirPath = "";
@@ -300,10 +312,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B3B17C18BF48C0889AD29E5E /* AppGroup.swift in Sources */,
 				7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */,
 				EDB9FF03A41CD004009C23FD /* SessionWidgetView.swift in Sources */,
-				F1AE5A00247897977FEDDEBC /* TimerState.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,23 +321,20 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1B667DE7E099C72486B05157 /* AppGroup.swift in Sources */,
+				734FE392CF275D80EBF1459D /* AmbientPlayer.swift in Sources */,
+				D388D10D7F4BE718E8F9A41C /* AppModel.swift in Sources */,
 				A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */,
 				3B2BCDE5478D0DA2C0280A3A /* MenuBarLabel.swift in Sources */,
 				3621823550E0080F154B5FEF /* MusicController.swift in Sources */,
 				4192BDB1EBA4C64E6A890179 /* MusicLibrary.swift in Sources */,
-				9B4FC4225E9D1A59884ED905 /* MusicPick.swift in Sources */,
 				A0DBA9FEEA6089E0E5A3716B /* MusicPlayer.swift in Sources */,
 				0B7B16E1D4CF1F54EE06B882 /* Notifier.swift in Sources */,
 				892C6B1203A173A730AC4AAB /* PomoTunesApp.swift in Sources */,
-				B470C7A45639FB90452CA18D /* PomodoroEngine.swift in Sources */,
 				5E2962A0219842943FFC816F /* PopoverView.swift in Sources */,
-				BEA9F40C0C20C290E0D69519 /* SessionConfig.swift in Sources */,
 				D9A789F20E6A770F0B906984 /* SessionView.swift in Sources */,
 				F2E1E9ADD4CD9E11ED55DEAA /* SessionWidgetView.swift in Sources */,
 				73659171B6598C1BAB8F272E /* SetupView.swift in Sources */,
 				66DE5A27954E37E771B15F4C /* SpotifyAppPlayer.swift in Sources */,
-				BEAFE1108B0E4193B4555A98 /* TimerState.swift in Sources */,
 				E6975DF34BFE2C15477FB82F /* WebPlayer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -581,6 +588,24 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		3B9E738100266EC4655ABAA4 /* XCLocalSwiftPackageReference "PomoCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PomoCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		76C24F1874D42876DA113C32 /* PomoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PomoCore;
+		};
+		9D47316485F2F5B648D6FFD6 /* PomoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PomoCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E2FE4E5CC99BF629D49A8018 /* Project object */;
 }

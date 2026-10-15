@@ -1,4 +1,5 @@
 import AppKit
+import PomoCore
 import WebKit
 
 /// The embedded YouTube Music web player, living in its own window.
@@ -64,6 +65,10 @@ final class WebPlayer: NSObject, MusicPlayer, WKNavigationDelegate, WKUIDelegate
 
     func hide() { window.orderOut(nil) }
 
+    func skipTrack() {
+        webView.evaluateJavaScript("(function(){var b=document.querySelector('.next-button.ytmusic-player-bar, tp-yt-paper-icon-button.next-button'); if(b){b.click(); return 'next'} return 'no-next'})()") { _, _ in }
+    }
+
     /// Re-asserts the desired play/pause (and repeat) state. Called on every phase change and
     /// again every couple of seconds, because the sites sometimes ignore a single play() call.
     func reconcile() {
@@ -120,8 +125,8 @@ final class WebPlayer: NSObject, MusicPlayer, WKNavigationDelegate, WKUIDelegate
               return 'paused|' + title;
             })()
             """
-        case .spotify:
-            return "'unsupported|'"   // Spotify is driven through the desktop app, see SpotifyAppPlayer
+        case .spotify, .ambient:
+            return "'unsupported|'"   // handled by SpotifyAppPlayer / AmbientPlayer
         }
     }
 

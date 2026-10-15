@@ -1,8 +1,10 @@
+import PomoCore
 import SwiftUI
 
 /// The running (or finished) session: big countdown, phase, progress, and controls.
 struct SessionView: View {
-    @Environment(PomodoroEngine.self) private var engine
+    @Environment(AppModel.self) private var model
+    private var engine: PomodoroEngine { model.engine }
     /// For previews/snapshots: show this state instead of the engine's.
     var previewState: TimerState?
 
@@ -44,10 +46,16 @@ struct SessionView: View {
 
             dots
 
-            if !engine.music.nowPlaying.isEmpty {
+            if !model.music.nowPlaying.isEmpty {
                 HStack(spacing: 6) {
                     Image(systemName: "music.note")
-                    Text(engine.music.nowPlaying).lineLimit(1)
+                    Text(model.music.nowPlaying).lineLimit(1)
+                    Spacer()
+                    Button {
+                        model.skipTrack()
+                    } label: { Label("Next track", systemImage: "forward.fill").labelStyle(.iconOnly) }
+                    .buttonStyle(.plain)
+                    .help("Next track")
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)

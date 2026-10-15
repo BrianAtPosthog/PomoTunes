@@ -1,0 +1,34 @@
+import AppKit
+import Foundation
+import Observation
+import PomoCore
+import WidgetKit
+
+/// Wires the platform-neutral engine to the Mac-specific pieces: music players, notifications,
+/// and widget reloads. Views talk to this.
+@MainActor @Observable
+final class AppModel {
+    static let shared = AppModel()
+
+    let engine = PomodoroEngine()
+    let library = MusicLibrary()
+    let music = MusicController()
+
+    init() {
+        engine.onEnterPhase = { [unowned self] phase in music.apply(phase: phase) }
+        engine.onPlaybackChange = { [unowned self] playing in music.setPlaying(playing) }
+        engine.onNotify = { title, body in Notifier.shared.notify(title: title, body: body) }
+        engine.onPublish = { _ in WidgetCenter.shared.reloadAllTimelines() }
+        engine.onStop = { [unowned self] in music.stop() }
+    }
+
+    func startSession() {
+        Notifier.shared.requestAuthorizationIfNeeded()
+        music.prepare(focus: library.pick(id: engine.config.focusPickID),
+                      breakPick: library.pick(id: engine.config.breakPickID),
+                      loopSingleTrack: engine.config.loopSingleTrack)
+        engine.start()
+    }
+
+    func skipTrack() { music.skipTrack() }
+}

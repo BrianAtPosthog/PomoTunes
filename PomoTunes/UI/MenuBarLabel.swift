@@ -1,3 +1,4 @@
+import PomoCore
 import SwiftUI
 
 /// What shows in the menu bar: an icon when idle, the countdown while a session runs.

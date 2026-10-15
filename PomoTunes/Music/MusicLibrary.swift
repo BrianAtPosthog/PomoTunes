@@ -1,11 +1,15 @@
 import Foundation
 import Observation
+import PomoCore
 
-/// The user's saved links, persisted in the app's own UserDefaults.
+/// The user's saved links, persisted in the app's own UserDefaults, plus the built-in sounds.
 @MainActor @Observable
 final class MusicLibrary {
     private(set) var picks: [MusicPick] = []
     private static let key = "musicLibrary"
+
+    /// Built-in ambient sounds first, then the user's links.
+    var allPicks: [MusicPick] { AmbientSound.allCases.map(\.pick) + picks }
 
     init() {
         if let data = UserDefaults.standard.data(forKey: Self.key),
@@ -16,7 +20,7 @@ final class MusicLibrary {
 
     func pick(id: UUID?) -> MusicPick? {
         guard let id else { return nil }
-        return picks.first { $0.id == id }
+        return allPicks.first { $0.id == id }
     }
 
     /// Adds a pasted link. Returns the new pick, or nil if the link isn't supported.
@@ -24,7 +28,7 @@ final class MusicLibrary {
     @discardableResult
     func add(_ raw: String) -> MusicPick? {
         guard let pick = MusicPick.parse(raw) else { return nil }
-        if let existing = picks.first(where: { $0.url == pick.url }) { return existing }
+        if let existing = allPicks.first(where: { $0.url == pick.url }) { return existing }
         picks.append(pick)
         save()
         Task { [weak self] in
