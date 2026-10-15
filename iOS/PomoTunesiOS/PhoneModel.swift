@@ -55,6 +55,18 @@ final class PhoneModel {
 
     func skipTrack() { ambient.skipTrack(); nowPlaying = ambient.nowPlaying }
 
+    /// Developer hook: `POMOTUNES_AUTOSTART="focusSec,breakSec,count[,pickURL]"` starts a session
+    /// on launch (pass it to `simctl launch` as SIMCTL_CHILD_POMOTUNES_AUTOSTART). No-op otherwise.
+    func debugAutostartIfRequested() {
+        guard let spec = ProcessInfo.processInfo.environment["POMOTUNES_AUTOSTART"], engine.state.phase == .idle else { return }
+        let parts = spec.split(separator: ",", maxSplits: 3).map(String.init)
+        guard parts.count >= 3, let f = Int(parts[0]), let b = Int(parts[1]), let n = Int(parts[2]) else { return }
+        engine.debugDurations = (f, b)
+        engine.config.pomodoroCount = n
+        engine.config.focusPickID = parts.count >= 4 ? library.add(parts[3])?.id : nil
+        startSession()
+    }
+
     private func apply(phase: Phase, playing: Bool) {
         let pick: MusicPick? = phase == .focus ? focusPick : (phase == .shortBreak ? breakPick : nil)
         guard let pick, playing else {
