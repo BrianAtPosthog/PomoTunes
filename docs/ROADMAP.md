@@ -24,12 +24,26 @@ and is the only one that drives music. Watches relay through their phones.
 
 ## Phases
 
-1. **Mac** (now): shared `PomoCore` Swift package (engine, models, sync protocol), skip track,
-   built-in ambient sounds, design pass + app icon.
-2. **Sync**: Firestore document + anonymous/Google sign-in, Mac as first host.
-3. **iPhone + widget**, then **Apple Watch**.
+1. **Mac** — done 2026-10-15: `PomoCore` package with tests, skip track, ambient sounds,
+   design pass + app icon.
+2. **Sync**: Firestore document + anonymous/Google sign-in, Mac as first host. Waiting on
+   Brian's Firebase project (`GoogleService-Info.plist`).
+3. **iPhone + widget** — built 2026-10-15, runs in the iOS Simulator (ambient audio, local
+   notifications, catch-up after suspension). **Apple Watch** — built, embedded in the iPhone
+   app, syncs over WatchConnectivity; not yet run in a simulator. Spotify on the phone needs
+   a Spotify developer app (client ID) — Brian to register at developer.spotify.com.
 4. **Android + widget**, then **Wear OS**.
 5. **Web app** + download page.
+
+## Build targets and schemes
+
+| Scheme | Destination | Notes |
+|---|---|---|
+| PomoTunes | My Mac | menu bar app + Mac widget |
+| PomoTunesiOS | iPhone simulator or device | embeds the iOS widget and the Watch app |
+| PomoTunesWatch | Watch simulator (paired) | normally run via the iPhone scheme |
+
+Regenerate the project with `xcodegen generate` after adding files.
 
 ## Known constraints
 
