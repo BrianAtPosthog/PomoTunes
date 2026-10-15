@@ -13,7 +13,10 @@ final class PhoneModel {
     let engine = PomodoroEngine()
     let library = MusicLibrary()
     private let ambient = AmbientPlayer()
-    private(set) var nowPlaying = ""
+    @ObservationIgnored private let watch = WatchBridge()
+    private(set) var nowPlaying = "" {
+        didSet { watch.send(SessionSnapshot(state: engine.state, nowPlaying: nowPlaying)) }
+    }
 
     private var focusPick: MusicPick?
     private var breakPick: MusicPick?
@@ -22,9 +25,19 @@ final class PhoneModel {
         engine.onEnterPhase = { [unowned self] phase in apply(phase: phase, playing: true) }
         engine.onPlaybackChange = { [unowned self] playing in apply(phase: engine.state.phase, playing: playing) }
         engine.onNotify = { _, _ in }   // phase-change alerts are scheduled ahead, see schedule()
-        engine.onPublish = { [unowned self] _ in
+        engine.onPublish = { [unowned self] state in
             WidgetCenter.shared.reloadAllTimelines()
             scheduleNotifications()
+            watch.send(SessionSnapshot(state: state, nowPlaying: nowPlaying))
+        }
+        watch.onCommand = { [unowned self] command in
+            switch command {
+            case .pause: engine.pause()
+            case .resume: engine.resume()
+            case .skip: engine.skip()
+            case .reset: engine.reset()
+            case .skipTrack: skipTrack()
+            }
         }
         engine.onStop = { [unowned self] in
             ambient.desiredPlaying = false

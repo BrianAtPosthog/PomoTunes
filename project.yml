@@ -6,6 +6,7 @@ options:
   deploymentTarget:
     macOS: "14.0"
     iOS: "17.0"
+    watchOS: "10.0"
   createIntermediateGroups: true
   generateEmptyDirectories: true
 settings:
@@ -110,8 +111,10 @@ targets:
       - package: PomoCore
       - target: PomoTunesWidgetiOS
         embed: true
+      - target: PomoTunesWatch
       - sdk: AVFoundation.framework
       - sdk: WidgetKit.framework
+      - sdk: WatchConnectivity.framework
     entitlements:
       path: iOS/PomoTunesiOS/PomoTunesiOS.entitlements
       properties:
@@ -162,3 +165,30 @@ targets:
         SKIP_INSTALL: true
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+
+  # ---------- Apple Watch (companion of the iPhone app) ----------
+  PomoTunesWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - watchOS/PomoTunesWatch
+      - path: Shared/UI/Theme.swift
+      - path: Shared/Music/SyncMessages.swift
+      - path: PomoTunes/Assets.xcassets
+    dependencies:
+      - package: PomoCore
+      - sdk: WatchConnectivity.framework
+    info:
+      path: watchOS/PomoTunesWatch/Info.plist
+      properties:
+        CFBundleDisplayName: PomoTunes
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.brianyoung.pomotunes
+        WKWatchOnly: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianyoung.pomotunes.watchkitapp
+        PRODUCT_NAME: PomoTunesWatch
+        TARGETED_DEVICE_FAMILY: "4"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

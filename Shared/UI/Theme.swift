@@ -15,6 +15,8 @@ enum Theme {
     static var background: Color {
         #if os(macOS)
         Color(nsColor: .windowBackgroundColor)
+        #elseif os(watchOS)
+        Color.black
         #else
         Color(uiColor: .systemBackground)
         #endif
