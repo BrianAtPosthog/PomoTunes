@@ -22,7 +22,7 @@ struct SessionWidgetView: View {
             case .focus, .shortBreak: activeView
             }
         }
-        .containerBackground(for: .widget) { Color(nsColor: .windowBackgroundColor) }
+        .containerBackground(for: .widget) { Theme.background }
     }
 
     private var activeView: some View {

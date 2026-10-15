@@ -1,0 +1,91 @@
+import Foundation
+import Observation
+import PomoCore
+import UIKit
+import UserNotifications
+import WidgetKit
+
+/// Wires the shared engine to the phone: music, local notifications, and widget reloads.
+/// Music on the phone: built-in ambient sounds play in the app; YouTube Music and Spotify
+/// are opened in their own apps (Spotify's phone SDK comes in a later step).
+@MainActor @Observable
+final class PhoneModel {
+    let engine = PomodoroEngine()
+    let library = MusicLibrary()
+    private let ambient = AmbientPlayer()
+    private(set) var nowPlaying = ""
+
+    private var focusPick: MusicPick?
+    private var breakPick: MusicPick?
+
+    init() {
+        engine.onEnterPhase = { [unowned self] phase in apply(phase: phase, playing: true) }
+        engine.onPlaybackChange = { [unowned self] playing in apply(phase: engine.state.phase, playing: playing) }
+        engine.onNotify = { _, _ in }   // phase-change alerts are scheduled ahead, see schedule()
+        engine.onPublish = { [unowned self] _ in
+            WidgetCenter.shared.reloadAllTimelines()
+            scheduleNotifications()
+        }
+        engine.onStop = { [unowned self] in
+            ambient.desiredPlaying = false
+            ambient.reconcile()
+            nowPlaying = ""
+        }
+    }
+
+    func startSession() {
+        focusPick = library.pick(id: engine.config.focusPickID)
+        breakPick = library.pick(id: engine.config.breakPickID)
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+        engine.start()
+    }
+
+    func skipTrack() { ambient.skipTrack(); nowPlaying = ambient.nowPlaying }
+
+    private func apply(phase: Phase, playing: Bool) {
+        let pick: MusicPick? = phase == .focus ? focusPick : (phase == .shortBreak ? breakPick : nil)
+        guard let pick, playing else {
+            ambient.desiredPlaying = false
+            ambient.reconcile()
+            if phase == .shortBreak, breakPick == nil { nowPlaying = "" }
+            return
+        }
+        switch pick.provider {
+        case .ambient:
+            ambient.load(pick)
+            ambient.desiredPlaying = true
+            ambient.reconcile()
+            nowPlaying = ambient.nowPlaying
+        case .youtubeMusic, .spotify:
+            ambient.desiredPlaying = false
+            ambient.reconcile()
+            nowPlaying = pick.title
+            // No background control on phones: hand the link to the service's own app.
+            UIApplication.shared.open(pick.url)
+        }
+    }
+
+    /// One local notification per upcoming phase change, so they fire even when suspended.
+    private func scheduleNotifications() {
+        let center = UNUserNotificationCenter.current()
+        center.removeAllPendingNotificationRequests()
+        for item in engine.upcomingPhaseEnds() {
+            let content = UNMutableNotificationContent()
+            let isLast = item.phase == .focus && item.pomodoro >= engine.state.totalPomodoros
+            if isLast {
+                content.title = "Session complete"
+                content.body = "All \(engine.state.totalPomodoros) pomodoros done. Nice work."
+            } else if item.phase == .focus {
+                content.title = "Break time"
+                content.body = "Pomodoro \(item.pomodoro) of \(engine.state.totalPomodoros) done."
+            } else {
+                content.title = "Focus"
+                content.body = "Pomodoro \(item.pomodoro + 1) of \(engine.state.totalPomodoros)."
+            }
+            content.sound = .default
+            let seconds = max(1, item.date.timeIntervalSinceNow)
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+            center.add(UNNotificationRequest(identifier: "phase-\(item.date.timeIntervalSince1970)", content: content, trigger: trigger))
+        }
+    }
+}

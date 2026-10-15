@@ -26,6 +26,10 @@ final class AmbientPlayer: MusicPlayer {
     func reconcile() {
         guard pick != nil else { return }
         if desiredPlaying, !audio.isRunning {
+            #if os(iOS)
+            try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+            try? AVAudioSession.sharedInstance().setActive(true)
+            #endif
             do { try audio.start(); lastStatus = "playing" } catch { lastStatus = "audio-error" }
         } else if !desiredPlaying, audio.isRunning {
             audio.pause()

@@ -20,7 +20,7 @@ swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macosx14.0 -sdk
   -D DEBUG -I dist -L dist -lPomoCore \
   -framework AppKit -framework SwiftUI -framework WebKit -framework WidgetKit -framework UserNotifications -framework AVFoundation \
   -o "$OUT/Contents/MacOS/PomoTunes" \
-  PomoTunes/*.swift PomoTunes/*/*.swift Shared/*.swift
+  PomoTunes/*.swift PomoTunes/*/*.swift Shared/*/*.swift
 cat > "$OUT/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

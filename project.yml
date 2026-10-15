@@ -5,6 +5,7 @@ options:
   bundleIdPrefix: com.brianyoung
   deploymentTarget:
     macOS: "14.0"
+    iOS: "17.0"
   createIntermediateGroups: true
   generateEmptyDirectories: true
 settings:
@@ -26,7 +27,8 @@ targets:
     platform: macOS
     sources:
       - PomoTunes
-      - Shared
+      - Shared/UI
+      - Shared/Music
     dependencies:
       - package: PomoCore
       - target: PomoTunesWidget
@@ -70,7 +72,7 @@ targets:
     platform: macOS
     sources:
       - PomoTunesWidget
-      - Shared
+      - Shared/UI
     dependencies:
       - package: PomoCore
       - sdk: WidgetKit.framework
@@ -91,6 +93,72 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.brianyoung.pomotunes.widget
         PRODUCT_NAME: PomoTunesWidget
+        SKIP_INSTALL: true
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground
+
+  # ---------- iPhone ----------
+  PomoTunesiOS:
+    type: application
+    platform: iOS
+    sources:
+      - iOS/PomoTunesiOS
+      - Shared/UI
+      - Shared/Music
+      - path: PomoTunes/Assets.xcassets
+    dependencies:
+      - package: PomoCore
+      - target: PomoTunesWidgetiOS
+        embed: true
+      - sdk: AVFoundation.framework
+      - sdk: WidgetKit.framework
+    entitlements:
+      path: iOS/PomoTunesiOS/PomoTunesiOS.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.brianyoung.pomotunes
+    info:
+      path: iOS/PomoTunesiOS/Info.plist
+      properties:
+        CFBundleDisplayName: PomoTunes
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        LSApplicationQueriesSchemes: [youtubemusic, spotify]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianyoung.pomotunes
+        PRODUCT_NAME: PomoTunes
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  PomoTunesWidgetiOS:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PomoTunesWidget
+        excludes: ["Info.plist", "*.entitlements"]   # those belong to the Mac widget
+      - Shared/UI
+    dependencies:
+      - package: PomoCore
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    entitlements:
+      path: iOS/PomoTunesWidgetiOS.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.brianyoung.pomotunes
+    info:
+      path: iOS/PomoTunesWidgetiOS-Info.plist
+      properties:
+        CFBundleDisplayName: PomoTunes Session
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianyoung.pomotunes.widget
+        PRODUCT_NAME: PomoTunesWidgetiOS
         SKIP_INSTALL: true
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME: WidgetBackground

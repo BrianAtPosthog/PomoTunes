@@ -11,6 +11,15 @@ enum Theme {
         }
     }
 
+    /// Window/widget background that follows light and dark mode on every platform.
+    static var background: Color {
+        #if os(macOS)
+        Color(nsColor: .windowBackgroundColor)
+        #else
+        Color(uiColor: .systemBackground)
+        #endif
+    }
+
     static func countdownFont(size: CGFloat) -> Font {
         .system(size: size, weight: .light, design: .rounded)
     }
