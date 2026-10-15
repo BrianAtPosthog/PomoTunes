@@ -75,6 +75,7 @@ public final class PomodoroEngine {
     public func skip() {
         guard state.isActive else { return }
         log("skipped \(state.phase.rawValue)")
+        now = Date()
         advance()
     }
 
@@ -89,15 +90,46 @@ public final class PomodoroEngine {
 
     // MARK: Phase machine
 
-    private func tick() {
-        now = Date()
-        if state.isRunning, let end = state.phaseEnd, now >= end {
+    private func tick() { catchUp() }
+
+    /// Advances through every phase whose end has already passed. Called every second while
+    /// running, and by hosts when they come back to the foreground after being suspended
+    /// (phones), so a session keeps correct time even if no ticks were delivered for a while.
+    public func catchUp() {
+        let wallClock = Date()
+        var guardCount = 0
+        while state.isRunning, let end = state.phaseEnd, wallClock >= end, guardCount < 64 {
+            now = end          // the next phase starts exactly when this one ended
             advance()
+            guardCount += 1
         }
+        now = wallClock
     }
 
+    /// Ends of the upcoming phases, for hosts that schedule local notifications ahead of time.
+    /// Starts from the current phase and projects forward through the rest of the session.
+    public func upcomingPhaseEnds() -> [(date: Date, phase: Phase, pomodoro: Int)] {
+        guard state.isRunning, var end = state.phaseEnd else { return [] }
+        var result: [(Date, Phase, Int)] = []
+        var phase = state.phase
+        var pomodoro = state.currentPomodoro
+        while phase == .focus || phase == .shortBreak {
+            result.append((end, phase, pomodoro))
+            if phase == .focus {
+                if pomodoro >= state.totalPomodoros { break }
+                phase = .shortBreak
+                end = end.addingTimeInterval(Double(breakSeconds))
+            } else {
+                phase = .focus
+                pomodoro += 1
+                end = end.addingTimeInterval(Double(focusSeconds))
+            }
+        }
+        return result
+    }
+
+    /// Moves to the next phase, starting it at `now` (callers set `now` first).
     private func advance() {
-        now = Date()
         switch state.phase {
         case .focus:
             if state.currentPomodoro >= state.totalPomodoros {
@@ -136,6 +168,11 @@ public final class PomodoroEngine {
         onNotify?("Session complete", "All \(state.totalPomodoros) pomodoros done. Nice work.")
         publish()
         log("finished")
+    }
+
+    /// Moves the current phase's end into the past, as if time had passed while suspended.
+    public func rewindForTesting(seconds: TimeInterval) {
+        state.phaseEnd = state.phaseEnd?.addingTimeInterval(-seconds)
     }
 
     private func publish() {

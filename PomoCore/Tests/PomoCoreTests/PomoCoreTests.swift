@@ -58,6 +58,34 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(engine.state.phase, .idle)
     }
 
+    func testCatchUpAdvancesThroughMissedPhases() {
+        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        engine.config.pomodoroCount = 3
+        engine.debugDurations = (focus: 10, breakTime: 5)
+        engine.start()
+        // Pretend 26 seconds passed while suspended: focus(10) + break(5) + focus(10) + 1s into break.
+        engine.rewindForTesting(seconds: 26)
+        engine.catchUp()
+        XCTAssertEqual(engine.state.phase, .shortBreak)
+        XCTAssertEqual(engine.state.currentPomodoro, 2)
+        XCTAssertEqual(engine.remainingSeconds, 4)
+        // And all the way past the end.
+        engine.rewindForTesting(seconds: 1000)
+        engine.catchUp()
+        XCTAssertEqual(engine.state.phase, .finished)
+    }
+
+    func testUpcomingPhaseEnds() {
+        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        engine.config.pomodoroCount = 2
+        engine.debugDurations = (focus: 10, breakTime: 5)
+        engine.start()
+        let ends = engine.upcomingPhaseEnds()
+        XCTAssertEqual(ends.map(\.phase), [.focus, .shortBreak, .focus])
+        XCTAssertEqual(ends.map(\.pomodoro), [1, 1, 2])
+        XCTAssertEqual(ends[2].date.timeIntervalSince(ends[0].date), 15, accuracy: 0.01)
+    }
+
     func testClockFormat() {
         XCTAssertEqual(formatClock(65), "01:05")
         XCTAssertEqual(formatClock(3600), "1:00:00")
