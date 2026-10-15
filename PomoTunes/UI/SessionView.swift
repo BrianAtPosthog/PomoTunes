@@ -1,7 +1,7 @@
 import PomoCore
 import SwiftUI
 
-/// The running (or finished) session: big countdown, phase, progress, and controls.
+/// The running (or finished) session: countdown inside a progress ring, phase, controls.
 struct SessionView: View {
     @Environment(AppModel.self) private var model
     private var engine: PomodoroEngine { model.engine }
@@ -10,56 +10,47 @@ struct SessionView: View {
 
     private var state: TimerState { previewState ?? engine.state }
     private var remaining: Int { previewState?.remaining() ?? engine.remainingSeconds }
-    private var accent: Color { state.phase == .shortBreak ? .teal : .orange }
+    private var progress: Double { previewState?.progress() ?? engine.phaseProgress }
+    private var accent: Color { Theme.accent(for: state.phase) }
 
     var body: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 16) {
             if state.phase == .finished { finished } else { active }
             FooterBar()
         }
-        .padding(14)
+        .padding(16)
     }
 
     private var active: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 6) {
-                Image(systemName: state.phase.symbolName)
-                Text(state.phase.title)
-                if !state.isRunning {
-                    Text("Paused")
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 6).padding(.vertical, 2)
-                        .background(.quaternary, in: Capsule())
-                }
+        VStack(spacing: 14) {
+            HStack(spacing: 8) {
+                Label(state.phase.title, systemImage: state.phase.symbolName)
+                    .font(.headline)
+                    .foregroundStyle(accent)
+                if !state.isRunning { Pill(text: "Paused") }
                 Spacer()
                 Text("\(state.currentPomodoro) of \(state.totalPomodoros)")
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
             }
-            .font(.headline)
-            .foregroundStyle(accent)
 
-            Text(formatClock(remaining))
-                .font(.system(size: 56, weight: .light, design: .rounded))
-                .monospacedDigit()
-
-            ProgressView(value: progress).tint(accent)
-
-            dots
-
-            if !model.music.nowPlaying.isEmpty {
-                HStack(spacing: 6) {
-                    Image(systemName: "music.note")
-                    Text(model.music.nowPlaying).lineLimit(1)
-                    Spacer()
-                    Button {
-                        model.skipTrack()
-                    } label: { Label("Next track", systemImage: "forward.fill").labelStyle(.iconOnly) }
-                    .buttonStyle(.plain)
-                    .help("Next track")
+            ProgressRing(progress: progress, accent: accent, lineWidth: 11) {
+                VStack(spacing: 2) {
+                    Text(formatClock(remaining))
+                        .font(Theme.countdownFont(size: 52))
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                    Text(state.isRunning ? "remaining" : "paused")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
             }
+            .frame(width: 190, height: 190)
+            .padding(.vertical, 2)
+
+            PomodoroDots(current: state.currentPomodoro, total: state.totalPomodoros, phase: state.phase, accent: accent)
+
+            nowPlaying
 
             HStack(spacing: 10) {
                 Button {
@@ -69,23 +60,54 @@ struct SessionView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(accent)
                 .keyboardShortcut(.space, modifiers: [])
 
                 Button {
                     engine.skip()
                 } label: { Label("Skip", systemImage: "forward.end.fill") }
+                    .help("Skip to the next phase")
 
                 Button(role: .destructive) {
                     engine.reset()
-                } label: { Label("Reset", systemImage: "stop.fill") }
+                } label: { Image(systemName: "stop.fill") }
+                    .help("End the session")
             }
             .controlSize(.large)
         }
     }
 
+    @ViewBuilder private var nowPlaying: some View {
+        let title = model.music.nowPlaying
+        HStack(spacing: 8) {
+            Image(systemName: "music.note")
+                .foregroundStyle(accent)
+            Text(title.isEmpty ? (state.phase == .shortBreak ? "Music paused" : "No music") : title)
+                .lineLimit(1)
+                .foregroundStyle(title.isEmpty ? .secondary : .primary)
+            Spacer()
+            if !title.isEmpty {
+                Button {
+                    model.skipTrack()
+                } label: { Image(systemName: "forward.fill") }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                    .help("Next track")
+            }
+        }
+        .font(.callout)
+        .padding(.horizontal, 12).padding(.vertical, 8)
+        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
     private var finished: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(.green)
+        VStack(spacing: 14) {
+            ProgressRing(progress: 1, accent: accent, lineWidth: 11) {
+                Image(systemName: "checkmark")
+                    .font(.system(size: 48, weight: .semibold))
+                    .foregroundStyle(accent)
+            }
+            .frame(width: 150, height: 150)
             Text("Session complete").font(.title3.weight(.semibold))
             Text("\(state.totalPomodoros) pomodoro\(state.totalPomodoros == 1 ? "" : "s") done. Nice work.")
                 .foregroundStyle(.secondary)
@@ -95,22 +117,8 @@ struct SessionView: View {
                 Label("New Session", systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
+            .tint(accent)
             .controlSize(.large)
-        }
-    }
-
-    private var progress: Double {
-        guard state.phaseDuration > 0 else { return 0 }
-        return min(1, max(0, 1 - Double(remaining) / Double(state.phaseDuration)))
-    }
-
-    private var dots: some View {
-        HStack(spacing: 6) {
-            ForEach(1...max(state.totalPomodoros, 1), id: \.self) { i in
-                Circle()
-                    .fill(i < state.currentPomodoro ? accent : (i == state.currentPomodoro ? accent.opacity(0.5) : Color.secondary.opacity(0.25)))
-                    .frame(width: 8, height: 8)
-            }
         }
     }
 }

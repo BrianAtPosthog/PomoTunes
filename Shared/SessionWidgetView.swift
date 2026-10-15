@@ -12,7 +12,7 @@ struct SessionWidgetView: View {
     @Environment(\.widgetFamily) private var environmentFamily
     private var family: WidgetFamily { familyOverride ?? environmentFamily }
 
-    private var accent: Color { state.phase == .shortBreak ? .teal : .orange }
+    private var accent: Color { Theme.accent(for: state.phase) }
 
     var body: some View {
         Group {
@@ -44,7 +44,7 @@ struct SessionWidgetView: View {
             Spacer(minLength: 0)
 
             countdown
-                .font(.system(size: family == .systemSmall ? 38 : 44, weight: .medium, design: .rounded))
+                .font(Theme.countdownFont(size: family == .systemSmall ? 40 : 46))
                 .monospacedDigit()
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
@@ -93,7 +93,7 @@ struct SessionWidgetView: View {
 
     private var idleView: some View {
         VStack(spacing: 8) {
-            Image(systemName: "timer").font(.largeTitle).foregroundStyle(.orange)
+            Image(systemName: "timer").font(.largeTitle).foregroundStyle(Theme.accent(for: .focus))
             Text("No session").font(.headline)
             Text("Start one from the menu bar").font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
@@ -102,7 +102,7 @@ struct SessionWidgetView: View {
 
     private var finishedView: some View {
         VStack(spacing: 8) {
-            Image(systemName: "checkmark.circle.fill").font(.largeTitle).foregroundStyle(.green)
+            Image(systemName: "checkmark.circle.fill").font(.largeTitle).foregroundStyle(Theme.accent(for: .finished))
             Text("Session complete").font(.headline)
             Text("\(state.totalPomodoros) pomodoro\(state.totalPomodoros == 1 ? "" : "s") done").font(.caption).foregroundStyle(.secondary)
         }

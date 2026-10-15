@@ -8,83 +8,90 @@ struct SetupView: View {
     @State private var linkError: String?
     @State private var showSaved = false
 
+    private let presets: [(String, Int, Int, Int)] = [("25 / 5 × 4", 25, 5, 4), ("50 / 10 × 3", 50, 10, 3), ("15 / 3 × 6", 15, 3, 6)]
+
     var body: some View {
         @Bindable var engine = model.engine
         VStack(alignment: .leading, spacing: 14) {
             header
 
-            GroupBox("Session") {
-                VStack(spacing: 8) {
-                    stepperRow("Focus", value: $engine.config.focusMinutes, range: SessionConfig.focusRange, unit: "min")
-                    stepperRow("Break", value: $engine.config.breakMinutes, range: SessionConfig.breakRange, unit: "min")
-                    stepperRow("Pomodoros", value: $engine.config.pomodoroCount, range: SessionConfig.countRange, unit: "")
-                    HStack {
-                        Text("Total").foregroundStyle(.secondary)
-                        Spacer()
-                        Text(totalDescription).foregroundStyle(.secondary)
+            section("Session") {
+                HStack(spacing: 6) {
+                    ForEach(presets, id: \.0) { preset in
+                        Button(preset.0) {
+                            engine.config.focusMinutes = preset.1
+                            engine.config.breakMinutes = preset.2
+                            engine.config.pomodoroCount = preset.3
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                        .tint(isPreset(preset) ? Theme.accent(for: .focus) : nil)
                     }
-                    .font(.caption)
                 }
-                .padding(.top, 4)
+                stepperRow("Focus", value: $engine.config.focusMinutes, range: SessionConfig.focusRange, unit: "min")
+                stepperRow("Break", value: $engine.config.breakMinutes, range: SessionConfig.breakRange, unit: "min")
+                stepperRow("Pomodoros", value: $engine.config.pomodoroCount, range: SessionConfig.countRange, unit: "")
+                HStack {
+                    Text("Total").foregroundStyle(.secondary)
+                    Spacer()
+                    Text(totalDescription).foregroundStyle(.secondary)
+                }
+                .font(.caption)
             }
 
-            GroupBox("Music") {
-                VStack(alignment: .leading, spacing: 8) {
-                    Picker("Focus", selection: $engine.config.focusPickID) {
-                        Text("None").tag(UUID?.none)
-                        ForEach(model.library.allPicks) { pick in
-                            Text(pick.title).tag(Optional(pick.id))
-                        }
-                    }
-                    Picker("Break", selection: $engine.config.breakPickID) {
-                        Text("Pause the music").tag(UUID?.none)
-                        ForEach(model.library.allPicks) { pick in
-                            Text(pick.title).tag(Optional(pick.id))
-                        }
-                    }
-                    Toggle("Loop single songs", isOn: $engine.config.loopSingleTrack)
-                        .toggleStyle(.checkbox)
-                        .font(.callout)
-
-                    Divider()
-
-                    HStack(spacing: 6) {
-                        TextField("Paste a YouTube Music, YouTube, or Spotify link", text: $linkText)
-                            .textFieldStyle(.roundedBorder)
-                            .onSubmit(addLink)
-                        Button("Add", action: addLink)
-                            .disabled(linkText.trimmingCharacters(in: .whitespaces).isEmpty)
-                    }
-                    if let linkError {
-                        Text(linkError).font(.caption).foregroundStyle(.red)
-                    }
-                    if !model.library.picks.isEmpty {
-                        DisclosureGroup(isExpanded: $showSaved) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(model.library.picks) { pick in
-                                    HStack {
-                                        Image(systemName: pick.provider == .spotify ? "waveform" : "play.rectangle")
-                                            .foregroundStyle(.secondary)
-                                        Text(pick.title).lineLimit(1)
-                                        Spacer()
-                                        Button {
-                                            model.library.remove(id: pick.id)
-                                            if model.engine.config.focusPickID == pick.id { model.engine.config.focusPickID = nil }
-                                            if model.engine.config.breakPickID == pick.id { model.engine.config.breakPickID = nil }
-                                        } label: { Image(systemName: "trash") }
-                                        .buttonStyle(.plain)
-                                        .foregroundStyle(.secondary)
-                                    }
-                                    .font(.callout)
-                                }
-                            }
-                            .padding(.top, 4)
-                        } label: {
-                            Text("Saved links (\(model.library.picks.count))").font(.callout)
-                        }
+            section("Music") {
+                Picker("Focus", selection: $engine.config.focusPickID) {
+                    Text("None").tag(UUID?.none)
+                    ForEach(model.library.allPicks) { pick in
+                        Label(pick.title, systemImage: symbol(for: pick)).tag(Optional(pick.id))
                     }
                 }
-                .padding(.top, 4)
+                Picker("Break", selection: $engine.config.breakPickID) {
+                    Text("Pause the music").tag(UUID?.none)
+                    ForEach(model.library.allPicks) { pick in
+                        Label(pick.title, systemImage: symbol(for: pick)).tag(Optional(pick.id))
+                    }
+                }
+                Toggle("Loop single songs", isOn: $engine.config.loopSingleTrack)
+                    .toggleStyle(.checkbox)
+                    .font(.callout)
+
+                Divider().padding(.vertical, 2)
+
+                HStack(spacing: 6) {
+                    TextField("Paste a YouTube Music, YouTube, or Spotify link", text: $linkText)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit(addLink)
+                    Button("Add", action: addLink)
+                        .disabled(linkText.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+                if let linkError {
+                    Text(linkError).font(.caption).foregroundStyle(.red)
+                }
+                if !model.library.picks.isEmpty {
+                    DisclosureGroup(isExpanded: $showSaved) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            ForEach(model.library.picks) { pick in
+                                HStack {
+                                    Image(systemName: symbol(for: pick)).foregroundStyle(.secondary)
+                                    Text(pick.title).lineLimit(1)
+                                    Spacer()
+                                    Button {
+                                        model.library.remove(id: pick.id)
+                                        if model.engine.config.focusPickID == pick.id { model.engine.config.focusPickID = nil }
+                                        if model.engine.config.breakPickID == pick.id { model.engine.config.breakPickID = nil }
+                                    } label: { Image(systemName: "trash") }
+                                    .buttonStyle(.plain)
+                                    .foregroundStyle(.secondary)
+                                }
+                                .font(.callout)
+                            }
+                        }
+                        .padding(.top, 4)
+                    } label: {
+                        Text("Saved links (\(model.library.picks.count))").font(.callout)
+                    }
+                }
             }
 
             Button {
@@ -95,22 +102,49 @@ struct SetupView: View {
             }
             .controlSize(.large)
             .buttonStyle(.borderedProminent)
+            .tint(Theme.accent(for: .focus))
             .keyboardShortcut(.defaultAction)
 
-            Text("Sign in to YouTube Music or Spotify once in the player window and the app stays signed in.")
+            Text("Sign in to YouTube Music once in the player window and the app stays signed in. Spotify plays through the Spotify app.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
 
             FooterBar()
         }
-        .padding(14)
+        .padding(16)
     }
 
     private var header: some View {
         HStack(spacing: 8) {
-            Image(systemName: "timer").font(.title2).foregroundStyle(.orange)
+            ProgressRing(progress: 0.72, accent: Theme.accent(for: .focus), lineWidth: 3) { EmptyView() }
+                .frame(width: 22, height: 22)
             Text("PomoTunes").font(.title3.weight(.semibold))
             Spacer()
+        }
+    }
+
+    private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title.uppercased())
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .tracking(0.5)
+            content()
+        }
+        .padding(12)
+        .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private func isPreset(_ p: (String, Int, Int, Int)) -> Bool {
+        let c = model.engine.config
+        return c.focusMinutes == p.1 && c.breakMinutes == p.2 && c.pomodoroCount == p.3
+    }
+
+    private func symbol(for pick: MusicPick) -> String {
+        switch pick.provider {
+        case .youtubeMusic: return "play.rectangle"
+        case .spotify: return "waveform"
+        case .ambient: return "cloud.rain"
         }
     }
 
