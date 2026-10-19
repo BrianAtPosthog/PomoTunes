@@ -44,7 +44,7 @@ final class AppModel {
 
     func skipTrack() { music.skipTrack() }
 
-    /// The onboarding demo: one minute of focus with the built-in lo-fi, then a 20-second break.
+    /// The onboarding demo: two short focus blocks with the built-in lo-fi around a 20-second break.
     func startDemo() {
         Notifier.shared.requestAuthorizationIfNeeded()
         music.prepare(focus: LibraryGenre.lofi.pick, breakPick: nil, loopSingleTrack: true)

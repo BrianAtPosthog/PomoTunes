@@ -2,7 +2,7 @@ import PomoCore
 import SwiftUI
 
 /// First-launch walkthrough shared by the Mac popover and the iPhone app. Four short cards and a
-/// "Try a 1-minute demo" button that runs a 60-second focus / 20-second break session.
+/// "Try a 2-minute demo" button that runs two 45-second focus blocks around a 20-second break.
 struct OnboardingView: View {
     var compact = false
     var onDemo: () -> Void
@@ -69,7 +69,7 @@ struct OnboardingView: View {
                     Button("Skip", action: onDone).buttonStyle(.plain).foregroundStyle(.secondary).font(.callout)
                 } else {
                     Button(action: onDemo) {
-                        Label("Try a 1-minute demo", systemImage: "play.fill").frame(maxWidth: .infinity)
+                        Label("Try a 2-minute demo", systemImage: "play.fill").frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(Theme.accent(for: .focus))

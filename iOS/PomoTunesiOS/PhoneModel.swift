@@ -91,7 +91,7 @@ final class PhoneModel {
         if let localPlayer, !localPlayer.nowPlaying.isEmpty { nowPlaying = localPlayer.nowPlaying }
     }
 
-    /// The onboarding demo: one minute of focus with the built-in lo-fi, then a 20-second break.
+    /// The onboarding demo: two short focus blocks with the built-in lo-fi around a 20-second break.
     func startDemo() {
         focusPick = LibraryGenre.lofi.pick
         breakPick = nil

@@ -57,10 +57,10 @@ public final class PomodoroEngine {
         log("session started: \(config.pomodoroCount) × \(focusSeconds)s focus / \(breakSeconds)s break")
     }
 
-    /// A 60-second focus + 20-second break, one round, so new users can see the whole flow.
-    /// Leaves the saved configuration alone.
+    /// Two 45-second focus blocks around a 20-second break (under two minutes) so new users see
+    /// the whole flow: dings, the break, breathing if on, and the finish. Leaves saved settings alone.
     public func startDemo() {
-        debugDurations = (focus: 60, breakTime: 20)
+        debugDurations = (focus: 45, breakTime: 20)
         let saved = config
         config.pomodoroCount = 2
         config.longBreakEvery = 0
@@ -101,7 +101,7 @@ public final class PomodoroEngine {
     /// Stops everything and returns to the setup screen.
     public func reset() {
         stopTicking()
-        if debugDurations?.focus == 60, debugDurations?.breakTime == 20 { debugDurations = nil }   // demo over
+        if debugDurations?.focus == 45, debugDurations?.breakTime == 20 { debugDurations = nil }   // demo over
         state = TimerState()
         onStop?()
         publish()
