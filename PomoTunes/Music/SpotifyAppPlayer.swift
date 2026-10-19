@@ -130,7 +130,14 @@ final class SpotifyAppPlayer: MusicPlayer {
         let trackID = info.trackID
 
         if i.want {
-            if info.state == "playing" {
+            if !started {
+                // A pick that hasn't been started yet (new session, or the break/focus playlist just
+                // changed) must be queued even if Spotify is already playing something else.
+                run("tell application \"Spotify\" to play track \"\(i.uri)\"", status: &status)
+                started = true
+                ownTrackID = nil
+                if status.isEmpty { status = "play" }
+            } else if info.state == "playing" {
                 if started, ownTrackID == nil, !trackID.isEmpty {
                     ownTrackID = trackID   // whatever Spotify chose for our link is "our" track
                 }
