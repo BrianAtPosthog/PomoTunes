@@ -19,6 +19,8 @@ final class MusicController {
     private(set) var playing = false
     private(set) var nowPlaying = ""
     private(set) var status = ""
+    /// Status of the player that should be silent right now (for diagnostics).
+    private(set) var inactiveStatus = ""
 
     private var focusPick: MusicPick?
     private var breakPick: MusicPick?
@@ -158,5 +160,26 @@ final class MusicController {
         let active = (currentPhase.isBreak && breakPick != nil) ? breakPlayer : focusPlayer
         nowPlaying = active?.nowPlaying ?? ""
         status = active?.lastStatus ?? ""
+        let inactive = active === focusPlayer ? breakPlayer : focusPlayer
+        inactiveStatus = inactive.map { "\($0.lastStatus)" } ?? "-"
+    }
+
+    /// A human-readable problem with the active player, or nil when things are fine.
+    var problem: String? {
+        switch status {
+        case "asking-permission": return "Waiting for you to allow PomoTunes to control Spotify (check for a macOS dialog)."
+        case "permission-denied": return "Spotify control was denied. Allow it in System Settings → Privacy & Security → Automation."
+        case "spotify-not-installed": return "Spotify isn't installed."
+        case "spotify-not-running", "launching": return "Starting Spotify…"
+        case "load-failed": return "The player page failed to load. Check your connection."
+        case "audio-error": return "Couldn't start the audio engine."
+        default: return nil
+        }
+    }
+
+    func openAutomationSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation") {
+            NSWorkspace.shared.open(url)
+        }
     }
 }

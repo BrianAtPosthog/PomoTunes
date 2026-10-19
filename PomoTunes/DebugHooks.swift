@@ -66,7 +66,7 @@ enum DebugHooks {
         // Periodically report music state so playback can be verified from the log.
         Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
             MainActor.assumeIsolated {
-                print("[debug] t=\(formatClock(engine.remainingSeconds)) phase=\(engine.state.phase.rawValue) running=\(engine.state.isRunning) music=\(model.music.status) ♪ \(model.music.nowPlaying)")
+                print("[debug] t=\(formatClock(engine.remainingSeconds)) phase=\(engine.state.phase.rawValue) running=\(engine.state.isRunning) music=\(model.music.status) other=\(model.music.inactiveStatus) ♪ \(model.music.nowPlaying)")
             }
         }
     }

@@ -92,6 +92,19 @@ struct SessionView: View {
 
     @ViewBuilder private var nowPlaying: some View {
         let title = model.music.nowPlaying
+        if let problem = model.music.problem {
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
+                Text(problem).font(.caption)
+                Spacer()
+                if model.music.status == "permission-denied" {
+                    Button("Open Settings") { model.music.openAutomationSettings() }
+                        .font(.caption).buttonStyle(.link)
+                }
+            }
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(.yellow.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        }
         HStack(spacing: 8) {
             Image(systemName: "music.note")
                 .foregroundStyle(accent)
