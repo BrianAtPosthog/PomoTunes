@@ -16,14 +16,19 @@ struct SessionLiveActivity: Widget {
             let accent = Theme.accent(for: s.phase)
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label(s.phase.title, systemImage: s.phase.symbolName)
-                        .font(.headline).foregroundStyle(accent)
-                        .padding(.leading, 4)
+                    HStack(spacing: 4) {
+                        Image(systemName: s.phase.symbolName)
+                        Text(s.phase.title)
+                    }
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(accent)
+                    .fixedSize()
+                    .padding(.leading, 6).padding(.top, 6)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text("\(s.currentPomodoro) of \(s.totalPomodoros)")
-                        .font(.subheadline).foregroundStyle(.secondary)
-                        .padding(.trailing, 4)
+                    Text("\(s.currentPomodoro)/\(s.totalPomodoros)")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                        .fixedSize()
+                        .padding(.trailing, 6).padding(.top, 6)
                 }
                 DynamicIslandExpandedRegion(.center) {
                     countdown(s, font: .system(size: 40, weight: .light, design: .rounded))

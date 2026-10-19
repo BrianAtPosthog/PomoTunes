@@ -31,6 +31,7 @@ final class PhoneModel {
         engine.onPlaybackChange = { [unowned self] playing in apply(phase: engine.state.phase, playing: playing) }
         engine.onNotify = { _, _ in }   // phase-change alerts are scheduled ahead, see schedule()
         LiveActivityCommands.shared.handler = { [unowned self] command in
+            NSLog("[live] command %@ phase=%@ running=%d", "\(command)", engine.state.phase.rawValue, engine.state.isRunning ? 1 : 0)
             switch command {
             case .togglePause: engine.togglePause()
             case .skip: engine.skip()
@@ -69,6 +70,7 @@ final class PhoneModel {
     // MARK: Live Activity (lock screen + Dynamic Island)
 
     private func updateLiveActivity(_ state: TimerState) {
+        NSLog("[live] update phase=%@ running=%d hasActivity=%d", state.phase.rawValue, state.isRunning ? 1 : 0, activity == nil ? 0 : 1)
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         let content = ActivityContent(state: SessionActivityAttributes.ContentState(state: state, nowPlaying: nowPlaying), staleDate: nil)
         if state.isActive {

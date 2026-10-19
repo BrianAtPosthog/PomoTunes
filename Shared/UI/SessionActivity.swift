@@ -58,6 +58,9 @@ final class LiveActivityCommands {
     enum Command { case togglePause, skip }
     static let shared = LiveActivityCommands()
     var handler: ((Command) -> Void)?
-    func handle(_ command: Command) { handler?(command) }
+    func handle(_ command: Command) {
+        NSLog("[live] intent %@ handler=%d", "\(command)", handler == nil ? 0 : 1)
+        handler?(command)
+    }
 }
 #endif
