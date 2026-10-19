@@ -46,7 +46,11 @@ struct PomoTunesWidget: Widget {
         }
         .configurationDisplayName("Pomodoro Session")
         .description("Time remaining, current phase, and how far through the session you are.")
+        #if os(iOS)
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+        #else
         .supportedFamilies([.systemSmall, .systemMedium])
+        #endif
     }
 }
 
@@ -54,5 +58,8 @@ struct PomoTunesWidget: Widget {
 struct PomoTunesWidgetBundle: WidgetBundle {
     var body: some Widget {
         PomoTunesWidget()
+        #if os(iOS)
+        SessionLiveActivity()
+        #endif
     }
 }

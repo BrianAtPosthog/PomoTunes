@@ -131,6 +131,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [audio]
+        NSSupportsLiveActivities: true
         LSApplicationQueriesSchemes: [youtubemusic, spotify]
         ITSAppUsesNonExemptEncryption: false
     settings:

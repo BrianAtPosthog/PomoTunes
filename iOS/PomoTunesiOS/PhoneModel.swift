@@ -1,3 +1,4 @@
+import ActivityKit
 import Foundation
 import Observation
 import PomoCore
@@ -17,6 +18,7 @@ final class PhoneModel {
     /// Whichever of the in-app players is carrying the current pick.
     private var localPlayer: (any MusicPlayer)?
     @ObservationIgnored private let watch = WatchBridge()
+    @ObservationIgnored private var activity: Activity<SessionActivityAttributes>?
     private(set) var nowPlaying = "" {
         didSet { watch.send(SessionSnapshot(state: engine.state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds, countdownDings: engine.config.countdownDings)) }
     }
@@ -28,9 +30,16 @@ final class PhoneModel {
         engine.onEnterPhase = { [unowned self] phase in apply(phase: phase, playing: true) }
         engine.onPlaybackChange = { [unowned self] playing in apply(phase: engine.state.phase, playing: playing) }
         engine.onNotify = { _, _ in }   // phase-change alerts are scheduled ahead, see schedule()
+        LiveActivityCommands.shared.handler = { [unowned self] command in
+            switch command {
+            case .togglePause: engine.togglePause()
+            case .skip: engine.skip()
+            }
+        }
         engine.onPublish = { [unowned self] state in
             WidgetCenter.shared.reloadAllTimelines()
             scheduleNotifications()
+            updateLiveActivity(state)
             watch.send(SessionSnapshot(state: state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds, countdownDings: engine.config.countdownDings))
         }
         engine.onCountdownTick = { [unowned self] left in
@@ -54,6 +63,24 @@ final class PhoneModel {
         engine.onStop = { [unowned self] in
             for p in [ambient, libraryPlayer] as [any MusicPlayer] { p.desiredPlaying = false; p.reconcile() }
             nowPlaying = ""
+        }
+    }
+
+    // MARK: Live Activity (lock screen + Dynamic Island)
+
+    private func updateLiveActivity(_ state: TimerState) {
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        let content = ActivityContent(state: SessionActivityAttributes.ContentState(state: state, nowPlaying: nowPlaying), staleDate: nil)
+        if state.isActive {
+            if let activity {
+                Task { await activity.update(content) }
+            } else {
+                activity = try? Activity.request(attributes: SessionActivityAttributes(startedAt: Date()), content: content, pushType: nil)
+            }
+        } else if let current = activity {
+            activity = nil
+            let policy: ActivityUIDismissalPolicy = state.phase == .finished ? .after(Date().addingTimeInterval(60)) : .immediate
+            Task { await current.end(content, dismissalPolicy: policy) }
         }
     }
 

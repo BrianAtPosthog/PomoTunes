@@ -16,13 +16,67 @@ struct SessionWidgetView: View {
 
     var body: some View {
         Group {
-            switch state.phase {
-            case .idle: idleView
-            case .finished: finishedView
-            case .focus, .shortBreak, .longBreak: activeView
-            }
+            #if os(iOS)
+            if family == .accessoryCircular { accessoryCircular }
+            else if family == .accessoryRectangular { accessoryRectangular }
+            else if family == .accessoryInline { accessoryInline }
+            else { regular }
+            #else
+            regular
+            #endif
         }
         .containerBackground(for: .widget) { Theme.background }
+    }
+
+    @ViewBuilder private var regular: some View {
+        switch state.phase {
+        case .idle: idleView
+        case .finished: finishedView
+        case .focus, .shortBreak, .longBreak: activeView
+        }
+    }
+
+    // MARK: Lock-screen (accessory) families
+
+    private var accessoryCircular: some View {
+        ZStack {
+            if state.isActive, state.isRunning, let start = state.phaseStart, let end = state.phaseEnd, end > now {
+                ProgressView(timerInterval: start...end, countsDown: false, label: { EmptyView() }, currentValueLabel: { EmptyView() })
+                    .progressViewStyle(.circular)
+                    .tint(accent)
+            } else {
+                ProgressView(value: state.isActive ? state.progress(at: now) : 0)
+                    .progressViewStyle(.circular)
+            }
+            if state.isActive {
+                countdown.font(.system(size: 13, weight: .medium, design: .rounded)).minimumScaleFactor(0.6)
+            } else {
+                Image(systemName: state.phase == .finished ? "checkmark" : "timer")
+            }
+        }
+    }
+
+    private var accessoryRectangular: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Label(state.isActive ? state.phase.title : (state.phase == .finished ? "Done" : "PomoTunes"), systemImage: state.phase.symbolName)
+                .font(.caption.weight(.semibold))
+            if state.isActive {
+                countdown.font(.system(size: 22, weight: .medium, design: .rounded)).monospacedDigit()
+                Text("Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros)").font(.caption2)
+            } else {
+                Text(state.phase == .finished ? "Session complete" : "No session").font(.caption2)
+            }
+        }
+    }
+
+    @ViewBuilder private var accessoryInline: some View {
+        if state.isActive, state.isRunning, let end = state.phaseEnd, end > now {
+            Label { Text("\(state.phase.title) ") + Text(timerInterval: now...end, countsDown: true) } icon: { Image(systemName: state.phase.symbolName) }
+        } else if state.isActive {
+            Label("\(state.phase.title) \(formatClock(state.remaining(at: now)))", systemImage: state.phase.symbolName)
+        } else {
+            Label("PomoTunes", systemImage: "timer")
+        }
     }
 
     private var activeView: some View {
