@@ -8,6 +8,9 @@ A small macOS menu bar Pomodoro timer that plays YouTube Music or Spotify while 
 - Breaks and the next pomodoro start on their own, with a notification and a chime.
 - A desktop widget (small and medium) shows time left, the phase, and progress like "2 of 4".
 - Single songs loop for the whole pomodoro; playlists and albums play through with repeat on.
+- Built-in music: an hour of lo-fi beats and an hour of solo piano ship inside the app, with another
+  two hours available as an optional download. All human-made and licensed for redistribution;
+  see `CREDITS.md`.
 - Built-in ambient sounds (brown, pink, and white noise, rain) that need no account or network.
 - A next-track button for whatever is playing.
 - Optional long breaks every N pomodoros.

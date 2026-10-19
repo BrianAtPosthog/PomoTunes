@@ -82,6 +82,13 @@ struct SetupScreen: View {
                 Text("Ambient sounds play inside PomoTunes. YouTube Music and Spotify links open in their own apps when a phase starts.")
             }
 
+            Section("Built-in music") {
+                ForEach(LibraryGenre.allCases, id: \.self) { genre in
+                    LibraryGenreRow(genre: genre, store: LibraryStore.shared)
+                }
+                NavigationLink("Credits") { CreditsView() }
+            }
+
             Section {
                 Button {
                     model.startSession()

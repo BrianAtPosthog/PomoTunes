@@ -125,7 +125,7 @@ final class WebPlayer: NSObject, MusicPlayer, WKNavigationDelegate, WKUIDelegate
               return 'paused|' + title;
             })()
             """
-        case .spotify, .ambient:
+        case .spotify, .ambient, .library:
             return "'unsupported|'"   // handled by SpotifyAppPlayer / AmbientPlayer
         }
     }

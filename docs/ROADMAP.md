@@ -60,3 +60,13 @@ Regenerate the project with `xcodegen generate` after adding files.
 Quiet and warm. The countdown is the hero: large rounded numerals inside a progress ring.
 Orange = focus, teal = break, green = done. Light and dark. The same layout language on every
 screen size so the apps feel like one product.
+
+## Built-in music
+
+`music-sources/` (git-ignored) holds the re-encoded library (96k AAC) and `library.json`, the
+catalog. `scripts/generate-library.py` turns the catalog into `PomoCore/.../LibraryCatalog.swift`,
+copies the starter tracks into `Shared/Resources/Library` (bundled in the Mac and iPhone apps),
+and writes `CREDITS.md`. `scripts/make-library-release.sh` assembles the downloadable tracks and
+publishes them as GitHub release `library-v1`; `LibraryStore.baseURL` must point at that release.
+Sources, licenses, and provenance: see CREDITS.md. Lo-fi: 35 tracks / 104 min; piano: 37 / 108 min;
+16 tracks (60 min, 43 MB) are bundled, the rest download on demand.

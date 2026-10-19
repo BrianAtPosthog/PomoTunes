@@ -30,6 +30,8 @@ targets:
       - PomoTunes
       - Shared/UI
       - Shared/Music
+      - path: Shared/Resources/Library
+        buildPhase: resources
     dependencies:
       - package: PomoCore
       - target: PomoTunesWidget
@@ -106,6 +108,8 @@ targets:
       - iOS/PomoTunesiOS
       - Shared/UI
       - Shared/Music
+      - path: Shared/Resources/Library
+        buildPhase: resources
       - path: PomoTunes/Assets.xcassets
     dependencies:
       - package: PomoCore

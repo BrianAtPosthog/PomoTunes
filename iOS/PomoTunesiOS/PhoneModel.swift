@@ -13,6 +13,9 @@ final class PhoneModel {
     let engine = PomodoroEngine()
     let library = MusicLibrary()
     private let ambient = AmbientPlayer()
+    private let libraryPlayer = LibraryPlayer()
+    /// Whichever of the in-app players is carrying the current pick.
+    private var localPlayer: (any MusicPlayer)?
     @ObservationIgnored private let watch = WatchBridge()
     private(set) var nowPlaying = "" {
         didSet { watch.send(SessionSnapshot(state: engine.state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds, countdownDings: engine.config.countdownDings)) }
@@ -49,10 +52,14 @@ final class PhoneModel {
             }
         }
         engine.onStop = { [unowned self] in
-            ambient.desiredPlaying = false
-            ambient.reconcile()
+            for p in [ambient, libraryPlayer] as [any MusicPlayer] { p.desiredPlaying = false; p.reconcile() }
             nowPlaying = ""
         }
+    }
+
+    /// Keeps the now-playing title fresh as library tracks advance.
+    func refreshNowPlaying() {
+        if let localPlayer, !localPlayer.nowPlaying.isEmpty { nowPlaying = localPlayer.nowPlaying }
     }
 
     func startSession() {
@@ -62,7 +69,10 @@ final class PhoneModel {
         engine.start()
     }
 
-    func skipTrack() { ambient.skipTrack(); nowPlaying = ambient.nowPlaying }
+    func skipTrack() {
+        localPlayer?.skipTrack()
+        nowPlaying = localPlayer?.nowPlaying ?? nowPlaying
+    }
 
     /// Developer hook: `POMOTUNES_AUTOSTART="focusSec,breakSec,count[,pickURL]"` starts a session
     /// on launch (pass it to `simctl launch` as SIMCTL_CHILD_POMOTUNES_AUTOSTART). No-op otherwise.
@@ -84,20 +94,24 @@ final class PhoneModel {
     private func apply(phase: Phase, playing: Bool) {
         let pick: MusicPick? = phase == .focus ? focusPick : (phase.isBreak ? breakPick : nil)
         guard let pick, playing else {
-            ambient.desiredPlaying = false
-            ambient.reconcile()
+            for p in [ambient, libraryPlayer] as [any MusicPlayer] { p.desiredPlaying = false; p.reconcile() }
             if phase.isBreak, breakPick == nil { nowPlaying = "" }
             return
         }
         switch pick.provider {
-        case .ambient:
-            ambient.load(pick)
-            ambient.desiredPlaying = true
-            ambient.reconcile()
-            nowPlaying = ambient.nowPlaying
+        case .ambient, .library:
+            let active: any MusicPlayer = pick.provider == .ambient ? ambient : libraryPlayer
+            let other: any MusicPlayer = pick.provider == .ambient ? libraryPlayer : ambient
+            other.desiredPlaying = false
+            other.reconcile()
+            active.load(pick)
+            active.desiredPlaying = true
+            active.reconcile()
+            localPlayer = active
+            nowPlaying = active.nowPlaying
         case .youtubeMusic, .spotify:
-            ambient.desiredPlaying = false
-            ambient.reconcile()
+            for p in [ambient, libraryPlayer] as [any MusicPlayer] { p.desiredPlaying = false; p.reconcile() }
+            localPlayer = nil
             nowPlaying = pick.title
             // No background control on phones: hand the link to the service's own app.
             UIApplication.shared.open(pick.url)

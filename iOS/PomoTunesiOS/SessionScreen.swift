@@ -23,6 +23,7 @@ struct SessionScreen: View {
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.background)
+        .onChange(of: engine.now) { _, _ in model.refreshNowPlaying() }
     }
 
     private var active: some View {

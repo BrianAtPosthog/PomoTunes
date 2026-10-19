@@ -22,6 +22,12 @@ enum DebugHooks {
             let engine = model.engine
             if let dir = env["POMOTUNES_SNAPSHOT_DIR"] { snapshot(model: model, to: dir) }
             if let spec = env["POMOTUNES_AUTOSTART"] { autostart(model: model, spec: spec) }
+            if let g = LibraryGenre(rawValue: env["POMOTUNES_DOWNLOAD_LIBRARY"] ?? "") {
+                LibraryStore.shared.download(g)
+                Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
+                    MainActor.assumeIsolated { print("[debug] library \(g.rawValue): \(LibraryStore.shared.state[g] ?? .idle) available=\(LibraryStore.shared.availableTracks(g).count)/\(g.tracks.count)") }
+                }
+            }
             if let s = env["POMOTUNES_EXIT_AFTER"], let secs = Double(s) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + secs) {
                     for w in NSApp.windows {

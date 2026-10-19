@@ -9,7 +9,7 @@ final class MusicLibrary {
     private static let key = "musicLibrary"
 
     /// Built-in ambient sounds first, then the user's links.
-    var allPicks: [MusicPick] { AmbientSound.allCases.map(\.pick) + picks }
+    var allPicks: [MusicPick] { LibraryGenre.allCases.map(\.pick) + AmbientSound.allCases.map(\.pick) + picks }
 
     init() {
         if let data = UserDefaults.standard.data(forKey: Self.key),

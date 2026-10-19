@@ -5,12 +5,15 @@ public enum MusicProvider: String, Codable, Sendable {
     case spotify
     /// Built-in generated sound (noise, rain). Works everywhere, offline, no account.
     case ambient
+    /// The built-in music library (bundled + downloadable tracks).
+    case library
 
     public var displayName: String {
         switch self {
         case .youtubeMusic: return "YouTube Music"
         case .spotify: return "Spotify"
         case .ambient: return "Ambient"
+        case .library: return "Built-in music"
         }
     }
 
@@ -19,6 +22,7 @@ public enum MusicProvider: String, Codable, Sendable {
         case .youtubeMusic: return URL(string: "https://music.youtube.com/")!
         case .spotify: return URL(string: "https://open.spotify.com/")!
         case .ambient: return URL(string: "pomotunes://ambient")!
+        case .library: return URL(string: "pomotunes://library")!
         }
     }
 }
@@ -74,6 +78,7 @@ public struct MusicPick: Codable, Identifiable, Hashable, Sendable {
         var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         if let u = URL(string: text), let sound = AmbientSound(url: u) { return sound.pick }
+        if let u = URL(string: text), let genre = LibraryGenre(url: u) { return genre.pick }
         if !text.lowercased().hasPrefix("http") { text = "https://" + text }
         guard let comps = URLComponents(string: text), let host = comps.host?.lowercased() else { return nil }
         let items = comps.queryItems ?? []
@@ -136,7 +141,7 @@ public struct MusicPick: Codable, Identifiable, Hashable, Sendable {
             let www = url.absoluteString.replacingOccurrences(of: "music.youtube.com", with: "www.youtube.com")
             guard !www.contains("/browse/") else { return nil }
             return URL(string: "https://www.youtube.com/oembed?format=json&url=" + (www.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? www))
-        case .ambient:
+        case .ambient, .library:
             return nil
         case .spotify:
             return URL(string: "https://open.spotify.com/oembed?url=" + (url.absoluteString.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? url.absoluteString))

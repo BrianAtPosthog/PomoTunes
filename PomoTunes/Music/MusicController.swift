@@ -11,6 +11,7 @@ final class MusicController {
     /// One controller for the one Spotify app, shared by focus and break picks.
     @ObservationIgnored private var spotifyPlayer: SpotifyAppPlayer?
     @ObservationIgnored private var ambientPlayer: AmbientPlayer?
+    @ObservationIgnored private var libraryPlayer: LibraryPlayer?
     @ObservationIgnored private var focusPlayer: (any MusicPlayer)?
     @ObservationIgnored private var breakPlayer: (any MusicPlayer)?
     @ObservationIgnored private var reconcileTimer: Timer?
@@ -80,7 +81,7 @@ final class MusicController {
             (player(for: .focus, provider: .youtubeMusic) as? WebPlayer)?.openHome()
         case .spotify:
             SpotifyAppPlayer.activateApp()
-        case .ambient:
+        case .ambient, .library:
             break
         }
     }
@@ -99,7 +100,7 @@ final class MusicController {
     // MARK: Private
 
     private var allPlayers: [any MusicPlayer] {
-        Array(webPlayers.values) as [any MusicPlayer] + (spotifyPlayer.map { [$0] } ?? []) + (ambientPlayer.map { [$0] } ?? [])
+        Array(webPlayers.values) as [any MusicPlayer] + (spotifyPlayer.map { [$0] } ?? []) + (ambientPlayer.map { [$0] } ?? []) + (libraryPlayer.map { [$0] } ?? [])
     }
 
     private func player(for phase: Phase, provider: MusicProvider) -> any MusicPlayer {
@@ -113,6 +114,11 @@ final class MusicController {
             if let ambientPlayer { return ambientPlayer }
             let p = AmbientPlayer()
             ambientPlayer = p
+            return p
+        case .library:
+            if let libraryPlayer { return libraryPlayer }
+            let p = LibraryPlayer()
+            libraryPlayer = p
             return p
         case .youtubeMusic:
             if let p = webPlayers[phase] { return p }

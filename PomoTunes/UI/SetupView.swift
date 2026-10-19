@@ -7,6 +7,7 @@ struct SetupView: View {
     @State private var linkText = ""
     @State private var linkError: String?
     @State private var showSaved = false
+    @State private var showCredits = false
 
     private let presets: [(String, Int, Int, Int)] = [("25 / 5 × 4", 25, 5, 4), ("50 / 10 × 3", 50, 10, 3), ("15 / 3 × 6", 15, 3, 6)]
 
@@ -117,6 +118,14 @@ struct SetupView: View {
                 }
             }
 
+            section("Built-in music") {
+                ForEach(LibraryGenre.allCases, id: \.self) { genre in
+                    LibraryGenreRow(genre: genre, store: LibraryStore.shared)
+                }
+                Button("Credits") { showCredits = true }
+                    .buttonStyle(.link).font(.caption)
+            }
+
             Button {
                 model.startSession()
             } label: {
@@ -135,6 +144,11 @@ struct SetupView: View {
             FooterBar()
         }
         .padding(16)
+        .sheet(isPresented: $showCredits) {
+            NavigationStack { CreditsView() }
+                .frame(width: 520, height: 560)
+                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { showCredits = false } } }
+        }
     }
 
     private var header: some View {
@@ -168,6 +182,7 @@ struct SetupView: View {
         case .youtubeMusic: return "play.rectangle"
         case .spotify: return "waveform"
         case .ambient: return "cloud.rain"
+        case .library: return pick.url.path.contains("piano") ? "pianokeys" : "headphones"
         }
     }
 
