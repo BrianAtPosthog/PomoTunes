@@ -19,7 +19,7 @@ struct SessionWidgetView: View {
             switch state.phase {
             case .idle: idleView
             case .finished: finishedView
-            case .focus, .shortBreak: activeView
+            case .focus, .shortBreak, .longBreak: activeView
             }
         }
         .containerBackground(for: .widget) { Theme.background }
@@ -84,7 +84,7 @@ struct SessionWidgetView: View {
             HStack(spacing: 4) {
                 ForEach(1...max(state.totalPomodoros, 1), id: \.self) { i in
                     Circle()
-                        .fill(i < state.currentPomodoro || (i == state.currentPomodoro && state.phase == .shortBreak) ? accent : (i == state.currentPomodoro ? accent.opacity(0.5) : Color.secondary.opacity(0.3)))
+                        .fill(i < state.currentPomodoro || (i == state.currentPomodoro && state.phase.isBreak) ? accent : (i == state.currentPomodoro ? accent.opacity(0.5) : Color.secondary.opacity(0.3)))
                         .frame(width: 6, height: 6)
                 }
             }

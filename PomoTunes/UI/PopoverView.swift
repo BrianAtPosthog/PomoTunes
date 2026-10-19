@@ -10,7 +10,7 @@ struct PopoverView: View {
         Group {
             switch engine.state.phase {
             case .idle: SetupView()
-            case .focus, .shortBreak, .finished: SessionView()
+            case .focus, .shortBreak, .longBreak, .finished: SessionView()
             }
         }
         .frame(width: 320)

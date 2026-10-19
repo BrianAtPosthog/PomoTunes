@@ -12,6 +12,14 @@ struct SessionView: View {
     private var remaining: Int { previewState?.remaining() ?? engine.remainingSeconds }
     private var progress: Double { previewState?.progress() ?? engine.phaseProgress }
     private var accent: Color { Theme.accent(for: state.phase) }
+    @State private var skippedBreathingAt: Date?
+
+    private var breathing: BreathingWindow? {
+        guard previewState == nil else { return nil }
+        let window = BreathingWindow.current(state: state, style: engine.config.breathing, seconds: engine.config.breathingSeconds, now: engine.now)
+        if let window, skippedBreathingAt == window.start { return nil }
+        return window
+    }
 
     var body: some View {
         VStack(spacing: 16) {
@@ -34,19 +42,24 @@ struct SessionView: View {
                     .foregroundStyle(.secondary)
             }
 
-            ProgressRing(progress: progress, accent: accent, lineWidth: 11) {
-                VStack(spacing: 2) {
-                    Text(formatClock(remaining))
-                        .font(Theme.countdownFont(size: 52))
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                    Text(state.isRunning ? "remaining" : "paused")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+            if let breathing {
+                BreathingView(window: breathing, accent: accent) { skippedBreathingAt = breathing.start }
+                    .frame(width: 210, height: 240)
+            } else {
+                ProgressRing(progress: progress, accent: accent, lineWidth: 11) {
+                    VStack(spacing: 2) {
+                        Text(formatClock(remaining))
+                            .font(Theme.countdownFont(size: 52))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
+                        Text(state.isRunning ? "remaining" : "paused")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
+                .frame(width: 190, height: 190)
+                .padding(.vertical, 2)
             }
-            .frame(width: 190, height: 190)
-            .padding(.vertical, 2)
 
             PomodoroDots(current: state.currentPomodoro, total: state.totalPomodoros, phase: state.phase, accent: accent)
 
@@ -82,7 +95,7 @@ struct SessionView: View {
         HStack(spacing: 8) {
             Image(systemName: "music.note")
                 .foregroundStyle(accent)
-            Text(title.isEmpty ? (state.phase == .shortBreak ? "Music paused" : "No music") : title)
+            Text(title.isEmpty ? (state.phase.isBreak ? "Music paused" : "No music") : title)
                 .lineLimit(1)
                 .foregroundStyle(title.isEmpty ? .secondary : .primary)
             Spacer()

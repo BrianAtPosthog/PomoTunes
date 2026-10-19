@@ -85,12 +85,12 @@ final class MusicController {
 
     /// Next track on whichever player is active right now.
     func skipTrack() {
-        let active = currentPhase == .shortBreak && breakPick != nil ? breakPlayer : focusPlayer
+        let active = currentPhase.isBreak && breakPick != nil ? breakPlayer : focusPlayer
         active?.skipTrack()
     }
 
     func showActivePlayer() {
-        let active = currentPhase == .shortBreak && breakPick != nil ? breakPlayer : focusPlayer
+        let active = currentPhase.isBreak && breakPick != nil ? breakPlayer : focusPlayer
         (active ?? focusPlayer)?.show()
     }
 
@@ -124,8 +124,8 @@ final class MusicController {
     /// to pause. Players are deduplicated first because focus and break can share the Spotify
     /// controller, and two controllers fighting over one app would pause/resume it in a loop.
     private func pushState() {
-        let activePick: MusicPick? = currentPhase == .focus ? focusPick : (currentPhase == .shortBreak ? breakPick : nil)
-        let activePlayer: (any MusicPlayer)? = currentPhase == .focus ? focusPlayer : (currentPhase == .shortBreak ? breakPlayer : nil)
+        let activePick: MusicPick? = currentPhase == .focus ? focusPick : (currentPhase.isBreak ? breakPick : nil)
+        let activePlayer: (any MusicPlayer)? = currentPhase == .focus ? focusPlayer : (currentPhase.isBreak ? breakPlayer : nil)
         var seen = Set<ObjectIdentifier>()
         for p in [focusPlayer, breakPlayer].compactMap({ $0 }) where seen.insert(ObjectIdentifier(p)).inserted {
             if let activePlayer, p === activePlayer, let activePick {
@@ -155,7 +155,7 @@ final class MusicController {
     private func reconcileTick() {
         focusPlayer?.reconcile()
         breakPlayer?.reconcile()
-        let active = (currentPhase == .shortBreak && breakPick != nil) ? breakPlayer : focusPlayer
+        let active = (currentPhase.isBreak && breakPick != nil) ? breakPlayer : focusPlayer
         nowPlaying = active?.nowPlaying ?? ""
         status = active?.lastStatus ?? ""
     }

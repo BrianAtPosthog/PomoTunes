@@ -37,6 +37,11 @@ public final class PomodoroEngine {
 
     private var focusSeconds: Int { debugDurations?.focus ?? config.focusSeconds }
     private var breakSeconds: Int { debugDurations?.breakTime ?? config.breakSeconds }
+    private var longBreakSeconds: Int { debugDurations.map { $0.breakTime * 3 } ?? config.longBreakSeconds }
+
+    private func breakPhase(afterPomodoro n: Int) -> (Phase, Int) {
+        config.isLongBreak(afterPomodoro: n) ? (.longBreak, longBreakSeconds) : (.shortBreak, breakSeconds)
+    }
 
     // MARK: Controls
 
@@ -113,12 +118,13 @@ public final class PomodoroEngine {
         var result: [(Date, Phase, Int)] = []
         var phase = state.phase
         var pomodoro = state.currentPomodoro
-        while phase == .focus || phase == .shortBreak {
+        while phase == .focus || phase.isBreak {
             result.append((end, phase, pomodoro))
             if phase == .focus {
                 if pomodoro >= state.totalPomodoros { break }
-                phase = .shortBreak
-                end = end.addingTimeInterval(Double(breakSeconds))
+                let (next, seconds) = breakPhase(afterPomodoro: pomodoro)
+                phase = next
+                end = end.addingTimeInterval(Double(seconds))
             } else {
                 phase = .focus
                 pomodoro += 1
@@ -135,10 +141,12 @@ public final class PomodoroEngine {
             if state.currentPomodoro >= state.totalPomodoros {
                 finish()
             } else {
-                enter(.shortBreak, duration: breakSeconds)
-                onNotify?("Break time", "Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros) done. \(config.breakMinutes) minute break.")
+                let (phase, seconds) = breakPhase(afterPomodoro: state.currentPomodoro)
+                enter(phase, duration: seconds)
+                onNotify?(phase == .longBreak ? "Long break" : "Break time",
+                          "Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros) done. \(seconds / 60) minute break.")
             }
-        case .shortBreak:
+        case .shortBreak, .longBreak:
             state.currentPomodoro += 1
             enter(.focus, duration: focusSeconds)
             onNotify?("Focus", "Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros). \(config.focusMinutes) minutes.")

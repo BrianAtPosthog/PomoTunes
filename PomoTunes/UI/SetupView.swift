@@ -31,12 +31,29 @@ struct SetupView: View {
                 stepperRow("Focus", value: $engine.config.focusMinutes, range: SessionConfig.focusRange, unit: "min")
                 stepperRow("Break", value: $engine.config.breakMinutes, range: SessionConfig.breakRange, unit: "min")
                 stepperRow("Pomodoros", value: $engine.config.pomodoroCount, range: SessionConfig.countRange, unit: "")
+                stepperRow("Long break every", value: $engine.config.longBreakEvery, range: SessionConfig.longBreakEveryRange, unit: "", zeroLabel: "Off")
+                if engine.config.longBreakEvery > 0 {
+                    stepperRow("Long break", value: $engine.config.longBreakMinutes, range: SessionConfig.longBreakRange, unit: "min")
+                }
                 HStack {
                     Text("Total").foregroundStyle(.secondary)
                     Spacer()
                     Text(totalDescription).foregroundStyle(.secondary)
                 }
                 .font(.caption)
+            }
+
+            section("Breaks") {
+                Picker("Breathing", selection: $engine.config.breathing) {
+                    Text("Off").tag(BreathingStyle?.none)
+                    ForEach(BreathingStyle.allCases, id: \.self) { Text($0.title).tag(Optional($0)) }
+                }
+                if engine.config.breathing != nil {
+                    Picker("For", selection: $engine.config.breathingSeconds) {
+                        ForEach(SessionConfig.breathingSecondsOptions, id: \.self) { Text("\($0) s").tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                }
             }
 
             section("Music") {
@@ -153,11 +170,11 @@ struct SetupView: View {
         return minutes >= 60 ? "\(minutes / 60) h \(minutes % 60) min" : "\(minutes) min"
     }
 
-    private func stepperRow(_ title: String, value: Binding<Int>, range: ClosedRange<Int>, unit: String) -> some View {
+    private func stepperRow(_ title: String, value: Binding<Int>, range: ClosedRange<Int>, unit: String, zeroLabel: String? = nil) -> some View {
         HStack {
             Text(title)
             Spacer()
-            Text(unit.isEmpty ? "\(value.wrappedValue)" : "\(value.wrappedValue) \(unit)")
+            Text(value.wrappedValue == 0 && zeroLabel != nil ? zeroLabel! : (unit.isEmpty ? "\(value.wrappedValue)" : "\(value.wrappedValue) \(unit)"))
                 .monospacedDigit()
                 .frame(minWidth: 52, alignment: .trailing)
             Stepper("", value: value, in: range).labelsHidden()

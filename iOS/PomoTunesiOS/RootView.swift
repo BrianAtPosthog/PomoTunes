@@ -9,7 +9,7 @@ struct RootView: View {
             Group {
                 switch model.engine.state.phase {
                 case .idle: SetupScreen()
-                case .focus, .shortBreak, .finished: SessionScreen()
+                case .focus, .shortBreak, .longBreak, .finished: SessionScreen()
                 }
             }
             .navigationTitle("PomoTunes")

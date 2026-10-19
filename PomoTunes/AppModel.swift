@@ -13,13 +13,21 @@ final class AppModel {
     let engine = PomodoroEngine()
     let library = MusicLibrary()
     let music = MusicController()
+    private let breathingPanel = BreathingPanel()
 
     init() {
-        engine.onEnterPhase = { [unowned self] phase in music.apply(phase: phase) }
+        engine.onEnterPhase = { [unowned self] phase in
+            music.apply(phase: phase)
+            if let window = BreathingWindow.current(state: engine.state, style: engine.config.breathing, seconds: engine.config.breathingSeconds, now: engine.now) {
+                breathingPanel.show(window: window, engine: engine)
+            } else {
+                breathingPanel.close()
+            }
+        }
         engine.onPlaybackChange = { [unowned self] playing in music.setPlaying(playing) }
         engine.onNotify = { title, body in Notifier.shared.notify(title: title, body: body) }
         engine.onPublish = { _ in WidgetCenter.shared.reloadAllTimelines() }
-        engine.onStop = { [unowned self] in music.stop() }
+        engine.onStop = { [unowned self] in music.stop(); breathingPanel.close() }
     }
 
     func startSession() {

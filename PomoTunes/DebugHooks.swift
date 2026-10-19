@@ -42,6 +42,10 @@ enum DebugHooks {
         }
         engine.debugDurations = (f, b)
         engine.config.pomodoroCount = n
+        if let style = BreathingStyle(rawValue: ProcessInfo.processInfo.environment["POMOTUNES_BREATHING"] ?? "") {
+            engine.config.breathing = style
+            engine.config.breathingSeconds = Int(ProcessInfo.processInfo.environment["POMOTUNES_BREATHING_SECONDS"] ?? "") ?? 40
+        }
         engine.config.focusPickID = nil
         engine.config.breakPickID = nil
         if parts.count >= 4, let pick = model.library.add(parts[3]) { engine.config.focusPickID = pick.id }

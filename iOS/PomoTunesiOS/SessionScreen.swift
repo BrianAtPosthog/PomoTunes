@@ -6,6 +6,13 @@ struct SessionScreen: View {
     private var engine: PomodoroEngine { model.engine }
     private var state: TimerState { engine.state }
     private var accent: Color { Theme.accent(for: state.phase) }
+    @State private var skippedBreathingAt: Date?
+
+    private var breathing: BreathingWindow? {
+        let window = BreathingWindow.current(state: state, style: engine.config.breathing, seconds: engine.config.breathingSeconds, now: engine.now)
+        if let window, skippedBreathingAt == window.start { return nil }
+        return window
+    }
 
     var body: some View {
         VStack(spacing: 28) {
@@ -27,18 +34,23 @@ struct SessionScreen: View {
                 if !state.isRunning { Pill(text: "Paused") }
             }
 
-            ProgressRing(progress: engine.phaseProgress, accent: accent, lineWidth: 16) {
-                VStack(spacing: 4) {
-                    Text(formatClock(engine.remainingSeconds))
-                        .font(Theme.countdownFont(size: 72))
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
-                    Text("Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros)")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            if let breathing {
+                BreathingView(window: breathing, accent: accent) { skippedBreathingAt = breathing.start }
+                    .frame(width: 300, height: 340)
+            } else {
+                ProgressRing(progress: engine.phaseProgress, accent: accent, lineWidth: 16) {
+                    VStack(spacing: 4) {
+                        Text(formatClock(engine.remainingSeconds))
+                            .font(Theme.countdownFont(size: 72))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
+                        Text("Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros)")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
+                .frame(width: 280, height: 280)
             }
-            .frame(width: 280, height: 280)
 
             PomodoroDots(current: state.currentPomodoro, total: state.totalPomodoros, phase: state.phase, accent: accent, size: 10)
 
@@ -72,11 +84,13 @@ struct SessionScreen: View {
                     Image(systemName: "forward.end.fill").padding(.vertical, 8).padding(.horizontal, 6)
                 }
                 .buttonStyle(.bordered)
+                .tint(accent)
 
                 Button(role: .destructive) { engine.reset() } label: {
                     Image(systemName: "stop.fill").padding(.vertical, 8).padding(.horizontal, 6)
                 }
                 .buttonStyle(.bordered)
+                .tint(accent)
             }
             .controlSize(.large)
         }

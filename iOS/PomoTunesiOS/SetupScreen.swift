@@ -28,7 +28,24 @@ struct SetupScreen: View {
                 Stepper("Focus  \(engine.config.focusMinutes) min", value: $engine.config.focusMinutes, in: SessionConfig.focusRange)
                 Stepper("Break  \(engine.config.breakMinutes) min", value: $engine.config.breakMinutes, in: SessionConfig.breakRange)
                 Stepper("Pomodoros  \(engine.config.pomodoroCount)", value: $engine.config.pomodoroCount, in: SessionConfig.countRange)
+                Stepper("Long break every  \(engine.config.longBreakEvery == 0 ? "Off" : "\(engine.config.longBreakEvery)")", value: $engine.config.longBreakEvery, in: SessionConfig.longBreakEveryRange)
+                if engine.config.longBreakEvery > 0 {
+                    Stepper("Long break  \(engine.config.longBreakMinutes) min", value: $engine.config.longBreakMinutes, in: SessionConfig.longBreakRange)
+                }
                 LabeledContent("Total") { Text(totalDescription) }
+            }
+
+            Section("Breaks") {
+                Picker("Breathing", selection: $engine.config.breathing) {
+                    Text("Off").tag(BreathingStyle?.none)
+                    ForEach(BreathingStyle.allCases, id: \.self) { Text($0.title).tag(Optional($0)) }
+                }
+                if engine.config.breathing != nil {
+                    Picker("Duration", selection: $engine.config.breathingSeconds) {
+                        ForEach(SessionConfig.breathingSecondsOptions, id: \.self) { Text("\($0) s").tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                }
             }
 
             Section {

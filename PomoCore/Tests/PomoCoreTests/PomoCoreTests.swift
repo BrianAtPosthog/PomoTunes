@@ -86,6 +86,24 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(ends[2].date.timeIntervalSince(ends[0].date), 15, accuracy: 0.01)
     }
 
+    func testLongBreakEveryTwo() {
+        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        engine.config.pomodoroCount = 4
+        engine.config.longBreakEvery = 2
+        engine.config.longBreakMinutes = 15
+        engine.start()
+        engine.skip()                       // after pomodoro 1: short
+        XCTAssertEqual(engine.state.phase, .shortBreak)
+        engine.skip(); engine.skip()        // after pomodoro 2: long
+        XCTAssertEqual(engine.state.phase, .longBreak)
+        XCTAssertEqual(engine.state.phaseDuration, 15 * 60)
+        engine.skip(); engine.skip()        // after pomodoro 3: short
+        XCTAssertEqual(engine.state.phase, .shortBreak)
+        engine.skip(); engine.skip()        // after pomodoro 4: finished (no trailing break)
+        XCTAssertEqual(engine.state.phase, .finished)
+        XCTAssertEqual(engine.config.totalMinutes, 25 * 4 + 5 + 15 + 5)
+    }
+
     func testClockFormat() {
         XCTAssertEqual(formatClock(65), "01:05")
         XCTAssertEqual(formatClock(3600), "1:00:00")

@@ -12,7 +12,7 @@ struct MenuBarLabel: View {
             Image(systemName: "timer")
         case .finished:
             Image(systemName: "checkmark.circle")
-        case .focus, .shortBreak:
+        case .focus, .shortBreak, .longBreak:
             HStack(spacing: 4) {
                 Image(systemName: state.isRunning ? state.phase.symbolName : "pause.fill")
                 Text(formatClock(engine.remainingSeconds)).monospacedDigit()

@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		0251BD262B3002DAEE02081D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
 		0410E75DD4D4AE758E5731B5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E3296FE11275EB581BB001A /* SwiftUI.framework */; };
+		0530217BB4F65A52F9C29AB0 /* BreathingPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E41A14D1129B690238098911 /* BreathingPanel.swift */; };
+		07605B2489AA0CB42A77CE3D /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE081916C59BD793E040F8A8 /* BreathingView.swift */; };
 		0B7B16E1D4CF1F54EE06B882 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A35A6743A72414205ED4FD8 /* Notifier.swift */; };
 		0E5F3CC774B331F748536656 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E38A888F428284436426E83 /* Theme.swift */; };
 		13219DF07B2DCBF59A7BAE25 /* MusicLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EAB2B4803D3623FD70FD12 /* MusicLibrary.swift */; };
@@ -21,6 +23,7 @@
 		3B2BCDE5478D0DA2C0280A3A /* MenuBarLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4470F40F3E5798F825EE077E /* MenuBarLabel.swift */; };
 		3C57DC34BB87B657A9910354 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C428C9D3A3B1588AEA436EE0 /* WebKit.framework */; };
 		3CFC48487071A2CC539DBF38 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AF95FCE9173FDCDEE2DCB22 /* WatchBridge.swift */; };
+		3E19A0D298F74FEBCFD55A23 /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE081916C59BD793E040F8A8 /* BreathingView.swift */; };
 		434880813420C968BDAE4F6A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E38A888F428284436426E83 /* Theme.swift */; };
 		474503B32B825FF57237748D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E38A888F428284436426E83 /* Theme.swift */; };
 		474FB8E98CD45ECA62481445 /* PomoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 424D4F637B5F8AC81460959C /* PomoCore */; };
@@ -36,7 +39,9 @@
 		693B3331AE5769280DD491A4 /* SyncMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 004D8AEF7AEF41D5D8531380 /* SyncMessages.swift */; };
 		69C0714FA0B5BDF29D730438 /* MusicPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5076AEDF15FB9DBF2015C992 /* MusicPlayer.swift */; };
 		6D913730C93C3F71214A1650 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E38A888F428284436426E83 /* Theme.swift */; };
+		6DD4653CA98788DDBC63CE15 /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE081916C59BD793E040F8A8 /* BreathingView.swift */; };
 		6E591234B373A0C1B0A33433 /* AmbientPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF133BF557FD01071FF9DE3 /* AmbientPlayer.swift */; };
+		72AAD5187471D75B1B2987AE /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE081916C59BD793E040F8A8 /* BreathingView.swift */; };
 		73659171B6598C1BAB8F272E /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824AF8BD0B502AB9469F4119 /* SetupView.swift */; };
 		7A7F807907AA88E37A4A727E /* PomoTunesWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439D8DC0E8A6202C8CC77E8 /* PomoTunesWatchApp.swift */; };
 		7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */; };
@@ -64,6 +69,7 @@
 		D77B2FBCF50536F71AFF3BAA /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
 		D9A789F20E6A770F0B906984 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */; };
 		E6975DF34BFE2C15477FB82F /* WebPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B589B4298DA22E606879BCAC /* WebPlayer.swift */; };
+		E907FBA0CBD1C81DFC770662 /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE081916C59BD793E040F8A8 /* BreathingView.swift */; };
 		EF210468C0431B987A2F835C /* SessionWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453A5E6D3EF81979F81E02FD /* SessionWidgetView.swift */; };
 		F13402F19E1E51A703BF3244 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D6BAF2AA52ADFE699E9C2346 /* WatchConnectivity.framework */; };
 		F435DB4DE2AE4EDB5E9F2214 /* WatchSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5634941041ABADEF199C8C /* WatchSessionView.swift */; };
@@ -178,8 +184,10 @@
 		D6BAF2AA52ADFE699E9C2346 /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = System/Library/Frameworks/WatchConnectivity.framework; sourceTree = SDKROOT; };
 		D936193115E36BBD276954A7 /* SpotifyAppPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotifyAppPlayer.swift; sourceTree = "<group>"; };
 		E0E47949387D5200D75FA603 /* PomoTunesiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PomoTunesiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E41A14D1129B690238098911 /* BreathingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingPanel.swift; sourceTree = "<group>"; };
 		E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 		FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomoTunesWidget.swift; sourceTree = "<group>"; };
+		FE081916C59BD793E040F8A8 /* BreathingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -272,6 +280,7 @@
 		20551F887C24A885014CF54F /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				FE081916C59BD793E040F8A8 /* BreathingView.swift */,
 				453A5E6D3EF81979F81E02FD /* SessionWidgetView.swift */,
 				8E38A888F428284436426E83 /* Theme.swift */,
 			);
@@ -386,6 +395,7 @@
 		C9F5DF966D5FFAB802B949A3 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				E41A14D1129B690238098911 /* BreathingPanel.swift */,
 				4470F40F3E5798F825EE077E /* MenuBarLabel.swift */,
 				21598420E5C4343C1356434B /* PopoverView.swift */,
 				E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */,
@@ -608,6 +618,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6E591234B373A0C1B0A33433 /* AmbientPlayer.swift in Sources */,
+				72AAD5187471D75B1B2987AE /* BreathingView.swift in Sources */,
 				964965561F017A93D267005E /* MusicLibrary.swift in Sources */,
 				69C0714FA0B5BDF29D730438 /* MusicPlayer.swift in Sources */,
 				1C2B498F4D5ADA544442E4BD /* PhoneModel.swift in Sources */,
@@ -626,6 +637,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E907FBA0CBD1C81DFC770662 /* BreathingView.swift in Sources */,
 				7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */,
 				C0225E327E703C63D366C34B /* SessionWidgetView.swift in Sources */,
 				474503B32B825FF57237748D /* Theme.swift in Sources */,
@@ -636,6 +648,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				07605B2489AA0CB42A77CE3D /* BreathingView.swift in Sources */,
 				7A7F807907AA88E37A4A727E /* PomoTunesWatchApp.swift in Sources */,
 				57D9AA2A7E075C6DF4648215 /* SyncMessages.swift in Sources */,
 				B89E3C1A21C711C80F347F83 /* Theme.swift in Sources */,
@@ -650,6 +663,8 @@
 			files = (
 				BD725CC8ACE0B547D8706B94 /* AmbientPlayer.swift in Sources */,
 				D388D10D7F4BE718E8F9A41C /* AppModel.swift in Sources */,
+				0530217BB4F65A52F9C29AB0 /* BreathingPanel.swift in Sources */,
+				3E19A0D298F74FEBCFD55A23 /* BreathingView.swift in Sources */,
 				A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */,
 				3B2BCDE5478D0DA2C0280A3A /* MenuBarLabel.swift in Sources */,
 				3621823550E0080F154B5FEF /* MusicController.swift in Sources */,
@@ -672,6 +687,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6DD4653CA98788DDBC63CE15 /* BreathingView.swift in Sources */,
 				ABA01C6B311F4BE9D6136BE0 /* PomoTunesWidget.swift in Sources */,
 				EF210468C0431B987A2F835C /* SessionWidgetView.swift in Sources */,
 				0E5F3CC774B331F748536656 /* Theme.swift in Sources */,

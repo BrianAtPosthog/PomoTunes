@@ -173,6 +173,7 @@ targets:
     sources:
       - watchOS/PomoTunesWatch
       - path: Shared/UI/Theme.swift
+      - path: Shared/UI/BreathingView.swift
       - path: Shared/Music/SyncMessages.swift
       - path: PomoTunes/Assets.xcassets
     dependencies:

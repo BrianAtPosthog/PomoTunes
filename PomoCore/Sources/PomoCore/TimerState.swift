@@ -4,6 +4,7 @@ public enum Phase: String, Codable, Sendable {
     case idle
     case focus
     case shortBreak = "break"
+    case longBreak
     case finished
 
     public var title: String {
@@ -11,6 +12,7 @@ public enum Phase: String, Codable, Sendable {
         case .idle: return "Ready"
         case .focus: return "Focus"
         case .shortBreak: return "Break"
+        case .longBreak: return "Long break"
         case .finished: return "Done"
         }
     }
@@ -20,9 +22,13 @@ public enum Phase: String, Codable, Sendable {
         case .idle: return "timer"
         case .focus: return "timer"
         case .shortBreak: return "cup.and.saucer.fill"
+        case .longBreak: return "figure.walk"
         case .finished: return "checkmark.circle.fill"
         }
     }
+
+    /// True for both kinds of break.
+    public var isBreak: Bool { self == .shortBreak || self == .longBreak }
 }
 
 /// The snapshot of the timer that the app writes and widgets (and, later, other devices) read.
@@ -56,7 +62,7 @@ public struct TimerState: Codable, Equatable, Sendable {
         self.updatedAt = updatedAt
     }
 
-    public var isActive: Bool { phase == .focus || phase == .shortBreak }
+    public var isActive: Bool { phase == .focus || phase.isBreak }
 
     public func remaining(at date: Date = Date()) -> Int {
         if isRunning, let end = phaseEnd {

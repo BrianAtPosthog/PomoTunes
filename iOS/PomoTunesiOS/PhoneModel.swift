@@ -15,7 +15,7 @@ final class PhoneModel {
     private let ambient = AmbientPlayer()
     @ObservationIgnored private let watch = WatchBridge()
     private(set) var nowPlaying = "" {
-        didSet { watch.send(SessionSnapshot(state: engine.state, nowPlaying: nowPlaying)) }
+        didSet { watch.send(SessionSnapshot(state: engine.state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds)) }
     }
 
     private var focusPick: MusicPick?
@@ -28,7 +28,7 @@ final class PhoneModel {
         engine.onPublish = { [unowned self] state in
             WidgetCenter.shared.reloadAllTimelines()
             scheduleNotifications()
-            watch.send(SessionSnapshot(state: state, nowPlaying: nowPlaying))
+            watch.send(SessionSnapshot(state: state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds))
         }
         watch.onCommand = { [unowned self] command in
             switch command {
@@ -63,16 +63,21 @@ final class PhoneModel {
         guard parts.count >= 3, let f = Int(parts[0]), let b = Int(parts[1]), let n = Int(parts[2]) else { return }
         engine.debugDurations = (f, b)
         engine.config.pomodoroCount = n
+        let env = ProcessInfo.processInfo.environment
+        if let style = BreathingStyle(rawValue: env["POMOTUNES_BREATHING"] ?? "") {
+            engine.config.breathing = style
+            engine.config.breathingSeconds = Int(env["POMOTUNES_BREATHING_SECONDS"] ?? "") ?? 40
+        }
         engine.config.focusPickID = parts.count >= 4 ? library.add(parts[3])?.id : nil
         startSession()
     }
 
     private func apply(phase: Phase, playing: Bool) {
-        let pick: MusicPick? = phase == .focus ? focusPick : (phase == .shortBreak ? breakPick : nil)
+        let pick: MusicPick? = phase == .focus ? focusPick : (phase.isBreak ? breakPick : nil)
         guard let pick, playing else {
             ambient.desiredPlaying = false
             ambient.reconcile()
-            if phase == .shortBreak, breakPick == nil { nowPlaying = "" }
+            if phase.isBreak, breakPick == nil { nowPlaying = "" }
             return
         }
         switch pick.provider {

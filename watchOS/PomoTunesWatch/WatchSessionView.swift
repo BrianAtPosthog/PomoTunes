@@ -5,13 +5,16 @@ struct WatchSessionView: View {
     @Environment(WatchModel.self) private var model
     private var state: TimerState { model.state }
     private var accent: Color { Theme.accent(for: state.phase) }
+    private var breathing: BreathingWindow? {
+        BreathingWindow.current(state: state, style: model.snapshot.breathing, seconds: model.snapshot.breathingSeconds, now: model.now)
+    }
 
     var body: some View {
         Group {
             switch state.phase {
             case .idle: idle
             case .finished: finished
-            case .focus, .shortBreak: active
+            case .focus, .shortBreak, .longBreak: active
             }
         }
         .navigationTitle("PomoTunes")
@@ -19,6 +22,10 @@ struct WatchSessionView: View {
 
     private var active: some View {
         VStack(spacing: 8) {
+            if let breathing {
+                BreathingView(window: breathing, accent: accent, compact: true)
+                    .frame(width: 130, height: 130)
+            } else {
             ProgressRing(progress: model.progress, accent: accent, lineWidth: 8) {
                 VStack(spacing: 0) {
                     countdown
@@ -30,6 +37,7 @@ struct WatchSessionView: View {
                 }
             }
             .frame(width: 120, height: 120)
+            }
 
             HStack(spacing: 6) {
                 PomodoroDots(current: state.currentPomodoro, total: state.totalPomodoros, phase: state.phase, accent: accent, size: 6)

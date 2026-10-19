@@ -10,6 +10,8 @@ enum SyncCommand: String, Codable {
 struct SessionSnapshot: Codable, Equatable {
     var state: TimerState
     var nowPlaying: String
+    var breathing: BreathingStyle? = nil
+    var breathingSeconds: Int = 60
 
     static let key = "snapshot"
 

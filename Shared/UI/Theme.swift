@@ -6,7 +6,7 @@ enum Theme {
     static func accent(for phase: Phase) -> Color {
         switch phase {
         case .focus, .idle: return Color(red: 0.98, green: 0.52, blue: 0.20)   // warm orange
-        case .shortBreak: return Color(red: 0.15, green: 0.68, blue: 0.68)     // teal
+        case .shortBreak, .longBreak: return Color(red: 0.15, green: 0.68, blue: 0.68)   // teal
         case .finished: return Color(red: 0.25, green: 0.72, blue: 0.40)       // green
         }
     }
@@ -80,7 +80,7 @@ struct PomodoroDots: View {
 
     private func fill(for i: Int) -> Color {
         if phase == .finished || i < current { return accent }
-        if i == current { return phase == .shortBreak ? accent : accent.opacity(0.45) }
+        if i == current { return phase.isBreak ? accent : accent.opacity(0.45) }
         return Color.secondary.opacity(0.25)
     }
 }
