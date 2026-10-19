@@ -17,6 +17,7 @@ enum DebugHooks {
         let env = ProcessInfo.processInfo.environment
         guard env["POMOTUNES_AUTOSTART"] != nil || env["POMOTUNES_SNAPSHOT_DIR"] != nil || env["POMOTUNES_EXIT_AFTER"] != nil else { return }
         setlinebuf(stdout)   // so logs show up immediately when piped to a file
+        if env["POMOTUNES_RESET_ONBOARDING"] != nil { Onboarding.seen = false }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             let model = AppModel.shared
             let engine = model.engine

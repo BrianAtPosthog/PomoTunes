@@ -3,6 +3,7 @@ import SwiftUI
 
 struct SetupScreen: View {
     @Environment(PhoneModel.self) private var model
+    var onShowIntro: (() -> Void)?
     @State private var linkText = ""
     @State private var linkError: String?
 
@@ -87,6 +88,7 @@ struct SetupScreen: View {
                     LibraryGenreRow(genre: genre, store: LibraryStore.shared)
                 }
                 NavigationLink("Credits") { CreditsView() }
+                if let onShowIntro { Button("How it works", action: onShowIntro) }
             }
 
             Section {

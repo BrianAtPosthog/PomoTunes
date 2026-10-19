@@ -19,18 +19,22 @@
 		0D8EDF5FC3724BCCFAE32D2F /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0072FA1243E4C69675F41ACB /* LibraryStore.swift */; };
 		0E5F3CC774B331F748536656 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E38A888F428284436426E83 /* Theme.swift */; };
 		13219DF07B2DCBF59A7BAE25 /* MusicLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EAB2B4803D3623FD70FD12 /* MusicLibrary.swift */; };
+		156EB7F2739C894BC4E7CDBD /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4068CE2959174FD1BA0653D /* OnboardingView.swift */; };
+		15F40A4C1B90061BB14E99E9 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4068CE2959174FD1BA0653D /* OnboardingView.swift */; };
 		178D75EB3DEAB26EB52ABE48 /* lofi-holiznacc0-autumn.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 962541AAFCE827D7A550177A /* lofi-holiznacc0-autumn.m4a */; };
 		17C64D93E48F9166A4E3AA1E /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D6BAF2AA52ADFE699E9C2346 /* WatchConnectivity.framework */; };
 		1C1F6529EA15F8A95F02339B /* piano-robin-alciatore-gymnop-die-no-1.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4B7E7F472C732234B41B5E90 /* piano-robin-alciatore-gymnop-die-no-1.m4a */; };
 		1C2B498F4D5ADA544442E4BD /* PhoneModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52949A48B5CB6DC1236B0EEE /* PhoneModel.swift */; };
 		1C3230F588A2BE4CBFEF0B3F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
 		1DC823E5E20D6ACFAE27BB23 /* SessionLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB29C1CCA2E79420720C25C1 /* SessionLiveActivityView.swift */; };
+		1F24717FB5DBA8F0E02F32F3 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4068CE2959174FD1BA0653D /* OnboardingView.swift */; };
 		20797175442C8FC36F76B773 /* PomoCore in Frameworks */ = {isa = PBXBuildFile; productRef = D8729FE46D8DB694304242C6 /* PomoCore */; };
 		22DCDF9C8D2B14AA672C9644 /* piano-johannes-volker-schmidt-piano-sonata-no-10-in-c-k-330-ii-andante-cantabile.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 061B00BFBDAEF82D5F709C78 /* piano-johannes-volker-schmidt-piano-sonata-no-10-in-c-k-330-ii-andante-cantabile.m4a */; };
 		22EA363480BAA9E027128A43 /* CreditsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35B7487F0F6039C521CBDE1D /* CreditsView.swift */; };
 		23D94B7AB3C3B074A8946B78 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FF9A8ADE8CEBB9DDDACB4B5 /* AVFoundation.framework */; };
 		259C64E41B98BEF868C3F06B /* lofi-holiznacc0-dream-pop.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6C4666E5204515D5921A5C93 /* lofi-holiznacc0-dream-pop.m4a */; };
 		2C69B4062C002F388B2A7BEB /* piano-kimiko-ishizaka-goldberg-variations-variatio-13-a-2-clav.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 37D058552B51508847ED1B9C /* piano-kimiko-ishizaka-goldberg-variations-variatio-13-a-2-clav.m4a */; };
+		2E5BAD2F94E93374CA9FDBFB /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4068CE2959174FD1BA0653D /* OnboardingView.swift */; };
 		2F688FB851B5FFA9153EBFBC /* piano-kimiko-ishizaka-goldberg-variations-aria.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 73A5A2F63D2A18D49299E87A /* piano-kimiko-ishizaka-goldberg-variations-aria.m4a */; };
 		3621823550E0080F154B5FEF /* MusicController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501281647ED0D0127630A862 /* MusicController.swift */; };
 		3967D543D8CADBB014F5D6A3 /* piano-kimiko-ishizaka-goldberg-variations-variatio-15-a-1-clav-canone-alla-quinta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3F60D53918812B8B48EA26D2 /* piano-kimiko-ishizaka-goldberg-variations-variatio-15-a-1-clav-canone-alla-quinta.m4a */; };
@@ -237,6 +241,7 @@
 		989620AAF171BAB58464FCD6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9F16297C02451B20460D4B5F /* lofi-holiznacc0-everything-you-ever-dreamed.m4a */ = {isa = PBXFileReference; path = "lofi-holiznacc0-everything-you-ever-dreamed.m4a"; sourceTree = "<group>"; };
 		A1395A787315B0480D4D8839 /* DebugHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
+		A4068CE2959174FD1BA0653D /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		A47341EBE89BCC299A30BD36 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
 		A639A34B59A00DCD5DA3EFEF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A979BF83779E0867160A365C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -351,6 +356,7 @@
 			isa = PBXGroup;
 			children = (
 				FE081916C59BD793E040F8A8 /* BreathingView.swift */,
+				A4068CE2959174FD1BA0653D /* OnboardingView.swift */,
 				655F6DB253B18B06628F1A07 /* SessionActivity.swift */,
 				BB29C1CCA2E79420720C25C1 /* SessionLiveActivityView.swift */,
 				453A5E6D3EF81979F81E02FD /* SessionWidgetView.swift */,
@@ -765,6 +771,7 @@
 				0D8EDF5FC3724BCCFAE32D2F /* LibraryStore.swift in Sources */,
 				964965561F017A93D267005E /* MusicLibrary.swift in Sources */,
 				69C0714FA0B5BDF29D730438 /* MusicPlayer.swift in Sources */,
+				2E5BAD2F94E93374CA9FDBFB /* OnboardingView.swift in Sources */,
 				1C2B498F4D5ADA544442E4BD /* PhoneModel.swift in Sources */,
 				85C87A25D7580C6EBAE70B11 /* PomoTunesiOSApp.swift in Sources */,
 				9F1F6ACA6BCA824F2040FFFE /* RootView.swift in Sources */,
@@ -784,6 +791,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E907FBA0CBD1C81DFC770662 /* BreathingView.swift in Sources */,
+				15F40A4C1B90061BB14E99E9 /* OnboardingView.swift in Sources */,
 				7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */,
 				77E1217773B6C26CB8E7F296 /* SessionActivity.swift in Sources */,
 				C3F12180F74475D6B33BFFD5 /* SessionLiveActivityView.swift in Sources */,
@@ -823,6 +831,7 @@
 				13219DF07B2DCBF59A7BAE25 /* MusicLibrary.swift in Sources */,
 				9741AB974E293D796015341A /* MusicPlayer.swift in Sources */,
 				0B7B16E1D4CF1F54EE06B882 /* Notifier.swift in Sources */,
+				1F24717FB5DBA8F0E02F32F3 /* OnboardingView.swift in Sources */,
 				892C6B1203A173A730AC4AAB /* PomoTunesApp.swift in Sources */,
 				5E2962A0219842943FFC816F /* PopoverView.swift in Sources */,
 				0CA9A891FF13B4A4AE9539B4 /* SessionActivity.swift in Sources */,
@@ -842,6 +851,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6DD4653CA98788DDBC63CE15 /* BreathingView.swift in Sources */,
+				156EB7F2739C894BC4E7CDBD /* OnboardingView.swift in Sources */,
 				ABA01C6B311F4BE9D6136BE0 /* PomoTunesWidget.swift in Sources */,
 				C8BB78834957C2DC7C8176FA /* SessionActivity.swift in Sources */,
 				0009B968CC26B017D678362F /* SessionLiveActivityView.swift in Sources */,

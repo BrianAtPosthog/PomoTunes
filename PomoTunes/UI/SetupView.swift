@@ -4,6 +4,7 @@ import SwiftUI
 /// Pick durations, how many pomodoros, and the music, then start.
 struct SetupView: View {
     @Environment(AppModel.self) private var model
+    var onShowIntro: (() -> Void)?
     @State private var linkText = ""
     @State private var linkError: String?
     @State private var showSaved = false
@@ -122,8 +123,11 @@ struct SetupView: View {
                 ForEach(LibraryGenre.allCases, id: \.self) { genre in
                     LibraryGenreRow(genre: genre, store: LibraryStore.shared)
                 }
-                Button("Credits") { showCredits = true }
-                    .buttonStyle(.link).font(.caption)
+                HStack(spacing: 12) {
+                    Button("Credits") { showCredits = true }
+                    if let onShowIntro { Button("How it works", action: onShowIntro) }
+                }
+                .buttonStyle(.link).font(.caption)
             }
 
             Button {

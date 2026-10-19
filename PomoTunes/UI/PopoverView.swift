@@ -5,12 +5,24 @@ import SwiftUI
 struct PopoverView: View {
     @Environment(AppModel.self) private var model
     private var engine: PomodoroEngine { model.engine }
+    @State private var showIntro = !Onboarding.seen
 
     var body: some View {
         Group {
-            switch engine.state.phase {
-            case .idle: SetupView()
-            case .focus, .shortBreak, .longBreak, .finished: SessionView()
+            if showIntro, engine.state.phase == .idle {
+                OnboardingView(compact: true) {
+                    Onboarding.seen = true
+                    showIntro = false
+                    model.startDemo()
+                } onDone: {
+                    Onboarding.seen = true
+                    showIntro = false
+                }
+            } else {
+                switch engine.state.phase {
+                case .idle: SetupView(onShowIntro: { showIntro = true })
+                case .focus, .shortBreak, .longBreak, .finished: SessionView()
+                }
             }
         }
         .frame(width: 320)
