@@ -104,6 +104,21 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(engine.config.totalMinutes, 25 * 4 + 5 + 15 + 5)
     }
 
+    func testCountdownTicksFireOncePerSecondInTheLastTen() {
+        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        engine.debugDurations = (focus: 30, breakTime: 5)
+        var ticks: [Int] = []
+        engine.onCountdownTick = { ticks.append($0) }
+        engine.start()
+        engine.rewindForTesting(seconds: 22)   // 8 s left
+        engine.tickForTesting()
+        engine.tickForTesting()                // same second again: no duplicate
+        XCTAssertEqual(ticks, [8])
+        engine.rewindForTesting(seconds: 1)    // 7 s left
+        engine.tickForTesting()
+        XCTAssertEqual(ticks, [8, 7])
+    }
+
     func testClockFormat() {
         XCTAssertEqual(formatClock(65), "01:05")
         XCTAssertEqual(formatClock(3600), "1:00:00")

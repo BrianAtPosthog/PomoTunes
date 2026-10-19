@@ -15,7 +15,7 @@ final class PhoneModel {
     private let ambient = AmbientPlayer()
     @ObservationIgnored private let watch = WatchBridge()
     private(set) var nowPlaying = "" {
-        didSet { watch.send(SessionSnapshot(state: engine.state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds)) }
+        didSet { watch.send(SessionSnapshot(state: engine.state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds, countdownDings: engine.config.countdownDings)) }
     }
 
     private var focusPick: MusicPick?
@@ -28,7 +28,16 @@ final class PhoneModel {
         engine.onPublish = { [unowned self] state in
             WidgetCenter.shared.reloadAllTimelines()
             scheduleNotifications()
-            watch.send(SessionSnapshot(state: state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds))
+            watch.send(SessionSnapshot(state: state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds, countdownDings: engine.config.countdownDings))
+        }
+        engine.onCountdownTick = { [unowned self] left in
+            guard engine.config.countdownDings else { return }
+            Chime.shared.countdown(secondsLeft: left)
+            if left <= 1 {
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            } else {
+                UIImpactFeedbackGenerator(style: left <= 3 ? .heavy : .light).impactOccurred()
+            }
         }
         watch.onCommand = { [unowned self] command in
             switch command {
@@ -116,6 +125,17 @@ final class PhoneModel {
             let seconds = max(1, item.date.timeIntervalSinceNow)
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
             center.add(UNNotificationRequest(identifier: "phase-\(item.date.timeIntervalSince1970)", content: content, trigger: trigger))
+
+            // Heads-up 10 seconds before the end, for when the app is in the background.
+            // (In the foreground the per-second dings and haptics cover this.)
+            if engine.config.countdownDings, seconds > 12 {
+                let warn = UNMutableNotificationContent()
+                warn.title = "10 seconds left"
+                warn.body = item.phase == .focus ? "Wrap up: break coming." : "Break's almost over."
+                warn.sound = .default
+                let warnTrigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds - 10, repeats: false)
+                center.add(UNNotificationRequest(identifier: "warn-\(item.date.timeIntervalSince1970)", content: warn, trigger: warnTrigger))
+            }
         }
     }
 }

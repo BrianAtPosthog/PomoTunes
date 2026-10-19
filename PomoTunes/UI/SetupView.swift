@@ -43,6 +43,12 @@ struct SetupView: View {
                 .font(.caption)
             }
 
+            section("Alerts") {
+                Toggle("Countdown dings in the last 10 seconds", isOn: $engine.config.countdownDings)
+                    .toggleStyle(.checkbox)
+                    .font(.callout)
+            }
+
             section("Breaks") {
                 Picker("Breathing", selection: $engine.config.breathing) {
                     Text("Off").tag(BreathingStyle?.none)

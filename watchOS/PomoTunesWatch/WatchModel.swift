@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import PomoCore
 import WatchConnectivity
+import WatchKit
 
 /// Watch side of the link: mirrors the phone's session and sends commands back.
 @MainActor @Observable
@@ -17,10 +18,23 @@ final class WatchModel: NSObject, WCSessionDelegate {
         WCSession.default.delegate = self
         WCSession.default.activate()
         let t = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.now = Date() }
+            MainActor.assumeIsolated { self?.tick() }
         }
         RunLoop.main.add(t, forMode: .common)
         ticker = t
+    }
+
+    @ObservationIgnored private var lastCountdownKey: String?
+
+    private func tick() {
+        now = Date()
+        guard snapshot.countdownDings, state.isRunning, let end = state.phaseEnd else { return }
+        let left = state.remaining(at: now)
+        guard (1...10).contains(left) else { return }
+        let key = "\(end.timeIntervalSince1970)-\(left)"
+        guard key != lastCountdownKey else { return }
+        lastCountdownKey = key
+        WKInterfaceDevice.current().play(left <= 1 ? .success : (left <= 3 ? .directionUp : .click))
     }
 
     var state: TimerState { snapshot.state }

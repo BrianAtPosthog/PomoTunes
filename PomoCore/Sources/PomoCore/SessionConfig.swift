@@ -12,6 +12,8 @@ public struct SessionConfig: Codable, Equatable, Sendable {
     /// Guided breathing at the start of each break (nil = off).
     public var breathing: BreathingStyle?
     public var breathingSeconds = 60
+    /// A tick each second for the last 10 seconds of every phase, with a brighter final ding.
+    public var countdownDings = true
     public var focusPickID: UUID?
     /// nil means "pause the focus music during breaks".
     public var breakPickID: UUID?

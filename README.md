@@ -11,6 +11,8 @@ A small macOS menu bar Pomodoro timer that plays YouTube Music or Spotify while 
 - Built-in ambient sounds (brown, pink, and white noise, rain) that need no account or network.
 - A next-track button for whatever is playing.
 - Optional long breaks every N pomodoros.
+- Countdown dings: a soft tick each second for the last 10 seconds of every phase (haptics on
+  iPhone and Watch, and a "10 seconds left" notification when the phone app is in the background).
 - Optional guided breathing (box or star) for the first 30 to 120 seconds of each break, shown in
   the popover and in a small floating panel.
 - Companion iPhone app with widget, and an Apple Watch app that mirrors the session.

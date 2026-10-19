@@ -35,6 +35,10 @@ struct SetupScreen: View {
                 LabeledContent("Total") { Text(totalDescription) }
             }
 
+            Section("Alerts") {
+                Toggle("Countdown dings in the last 10 seconds", isOn: $engine.config.countdownDings)
+            }
+
             Section("Breaks") {
                 Picker("Breathing", selection: $engine.config.breathing) {
                     Text("Off").tag(BreathingStyle?.none)

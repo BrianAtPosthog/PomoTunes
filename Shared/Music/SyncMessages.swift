@@ -12,6 +12,7 @@ struct SessionSnapshot: Codable, Equatable {
     var nowPlaying: String
     var breathing: BreathingStyle? = nil
     var breathingSeconds: Int = 60
+    var countdownDings: Bool = true
 
     static let key = "snapshot"
 

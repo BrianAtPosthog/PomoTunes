@@ -20,6 +20,9 @@ public final class PomodoroEngine {
     @ObservationIgnored public var onNotify: ((_ title: String, _ body: String) -> Void)?
     @ObservationIgnored public var onPublish: ((TimerState) -> Void)?
     @ObservationIgnored public var onStop: (() -> Void)?
+    /// Fired once per second while a running phase has 10...1 seconds left.
+    @ObservationIgnored public var onCountdownTick: ((_ secondsLeft: Int) -> Void)?
+    @ObservationIgnored private var lastCountdownKey: String?
 
     @ObservationIgnored private var ticker: Timer?
     @ObservationIgnored private let stateDefaults: UserDefaults
@@ -95,7 +98,16 @@ public final class PomodoroEngine {
 
     // MARK: Phase machine
 
-    private func tick() { catchUp() }
+    private func tick() {
+        catchUp()
+        guard state.isRunning, let end = state.phaseEnd else { return }
+        let left = state.remaining(at: now)
+        guard (1...10).contains(left) else { return }
+        let key = "\(end.timeIntervalSince1970)-\(left)"
+        guard key != lastCountdownKey else { return }
+        lastCountdownKey = key
+        onCountdownTick?(left)
+    }
 
     /// Advances through every phase whose end has already passed. Called every second while
     /// running, and by hosts when they come back to the foreground after being suspended
@@ -182,6 +194,9 @@ public final class PomodoroEngine {
     public func rewindForTesting(seconds: TimeInterval) {
         state.phaseEnd = state.phaseEnd?.addingTimeInterval(-seconds)
     }
+
+    /// Runs one timer tick immediately.
+    public func tickForTesting() { tick() }
 
     private func publish() {
         state.updatedAt = now
