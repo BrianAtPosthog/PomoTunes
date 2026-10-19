@@ -10,6 +10,10 @@ A small macOS menu bar Pomodoro timer that plays YouTube Music or Spotify while 
 - Single songs loop for the whole pomodoro; playlists and albums play through with repeat on.
 - Built-in ambient sounds (brown, pink, and white noise, rain) that need no account or network.
 - A next-track button for whatever is playing.
+- Optional long breaks every N pomodoros.
+- Optional guided breathing (box or star) for the first 30 to 120 seconds of each break, shown in
+  the popover and in a small floating panel.
+- Companion iPhone app with widget, and an Apple Watch app that mirrors the session.
 
 YouTube Music works by embedding its web player in a hidden window and letting the timer press
 play and pause for you; sign in once in that window and you stay signed in. Spotify works by
@@ -62,8 +66,10 @@ controlling the Spotify desktop app directly, so it needs the Spotify app instal
 
 Click the timer in the menu bar.
 
-1. **Session**: set Focus minutes, Break minutes, and how many Pomodoros.
-2. **Music**: paste a link and press Add. Supported links:
+1. **Session**: set Focus minutes, Break minutes, and how many Pomodoros. "Long break every"
+   turns on a longer break after every Nth pomodoro.
+2. **Breaks**: pick Box or Star breathing and how long; it starts automatically with each break.
+3. **Music**: paste a link and press Add. Supported links:
    - YouTube Music songs, albums, and playlists (`music.youtube.com/...`)
    - Plain YouTube videos and playlists (`youtube.com/watch?v=...`, `youtu.be/...`,
      `youtube.com/playlist?list=...`). These play inside the YouTube Music player.
@@ -74,7 +80,7 @@ Click the timer in the menu bar.
 
    Saved links show up in the **Focus** and **Break** menus. "Pause the music" for Break means the
    focus music pauses during the break and resumes where it left off.
-3. **Start Session.** The countdown appears in the menu bar and in the widget. Open the popover
+4. **Start Session.** The countdown appears in the menu bar and in the widget. Open the popover
    again for Pause, Skip, and Reset.
 
 **Signing in to YouTube Music.** Click **Open Player** at the bottom of the popover and pick
