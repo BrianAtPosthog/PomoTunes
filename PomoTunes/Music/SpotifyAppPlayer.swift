@@ -35,6 +35,9 @@ final class SpotifyAppPlayer: MusicPlayer {
     private var ownTrackID: String?
     private var launchRequested = false
     private var inFlight = false
+    /// Bumped whenever the pick changes so results from a step about the old pick are ignored.
+    private var generation = 0
+    private let verbose = ProcessInfo.processInfo.environment["POMOTUNES_LOG"] != nil
     private let queue = DispatchQueue(label: "PomoTunes.SpotifyAppPlayer", qos: .userInitiated)
 
     func load(_ newPick: MusicPick?) {
@@ -46,6 +49,8 @@ final class SpotifyAppPlayer: MusicPlayer {
             pausedTrackID = nil
             ownTrackID = nil
             nowPlaying = ""
+            generation += 1
+            if verbose { print("[spotify] load \(uri ?? "?")") }
         }
         launchIfNeeded()
     }
@@ -80,11 +85,14 @@ final class SpotifyAppPlayer: MusicPlayer {
                               loop: loopSingleTrack, started: started, pausedTrackID: pausedTrackID, ownTrackID: ownTrackID)
         inFlight = true
         if lastStatus == "idle" { lastStatus = "asking-permission" }   // first call may wait on the consent dialog
+        let gen = generation
         queue.async {
             let result = Self.step(input)
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     self.inFlight = false
+                    if self.verbose { print("[spotify] gen=\(gen)/\(self.generation) want=\(input.want) uri=\(input.uri) -> \(result.status) started=\(result.started) now=\(result.nowPlaying)") }
+                    guard gen == self.generation else { return }   // stale: the pick changed meanwhile
                     self.lastStatus = result.status
                     self.nowPlaying = result.nowPlaying
                     self.started = result.started
