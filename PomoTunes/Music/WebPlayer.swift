@@ -65,6 +65,20 @@ final class WebPlayer: NSObject, MusicPlayer, WKNavigationDelegate, WKUIDelegate
 
     func hide() { window.orderOut(nil) }
 
+    /// Scales the page's <video> volume relative to whatever the user set in YouTube Music,
+    /// remembering the user's level on the first call and restoring it at scale 1.
+    func setVolumeScale(_ scale: Float) {
+        let s = max(0, min(1, scale))
+        let js = """
+        (function(){ var v = document.querySelector('video'); if (!v) return 'no-video';
+          if (window.__ptBaseVolume === undefined) window.__ptBaseVolume = v.volume;
+          var base = window.__ptBaseVolume;
+          if (\(s) >= 0.999) { v.volume = base; window.__ptBaseVolume = undefined; return 'restored'; }
+          v.volume = base * \(s); return 'scaled'; })()
+        """
+        webView.evaluateJavaScript(js) { _, _ in }
+    }
+
     func skipTrack() {
         webView.evaluateJavaScript("(function(){var b=document.querySelector('.next-button.ytmusic-player-bar, tp-yt-paper-icon-button.next-button'); if(b){b.click(); return 'next'} return 'no-next'})()") { _, _ in }
     }

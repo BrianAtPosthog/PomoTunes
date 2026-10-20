@@ -64,6 +64,27 @@ final class SpotifyAppPlayer: MusicPlayer {
         }
     }
 
+    @ObservationIgnored private var baseVolume: Int?
+
+    /// Scales Spotify's own volume, remembering the user's level and restoring it at scale 1.
+    func setVolumeScale(_ scale: Float) {
+        guard Self.runningApp != nil else { return }
+        let s = max(0, min(1, scale))
+        let base = baseVolume
+        if s >= 0.999 { baseVolume = nil } else if baseVolume == nil { baseVolume = -1 }   // -1: read it on the queue
+        queue.async { [weak self] in
+            var status = ""
+            var level = base ?? -1
+            if level < 0 {
+                let out = Self.run("tell application \"Spotify\" to sound volume as text", status: &status) ?? ""
+                level = Int(out) ?? 100
+                DispatchQueue.main.async { MainActor.assumeIsolated { if self?.baseVolume == -1 { self?.baseVolume = level } } }
+            }
+            let target = s >= 0.999 ? level : Int(Float(level) * s)
+            Self.run("tell application \"Spotify\" to set sound volume to \(target)", status: &status)
+        }
+    }
+
     static func activateApp() {
         guard let url = appURL else { return }
         let config = NSWorkspace.OpenConfiguration()

@@ -29,6 +29,7 @@ final class AppModel {
         engine.onPublish = { _ in WidgetCenter.shared.reloadAllTimelines() }
         engine.onStop = { [unowned self] in music.stop(); breathingPanel.close() }
         engine.onCountdownTick = { [unowned self] left in
+            if engine.config.fadeMusicAtEnd { music.setVolumeScale(Self.fadeScale(secondsLeft: left)) }
             if engine.config.countdownDings { Chime.shared.countdown(secondsLeft: left) }
             if ProcessInfo.processInfo.environment["POMOTUNES_LOG"] != nil { print("[chime] \(left)") }
         }
@@ -43,6 +44,12 @@ final class AppModel {
     }
 
     func skipTrack() { music.skipTrack() }
+
+    /// 10 s left → 1.0 … 1 s left → 0.05: an ease-out so the drop is gentle at first.
+    static func fadeScale(secondsLeft: Int) -> Float {
+        let t = Float(max(0, min(10, secondsLeft))) / 10
+        return max(0.05, t * t)
+    }
 
     /// The onboarding demo: two short focus blocks with the built-in lo-fi around a 20-second break.
     func startDemo() {

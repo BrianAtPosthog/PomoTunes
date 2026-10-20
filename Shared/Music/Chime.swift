@@ -26,8 +26,8 @@ final class Chime {
         format = fmt
         engine.attach(player)
         engine.connect(player, to: engine.mainMixerNode, format: fmt)
-        tick = Self.tone(frequency: 880, seconds: 0.09, gain: 0.25, format: fmt)
-        finalDing = Self.tone(frequency: 1320, seconds: 0.35, gain: 0.35, format: fmt)
+        tick = Self.tone(frequency: 880, seconds: 0.12, gain: 0.7, format: fmt)
+        finalDing = Self.tone(frequency: 1320, seconds: 0.45, gain: 0.9, format: fmt)
         ready = true
     }
 

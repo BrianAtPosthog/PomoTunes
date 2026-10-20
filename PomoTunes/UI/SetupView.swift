@@ -49,6 +49,9 @@ struct SetupView: View {
                 Toggle("Countdown dings in the last 10 seconds", isOn: $engine.config.countdownDings)
                     .toggleStyle(.checkbox)
                     .font(.callout)
+                Toggle("Fade the music out at the end", isOn: $engine.config.fadeMusicAtEnd)
+                    .toggleStyle(.checkbox)
+                    .font(.callout)
             }
 
             section("Breaks") {

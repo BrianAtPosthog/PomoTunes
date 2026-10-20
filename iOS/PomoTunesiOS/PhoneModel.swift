@@ -44,6 +44,7 @@ final class PhoneModel {
             watch.send(SessionSnapshot(state: state, nowPlaying: nowPlaying, breathing: engine.config.breathing, breathingSeconds: engine.config.breathingSeconds, countdownDings: engine.config.countdownDings))
         }
         engine.onCountdownTick = { [unowned self] left in
+            if engine.config.fadeMusicAtEnd { localPlayer?.setVolumeScale(AppModelFade.scale(secondsLeft: left)) }
             guard engine.config.countdownDings else { return }
             Chime.shared.countdown(secondsLeft: left)
             if left <= 1 {
@@ -135,6 +136,7 @@ final class PhoneModel {
             if phase.isBreak, breakPick == nil { nowPlaying = "" }
             return
         }
+        for p in [ambient, libraryPlayer] as [any MusicPlayer] { p.setVolumeScale(1) }
         switch pick.provider {
         case .ambient, .library:
             let active: any MusicPlayer = pick.provider == .ambient ? ambient : libraryPlayer
@@ -188,5 +190,13 @@ final class PhoneModel {
                 center.add(UNNotificationRequest(identifier: "warn-\(item.date.timeIntervalSince1970)", content: warn, trigger: warnTrigger))
             }
         }
+    }
+}
+
+enum AppModelFade {
+    /// 10 s left → 1.0 … 1 s left → 0.05: an ease-out so the drop is gentle at first.
+    static func scale(secondsLeft: Int) -> Float {
+        let t = Float(max(0, min(10, secondsLeft))) / 10
+        return max(0.05, t * t)
     }
 }

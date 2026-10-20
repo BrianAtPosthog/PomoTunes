@@ -38,6 +38,7 @@ struct SetupScreen: View {
 
             Section("Alerts") {
                 Toggle("Countdown dings in the last 10 seconds", isOn: $engine.config.countdownDings)
+                Toggle("Fade the music out at the end", isOn: $engine.config.fadeMusicAtEnd)
             }
 
             Section("Breaks") {

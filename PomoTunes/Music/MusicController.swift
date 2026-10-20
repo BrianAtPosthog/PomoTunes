@@ -53,18 +53,28 @@ final class MusicController {
 
     /// Phase change: focus music during focus; during breaks either the break pick or silence.
     func apply(phase: Phase) {
+        setVolumeScale(1)
         currentPhase = phase
         playing = true
+        setVolumeScale(1)
         pushState()
+    }
+
+    /// End-of-phase fade: scales the active player's volume (1 = normal).
+    func setVolumeScale(_ scale: Float) {
+        let active = currentPhase.isBreak && breakPick != nil ? breakPlayer : focusPlayer
+        active?.setVolumeScale(scale)
     }
 
     func setPlaying(_ on: Bool) {
         playing = on
+        if on { setVolumeScale(1) }
         pushState()
     }
 
     /// Session over: pause everything (the pages stay loaded so the next session starts fast).
     func stop() {
+        setVolumeScale(1)
         currentPhase = .idle
         playing = false
         pushState()

@@ -49,6 +49,10 @@ final class AmbientPlayer: MusicPlayer {
 
     func show() {}
 
+    func setVolumeScale(_ scale: Float) {
+        audio.mainMixerNode.outputVolume = 0.35 * max(0, min(1, scale))
+    }
+
     private func setUpGraphIfNeeded() {
         guard sourceNode == nil else { return }
         let sampleRate = audio.outputNode.outputFormat(forBus: 0).sampleRate

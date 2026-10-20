@@ -62,6 +62,11 @@ Accessibility permission), Do Not Disturb automation.
   the Watch. Derived purely from timer state so every screen agrees.
 - **Countdown dings** in the last 10 s of every phase: generated tones on Mac/iPhone, haptics
   on iPhone and Watch, a "10 seconds left" notification when the phone app is backgrounded.
+  Ticks were made louder (gain 0.7 / final 0.9) on 2026-10-20 after Brian found them quiet.
+- **Music fades out** over the same last 10 s (ease-out curve, 1.0 → 0.05) on every player:
+  YouTube Music scales the page's video volume, Spotify scales its own volume via Apple Events,
+  ambient and the built-in library scale their mixers. The user's own level is remembered and
+  restored when the next phase starts. Toggle "Fade the music out at the end", on by default.
 - **The Xcode project is generated with XcodeGen** from `project.yml` and committed. After
   adding files, run `xcodegen generate` (forgetting this is the #1 cause of "cannot find X in
   scope" build failures).

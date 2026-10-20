@@ -17,6 +17,8 @@ protocol MusicPlayer: AnyObject {
     func reconcile()
     /// Jumps to the next track (or the next ambient sound).
     func skipTrack()
+    /// Scales the player's volume: 1 = the user's own level, 0 = silent. Used for the end-of-phase fade.
+    func setVolumeScale(_ scale: Float)
     /// Brings the player's UI forward (the web window, or the Spotify app).
     func show()
 }

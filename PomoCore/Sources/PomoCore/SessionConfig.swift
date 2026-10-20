@@ -14,6 +14,8 @@ public struct SessionConfig: Codable, Equatable, Sendable {
     public var breathingSeconds = 60
     /// A tick each second for the last 10 seconds of every phase, with a brighter final ding.
     public var countdownDings = true
+    /// Fade the music out over the last 10 seconds of every phase.
+    public var fadeMusicAtEnd = true
     public var focusPickID: UUID?
     /// nil means "pause the focus music during breaks".
     public var breakPickID: UUID?

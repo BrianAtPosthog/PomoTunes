@@ -63,6 +63,13 @@ final class LibraryPlayer: NSObject, MusicPlayer, AVAudioPlayerDelegate {
 
     func show() {}
 
+    private var volumeScale: Float = 1
+
+    func setVolumeScale(_ scale: Float) {
+        volumeScale = max(0, min(1, scale))
+        player?.volume = 0.9 * volumeScale
+    }
+
     // MARK: Private
 
     private func activateSession() {
@@ -98,7 +105,7 @@ final class LibraryPlayer: NSObject, MusicPlayer, AVAudioPlayerDelegate {
         do {
             let p = try AVAudioPlayer(contentsOf: url)
             p.delegate = self
-            p.volume = 0.9
+            p.volume = 0.9 * volumeScale
             activateSession()
             p.play()
             player = p
