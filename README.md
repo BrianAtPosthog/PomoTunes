@@ -24,6 +24,8 @@ YouTube Music works by embedding its web player in a hidden window and letting t
 play and pause for you; sign in once in that window and you stay signed in. Spotify works by
 controlling the Spotify desktop app directly, so it needs the Spotify app installed and signed in.
 
+Project status, decisions, and the issue log live in `CONTEXT.md`; the plan is in `docs/ROADMAP.md`.
+
 ## Requirements
 
 - macOS 14 (Sonoma) or newer. Built and tested on macOS 26.
