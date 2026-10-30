@@ -139,8 +139,9 @@ final class MusicController {
     }
 
     /// Exactly one player (the one for the current phase) may play; every other player is told
-    /// to pause. Players are deduplicated first because focus and break can share the Spotify
-    /// controller, and two controllers fighting over one app would pause/resume it in a loop.
+    /// to pause, once. Players are deduplicated first because focus and break can share the
+    /// Spotify controller, and two controllers fighting over one app would pause/resume it in a
+    /// loop. After that single pause the app lets go: see `reconcileTick`.
     private func pushState() {
         let activePick: MusicPick? = currentPhase == .focus ? focusPick : (currentPhase.isBreak ? breakPick : nil)
         let activePlayer: (any MusicPlayer)? = currentPhase == .focus ? focusPlayer : (currentPhase.isBreak ? breakPlayer : nil)
@@ -170,9 +171,12 @@ final class MusicController {
         reconcileTimer = nil
     }
 
+    /// Only players that are supposed to be playing get re-asserted. A player that is meant to be
+    /// silent was told to pause exactly once in `pushState`; nagging it would fight the user
+    /// (and, through Spotify Connect, whatever they started playing on their phone).
     private func reconcileTick() {
-        focusPlayer?.reconcile()
-        breakPlayer?.reconcile()
+        if focusPlayer?.desiredPlaying == true { focusPlayer?.reconcile() }
+        if breakPlayer?.desiredPlaying == true { breakPlayer?.reconcile() }
         let active = (currentPhase.isBreak && breakPick != nil) ? breakPlayer : focusPlayer
         nowPlaying = active?.nowPlaying ?? ""
         status = active?.lastStatus ?? ""

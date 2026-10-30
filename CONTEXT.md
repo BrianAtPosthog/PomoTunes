@@ -111,7 +111,13 @@ Accessibility permission), Do Not Disturb automation.
     SwiftUI-only parts and the running app; iPhone UI via simulator screenshots.
 14. **Live Activity pause button appeared to end the activity** once; logging showed the intent
     path is fine and a later tap worked. Likely the first tap landed after the island collapsed.
-15. **Music licensing.** FMA downloads need a login and Bandcamp needs an email, so those
+15. **PomoTunes kept pausing Spotify on Brian's phone** after he walked away from the Mac.
+    Spotify's desktop app is a Spotify Connect remote, so every "make sure it's paused" command
+    hit the phone. New rule (2026-10-30): the app only enforces *playing*; when a session is
+    paused/stopped/finished or a break says "pause the music", it sends one pause and then lets
+    go until the next phase that wants music. A first version dropped that single pause when a
+    status check was in flight; it's now held and delivered when the step completes.
+16. **Music licensing.** FMA downloads need a login and Bandcamp needs an email, so those
     sources (Broke For Free, Loyalty Freak Music) were left for Brian; everything bundled came
     from direct-download sources with licenses verified on the page.
 

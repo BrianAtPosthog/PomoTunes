@@ -20,7 +20,9 @@ final class SpotifyAppPlayer: MusicPlayer {
     }
 
     private(set) var pick: MusicPick?
-    var desiredPlaying = false
+    var desiredPlaying = false {
+        didSet { if oldValue && !desiredPlaying { pauseWanted = true } }
+    }
     var loopSingleTrack = true
     private(set) var nowPlaying = ""
     private(set) var lastStatus = "idle"
@@ -92,8 +94,16 @@ final class SpotifyAppPlayer: MusicPlayer {
         NSWorkspace.shared.openApplication(at: url, configuration: config)
     }
 
+    /// Set when playback was just switched off; cleared once the single pause has been sent.
+    @ObservationIgnored private var pauseWanted = false
+
     func reconcile() {
-        guard let uri, !inFlight else { return }
+        guard let uri else { return }
+        // Hands-off rule: while we don't want music, send a single pause and then leave Spotify
+        // alone (the user may be playing something else, possibly on another device).
+        if !desiredPlaying && !pauseWanted { return }
+        guard !inFlight else { return }   // a pending pause is retried when the step completes
+        if !desiredPlaying { pauseWanted = false }
         guard Self.isInstalled else { lastStatus = "spotify-not-installed"; return }
         guard let app = Self.runningApp else {
             if desiredPlaying { launchIfNeeded(); lastStatus = "launching" } else { lastStatus = "spotify-not-running" }
@@ -113,6 +123,7 @@ final class SpotifyAppPlayer: MusicPlayer {
                 MainActor.assumeIsolated {
                     self.inFlight = false
                     if self.verbose { print("[spotify] gen=\(gen)/\(self.generation) want=\(input.want) uri=\(input.uri) -> \(result.status) started=\(result.started) now=\(result.nowPlaying)") }
+                    defer { if self.pauseWanted && !self.desiredPlaying { self.reconcile() } }   // deliver a pause that arrived mid-step
                     guard gen == self.generation else { return }   // stale: the pick changed meanwhile
                     self.lastStatus = result.status
                     self.nowPlaying = result.nowPlaying
