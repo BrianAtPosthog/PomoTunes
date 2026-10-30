@@ -117,6 +117,8 @@ Accessibility permission), Do Not Disturb automation.
     paused/stopped/finished or a break says "pause the music", it sends one pause and then lets
     go until the next phase that wants music. A first version dropped that single pause when a
     status check was in flight; it's now held and delivered when the step completes.
+    Known limit: when a focus phase starts while Spotify is playing on the phone, the Mac's
+    play command goes to the active Connect device (the phone). Not fixable via Apple Events.
 16. **Music licensing.** FMA downloads need a login and Bandcamp needs an email, so those
     sources (Broke For Free, Loyalty Freak Music) were left for Brian; everything bundled came
     from direct-download sources with licenses verified on the page.
