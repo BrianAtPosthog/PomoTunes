@@ -136,6 +136,9 @@ Accessibility permission), Do Not Disturb automation.
 
 ## Open items (waiting on Brian)
 
+0. Create the public repo `BrianAtPosthog/pomotunes-library` on github.com/new (the fine-grained
+   token Brian signed in with can't create repos), then run `scripts/make-library-release.sh`
+   to publish release v1 with the 56 downloadable tracks. The code repo is pushed and private.
 2. Create the Firebase project (Firestore, test mode) and drop `GoogleService-Info.plist`
    into `PomoTunes/`; then sync gets built.
 3. Spotify developer app Client ID (redirect `pomotunes://spotify-callback`) for phone control.
