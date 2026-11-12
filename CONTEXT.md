@@ -82,6 +82,10 @@ Accessibility permission), Do Not Disturb automation.
   the app's localhost control API (port 3790, bearer token in Application Support/control.json).
   It reads and writes tasks and drives the timer: 15 tools. Register with
   `claude mcp add --scope user pomotunes -- <app>/Contents/MacOS/pomotunes-mcp`.
+- **The window is the app** (2026-11-12, Brian's call): opens at launch, Dock icon on by default,
+  pages Focus (setup + "start on a task", or the big ring while running), Tasks, Stats, Music,
+  Settings. The menu bar popover is a glance only: countdown, phase, task, now playing, and
+  pause/skip phase/next track/stop plus "Open PomoTunes".
 - **Do Not Disturb during focus**, on by default, via two bundled signed Shortcuts run with the
   `shortcuts` CLI (confirmed to work from the sandbox). Off on breaks, pause, stop, finish.
 

@@ -125,8 +125,7 @@ enum DebugHooks {
         }
         // Note: ImageRenderer draws SwiftUI content only; AppKit-backed controls (steppers, pickers,
         // text fields, progress bars) show up as placeholders. Use Xcode previews for those.
-        write(SetupView().environment(model), name: "setup", size: CGSize(width: 320, height: 520))
-        write(SessionView(previewState: running).environment(model), name: "session", size: CGSize(width: 320, height: 300))
+        write(PopoverView().environment(model), name: "popover", size: CGSize(width: 300, height: 220))
         write(SessionWidgetView(state: running).padding(16), name: "widget-small", size: CGSize(width: 170, height: 170))
         write(SessionWidgetView(state: running, familyOverride: .systemMedium).padding(16), name: "widget-medium", size: CGSize(width: 364, height: 170))
         write(SessionWidgetView(state: TimerState()).padding(16), name: "widget-idle", size: CGSize(width: 170, height: 170))

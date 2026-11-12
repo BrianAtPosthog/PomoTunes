@@ -68,7 +68,6 @@
 		6E591234B373A0C1B0A33433 /* AmbientPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF133BF557FD01071FF9DE3 /* AmbientPlayer.swift */; };
 		70A54658DCA36973BB3DC6DD /* lofi-holiznacc0-everything-you-ever-dreamed.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9F16297C02451B20460D4B5F /* lofi-holiznacc0-everything-you-ever-dreamed.m4a */; };
 		72AAD5187471D75B1B2987AE /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE081916C59BD793E040F8A8 /* BreathingView.swift */; };
-		73659171B6598C1BAB8F272E /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 824AF8BD0B502AB9469F4119 /* SetupView.swift */; };
 		77E1217773B6C26CB8E7F296 /* SessionActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655F6DB253B18B06628F1A07 /* SessionActivity.swift */; };
 		7A7F807907AA88E37A4A727E /* PomoTunesWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2439D8DC0E8A6202C8CC77E8 /* PomoTunesWatchApp.swift */; };
 		7C416F5D482010C9E763AB17 /* PomoTunesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */; };
@@ -89,6 +88,7 @@
 		964965561F017A93D267005E /* MusicLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EAB2B4803D3623FD70FD12 /* MusicLibrary.swift */; };
 		9741AB974E293D796015341A /* MusicPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5076AEDF15FB9DBF2015C992 /* MusicPlayer.swift */; };
 		99F988090CB35DFC3A120E1D /* PomoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5DBFB212C3E997F54A0A16F6 /* PomoCore */; };
+		9BB8C2030D7D1435E86C2605 /* SettingsSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A1C18E1937A5A4F0237FD50 /* SettingsSections.swift */; };
 		9D63492DBC62431689C024F5 /* SessionWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453A5E6D3EF81979F81E02FD /* SessionWidgetView.swift */; };
 		9F1F6ACA6BCA824F2040FFFE /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A979BF83779E0867160A365C /* RootView.swift */; };
 		9F35CD922A4D5E8264E54581 /* lofi-holiznacc0-keeping-cool.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DE0FCC22A494DA24A8163527 /* lofi-holiznacc0-keeping-cool.m4a */; };
@@ -119,7 +119,6 @@
 		D4433C43BF289B1DAAF49741 /* WatchModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0777FB75B9846095AEC7AF3 /* WatchModel.swift */; };
 		D591CA89AA00F10A98AF089E /* lofi-lee-rosevere-southside.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7DA4290C53D3BAD590D28C07 /* lofi-lee-rosevere-southside.m4a */; };
 		D77B2FBCF50536F71AFF3BAA /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
-		D9A789F20E6A770F0B906984 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */; };
 		E4B09A6708CBB7D17A172811 /* SessionActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655F6DB253B18B06628F1A07 /* SessionActivity.swift */; };
 		E5D1653CD904B7767089D31C /* lofi-holiznacc0-a-little-shade.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CCF0B7B18CB678E01F45DC17 /* lofi-holiznacc0-a-little-shade.m4a */; };
 		E6975DF34BFE2C15477FB82F /* WebPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B589B4298DA22E606879BCAC /* WebPlayer.swift */; };
@@ -219,6 +218,7 @@
 		004D8AEF7AEF41D5D8531380 /* SyncMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMessages.swift; sourceTree = "<group>"; };
 		0072FA1243E4C69675F41ACB /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
 		061B00BFBDAEF82D5F709C78 /* piano-johannes-volker-schmidt-piano-sonata-no-10-in-c-k-330-ii-andante-cantabile.m4a */ = {isa = PBXFileReference; path = "piano-johannes-volker-schmidt-piano-sonata-no-10-in-c-k-330-ii-andante-cantabile.m4a"; sourceTree = "<group>"; };
+		0A1C18E1937A5A4F0237FD50 /* SettingsSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSections.swift; sourceTree = "<group>"; };
 		0B3FACB9165B7E6EB3CB43E1 /* PomoTunesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomoTunesApp.swift; sourceTree = "<group>"; };
 		0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PomoTunesWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		142201D69AE437B4D9284D71 /* PomoTunes.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PomoTunes.entitlements; sourceTree = "<group>"; };
@@ -257,7 +257,6 @@
 		7AF95FCE9173FDCDEE2DCB22 /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		7DA4290C53D3BAD590D28C07 /* lofi-lee-rosevere-southside.m4a */ = {isa = PBXFileReference; path = "lofi-lee-rosevere-southside.m4a"; sourceTree = "<group>"; };
 		820B0CB9DBF45E329C4E1879 /* PomoTunes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PomoTunes.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		824AF8BD0B502AB9469F4119 /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		84D5F51121CD659EA33FA870 /* PomoTunes Focus On.shortcut */ = {isa = PBXFileReference; path = "PomoTunes Focus On.shortcut"; sourceTree = "<group>"; };
 		88E29CDEF2282C43CAA1EDED /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8A5634941041ABADEF199C8C /* WatchSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionView.swift; sourceTree = "<group>"; };
@@ -288,7 +287,6 @@
 		DE0FCC22A494DA24A8163527 /* lofi-holiznacc0-keeping-cool.m4a */ = {isa = PBXFileReference; path = "lofi-holiznacc0-keeping-cool.m4a"; sourceTree = "<group>"; };
 		E0E47949387D5200D75FA603 /* PomoTunesiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PomoTunesiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E41A14D1129B690238098911 /* BreathingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingPanel.swift; sourceTree = "<group>"; };
-		E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
 		E9E13895091817925B341806 /* pomotunes-mcp */ = {isa = PBXFileReference; includeInIndex = 0; path = "pomotunes-mcp"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F2B060367A6391980F6939EA /* lofi-lee-rosevere-not-alone.m4a */ = {isa = PBXFileReference; path = "lofi-lee-rosevere-not-alone.m4a"; sourceTree = "<group>"; };
 		F7CD8D21961880BE0FD64080 /* Chime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chime.swift; sourceTree = "<group>"; };
@@ -564,8 +562,7 @@
 				6ACE44CCBFFBD8D29A8CD83F /* MainWindow.swift */,
 				4470F40F3E5798F825EE077E /* MenuBarLabel.swift */,
 				21598420E5C4343C1356434B /* PopoverView.swift */,
-				E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */,
-				824AF8BD0B502AB9469F4119 /* SetupView.swift */,
+				0A1C18E1937A5A4F0237FD50 /* SettingsSections.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -952,9 +949,8 @@
 				5E2962A0219842943FFC816F /* PopoverView.swift in Sources */,
 				0CA9A891FF13B4A4AE9539B4 /* SessionActivity.swift in Sources */,
 				AB1B8F0B42F98AC46ADCEAD4 /* SessionLiveActivityView.swift in Sources */,
-				D9A789F20E6A770F0B906984 /* SessionView.swift in Sources */,
 				660577A2134D392938824838 /* SessionWidgetView.swift in Sources */,
-				73659171B6598C1BAB8F272E /* SetupView.swift in Sources */,
+				9BB8C2030D7D1435E86C2605 /* SettingsSections.swift in Sources */,
 				66DE5A27954E37E771B15F4C /* SpotifyAppPlayer.swift in Sources */,
 				693B3331AE5769280DD491A4 /* SyncMessages.swift in Sources */,
 				434880813420C968BDAE4F6A /* Theme.swift in Sources */,

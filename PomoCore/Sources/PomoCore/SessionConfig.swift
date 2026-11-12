@@ -19,7 +19,7 @@ public struct SessionConfig: Codable, Equatable, Sendable {
     /// Turn on Do Not Disturb (via a Shortcut on the Mac) for every focus phase.
     public var dndDuringFocus = true
     /// Mac only: keep an icon in the Dock even when the window is closed.
-    public var showDockIcon = false
+    public var showDockIcon = true
     public var focusPickID: UUID?
     /// nil means "pause the focus music during breaks".
     public var breakPickID: UUID?
