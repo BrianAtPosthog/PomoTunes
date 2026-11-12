@@ -125,6 +125,7 @@ final class ControlServer {
         func taskID(_ i: Int) -> Int64? { seg.count > i ? Int64(seg[i]) : nil }
 
         if m == "GET", seg == ["status"] { return (200, statusJSON()) }
+        if m == "POST", seg == ["window", "open"] { model.showMainWindow(); return (200, ["ok": true]) }
         if m == "POST", seg == ["session", "start"] {
             var task: PomoTask?
             if let id = json["task_id"] as? Int64 ?? (json["task_id"] as? Int).map(Int64.init) { task = try? model.tasks?.task(id: id) }

@@ -107,6 +107,7 @@ let tools: [[String: Any]] = [
      "inputSchema": ["type": "object", "properties": ["task_id": ["type": "integer"], "body": ["type": "string"], "added_by": ["type": "string"]], "required": ["task_id", "body"]]],
     ["name": "pomotunes_delete_task", "description": "Delete a task permanently.", "inputSchema": ["type": "object", "properties": ["task_id": ["type": "integer"]], "required": ["task_id"]]],
     ["name": "pomotunes_stats", "description": "Pomodoros and focus minutes today and this week, and the day streak.", "inputSchema": ["type": "object", "properties": [:]]],
+    ["name": "pomotunes_open_window", "description": "Open the PomoTunes tasks window on the Mac.", "inputSchema": ["type": "object", "properties": [:]]],
 ]
 
 func runTool(_ name: String, _ args: [String: Any]) throws -> Any {
@@ -134,6 +135,7 @@ func runTool(_ name: String, _ args: [String: Any]) throws -> Any {
     case "pomotunes_add_note": return try call("POST", "/tasks/\(try id())/notes", args)
     case "pomotunes_delete_task": return try call("DELETE", "/tasks/\(try id())")
     case "pomotunes_stats": return try call("GET", "/stats")
+    case "pomotunes_open_window": return try call("POST", "/window/open")
     default: throw NSError(domain: "pomotunes", code: 3, userInfo: [NSLocalizedDescriptionKey: "unknown tool \(name)"])
     }
 }

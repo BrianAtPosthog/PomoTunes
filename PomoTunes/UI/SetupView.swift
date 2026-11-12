@@ -139,6 +139,18 @@ struct SetupView: View {
                 }
             }
 
+            section("App") {
+                Toggle("Show PomoTunes in the Dock", isOn: $engine.config.showDockIcon)
+                    .toggleStyle(.checkbox)
+                    .font(.callout)
+                    .onChange(of: engine.config.showDockIcon) { _, on in
+                        engine.config.save()
+                        NSApp.setActivationPolicy(on ? .regular : .accessory)
+                    }
+                Button { model.showMainWindow() } label: { Label("Open the Tasks window", systemImage: "checklist") }
+                    .buttonStyle(.link).font(.callout)
+            }
+
             section("Built-in music") {
                 ForEach(LibraryGenre.allCases, id: \.self) { genre in
                     LibraryGenreRow(genre: genre, store: LibraryStore.shared)

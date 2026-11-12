@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // A brand-new launch means no session is running; make sure the widget agrees.
         TimerState().save()
+        if SessionConfig.load().showDockIcon { NSApp.setActivationPolicy(.regular) }
         DebugHooks.runIfRequested()
     }
 
