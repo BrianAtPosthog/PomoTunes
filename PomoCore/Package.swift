@@ -8,7 +8,7 @@ let package = Package(
     platforms: [.macOS(.v14), .iOS(.v17), .watchOS(.v10)],
     products: [.library(name: "PomoCore", targets: ["PomoCore"])],
     targets: [
-        .target(name: "PomoCore"),
+        .target(name: "PomoCore", linkerSettings: [.linkedLibrary("sqlite3")]),
         .testTarget(name: "PomoCoreTests", dependencies: ["PomoCore"]),
     ]
 )
