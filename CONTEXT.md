@@ -14,6 +14,7 @@ end of each working session. Newest entries at the bottom of each section. See a
 | Android + Wear OS | Not started. JDK 21 and Android SDK (API 35) are installed on Brian's Mac; no Android Studio. |
 | Web app | Not started. |
 | Cross-device sync | Not started. Design chosen (below); waiting on a Firebase project from Brian. |
+| Tasks + MCP + DND (Mac) | Built 2026-11-12: tasks window, MCP server verified end to end, DND via Shortcuts (install pending Brian's click). |
 | Analytics (PostHog) | Proposed, not decided. |
 
 Repo: `/Users/brianyoung/Claudecode/PomoTunes`, `main`, ~30 commits, pushed to the private repo `BrianAtPosthog/PomoTunes`.
@@ -72,6 +73,17 @@ Accessibility permission), Do Not Disturb automation.
   scope" build failures).
 - **Design language:** countdown inside a ring, orange focus / teal break / green done, rounded
   numerals, same layout on every screen. Generated app icon in `PomoTunes/Assets.xcassets`.
+
+- **Tasks live in PomoTunes** (2026-11-12), not in Brian's separate task-tracker: a SQLite
+  database in the App Group container (`PomoCore/TaskStore`), schema a subset of the tracker's
+  plus pomodoro counts. A full Mac window (Today / Up next / Done / Stats) with quick-add, task
+  editor, notes, and a session strip. Tasks will sync across devices with the session sync.
+- **MCP server** `pomotunes-mcp` ships inside the app bundle (Swift, stdio JSON-RPC) and talks to
+  the app's localhost control API (port 3790, bearer token in Application Support/control.json).
+  It reads and writes tasks and drives the timer: 15 tools. Register with
+  `claude mcp add --scope user pomotunes -- <app>/Contents/MacOS/pomotunes-mcp`.
+- **Do Not Disturb during focus**, on by default, via two bundled signed Shortcuts run with the
+  `shortcuts` CLI (confirmed to work from the sandbox). Off on breaks, pause, stop, finish.
 
 ## Issues and fixes (chronological)
 
