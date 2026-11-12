@@ -17,6 +17,10 @@ for t in json.load(open("music-sources/library.json")):
 print(f"{len(list(out.glob('*.m4a')))} files, {sum(p.stat().st_size for p in out.glob('*.m4a'))/1e6:.0f} MB")
 PY
 REPO=BrianAtPosthog/pomotunes-library
+if command -v gh >/dev/null && ! gh auth status >/dev/null 2>&1; then
+  echo "GitHub sign-in needed. Press Enter at the prompts and approve the code in your browser."
+  gh auth login --hostname github.com --git-protocol https --web || true
+fi
 if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
   gh repo view "$REPO" >/dev/null 2>&1 || gh repo create "$REPO" --public --description "Downloadable music for PomoTunes (see CREDITS.md in the app)"
   gh release view v1 -R "$REPO" >/dev/null 2>&1 || gh release create v1 -R "$REPO" --title "Music library v1" --notes "Downloadable tracks for PomoTunes' built-in music library. Performers and licenses: https://github.com/BrianAtPosthog/PomoTunes/blob/main/CREDITS.md"
