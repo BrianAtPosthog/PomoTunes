@@ -16,7 +16,7 @@ end of each working session. Newest entries at the bottom of each section. See a
 | Cross-device sync | Not started. Design chosen (below); waiting on a Firebase project from Brian. |
 | Analytics (PostHog) | Proposed, not decided. |
 
-Repo: `/Users/brianyoung/Claudecode/PomoTunes`, `main`, ~30 commits, pushed to the private repo `GITHUB_USER/PomoTunes`.
+Repo: `/Users/brianyoung/Claudecode/PomoTunes`, `main`, ~30 commits, pushed to the private repo `BrianAtPosthog/PomoTunes`.
 
 ## Scope
 
