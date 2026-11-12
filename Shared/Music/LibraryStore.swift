@@ -22,7 +22,7 @@ final class LibraryStore {
     /// Where the full library is hosted. Override with POMOTUNES_LIBRARY_URL for local testing.
     static var baseURL: URL {
         if let s = ProcessInfo.processInfo.environment["POMOTUNES_LIBRARY_URL"], let u = URL(string: s) { return u }
-        return URL(string: "https://github.com/BrianAtPosthog/pomotunes-library/releases/download/v1")!
+        return URL(string: "https://github.com/GITHUB_USER/pomotunes-library/releases/download/v1")!
     }
 
     init() { refresh() }
