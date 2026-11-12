@@ -16,7 +16,7 @@ end of each working session. Newest entries at the bottom of each section. See a
 | Cross-device sync | Not started. Design chosen (below); waiting on a Firebase project from Brian. |
 | Analytics (PostHog) | Proposed, not decided. |
 
-Repo: `/Users/brianyoung/Claudecode/PomoTunes`, `main`, ~30 commits, **not yet pushed to GitHub**.
+Repo: `/Users/brianyoung/Claudecode/PomoTunes`, `main`, ~30 commits, pushed to the private repo `BrianAtPosthog/PomoTunes`.
 
 ## Scope
 
@@ -136,8 +136,6 @@ Accessibility permission), Do Not Disturb automation.
 
 ## Open items (waiting on Brian)
 
-1. `gh auth login`, push the repo, run `scripts/make-library-release.sh`, and tell Claude the
-   GitHub username so `LibraryStore.baseURL` points at the real release.
 2. Create the Firebase project (Firestore, test mode) and drop `GoogleService-Info.plist`
    into `PomoTunes/`; then sync gets built.
 3. Spotify developer app Client ID (redirect `pomotunes://spotify-callback`) for phone control.

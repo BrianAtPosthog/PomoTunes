@@ -67,6 +67,6 @@ screen size so the apps feel like one product.
 catalog. `scripts/generate-library.py` turns the catalog into `PomoCore/.../LibraryCatalog.swift`,
 copies the starter tracks into `Shared/Resources/Library` (bundled in the Mac and iPhone apps),
 and writes `CREDITS.md`. `scripts/make-library-release.sh` assembles the downloadable tracks and
-publishes them as GitHub release `library-v1`; `LibraryStore.baseURL` must point at that release.
+publishes them as release `v1` of the public repo `BrianAtPosthog/pomotunes-library`; `LibraryStore.baseURL` must point at that release.
 Sources, licenses, and provenance: see CREDITS.md. Lo-fi: 35 tracks / 104 min; piano: 37 / 108 min;
 16 tracks (60 min, 43 MB) are bundled, the rest download on demand.
