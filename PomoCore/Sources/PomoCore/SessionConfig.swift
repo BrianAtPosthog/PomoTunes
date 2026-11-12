@@ -16,6 +16,10 @@ public struct SessionConfig: Codable, Equatable, Sendable {
     public var countdownDings = true
     /// Fade the music out over the last 10 seconds of every phase.
     public var fadeMusicAtEnd = true
+    /// Turn on Do Not Disturb (via a Shortcut on the Mac) for every focus phase.
+    public var dndDuringFocus = true
+    /// Mac only: keep an icon in the Dock even when the window is closed.
+    public var showDockIcon = false
     public var focusPickID: UUID?
     /// nil means "pause the focus music during breaks".
     public var breakPickID: UUID?

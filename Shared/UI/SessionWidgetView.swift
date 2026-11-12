@@ -106,9 +106,10 @@ struct SessionWidgetView: View {
             progress
 
             HStack {
-                Text("Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros)")
+                Text(state.taskTitle.map { "\($0)" } ?? "Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
                 Spacer()
                 dots
             }

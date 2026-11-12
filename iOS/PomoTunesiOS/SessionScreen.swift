@@ -55,6 +55,10 @@ struct SessionScreen: View {
 
             PomodoroDots(current: state.currentPomodoro, total: state.totalPomodoros, phase: state.phase, accent: accent, size: 10)
 
+            if let title = state.taskTitle, !title.isEmpty {
+                Label(title, systemImage: "checklist").font(.callout).lineLimit(1)
+            }
+
             HStack(spacing: 10) {
                 Image(systemName: "music.note").foregroundStyle(accent)
                 Text(model.nowPlaying.isEmpty ? "No music" : model.nowPlaying)

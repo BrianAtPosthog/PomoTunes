@@ -22,6 +22,9 @@ public final class PomodoroEngine {
     @ObservationIgnored public var onStop: (() -> Void)?
     /// Fired once per second while a running phase has 10...1 seconds left.
     @ObservationIgnored public var onCountdownTick: ((_ secondsLeft: Int) -> Void)?
+    /// A focus block ran to its natural end (not skipped). Hosts log it against the task.
+    @ObservationIgnored public var onFocusCompleted: ((_ startedAt: Date, _ endedAt: Date, _ taskID: Int64?) -> Void)?
+    @ObservationIgnored private var focusStartedAt: Date?
     @ObservationIgnored private var lastCountdownKey: String?
 
     @ObservationIgnored private var ticker: Timer?
@@ -48,10 +51,10 @@ public final class PomodoroEngine {
 
     // MARK: Controls
 
-    public func start() {
+    public func start(taskID: Int64? = nil, taskTitle: String? = nil) {
         config.save(to: configDefaults)
         now = Date()
-        state = TimerState(phase: .idle, currentPomodoro: 1, totalPomodoros: config.pomodoroCount)
+        state = TimerState(phase: .idle, currentPomodoro: 1, totalPomodoros: config.pomodoroCount, taskID: taskID, taskTitle: taskTitle)
         enter(.focus, duration: focusSeconds)
         startTicking()
         log("session started: \(config.pomodoroCount) × \(focusSeconds)s focus / \(breakSeconds)s break")
@@ -91,16 +94,25 @@ public final class PomodoroEngine {
 
     public func togglePause() { state.isRunning ? pause() : resume() }
 
+    /// Changes (or clears) the task mid-session; the next completed focus block is logged to it.
+    public func setTask(id: Int64?, title: String?) {
+        state.taskID = id
+        state.taskTitle = title
+        publish()
+    }
+
     public func skip() {
         guard state.isActive else { return }
         log("skipped \(state.phase.rawValue)")
         now = Date()
+        focusStartedAt = nil   // a skipped focus block doesn't count
         advance()
     }
 
     /// Stops everything and returns to the setup screen.
     public func reset() {
         stopTicking()
+        focusStartedAt = nil
         if debugDurations?.focus == 45, debugDurations?.breakTime == 20 { debugDurations = nil }   // demo over
         state = TimerState()
         onStop?()
@@ -162,6 +174,10 @@ public final class PomodoroEngine {
     private func advance() {
         switch state.phase {
         case .focus:
+            if let startedAt = focusStartedAt {
+                focusStartedAt = nil
+                onFocusCompleted?(startedAt, now, state.taskID)
+            }
             if state.currentPomodoro >= state.totalPomodoros {
                 finish()
             } else {
@@ -185,6 +201,7 @@ public final class PomodoroEngine {
         state.remainingSeconds = duration
         state.phaseEnd = now.addingTimeInterval(Double(duration))
         state.isRunning = true
+        if phase == .focus { focusStartedAt = now }
         onEnterPhase?(phase)
         publish()
         log("→ \(phase.rawValue) (\(duration)s), pomodoro \(state.currentPomodoro)/\(state.totalPomodoros)")
@@ -205,6 +222,7 @@ public final class PomodoroEngine {
     /// Moves the current phase's end into the past, as if time had passed while suspended.
     public func rewindForTesting(seconds: TimeInterval) {
         state.phaseEnd = state.phaseEnd?.addingTimeInterval(-seconds)
+        focusStartedAt = focusStartedAt?.addingTimeInterval(-seconds)
     }
 
     /// Runs one timer tick immediately.

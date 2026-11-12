@@ -43,6 +43,9 @@ struct WatchSessionView: View {
                 PomodoroDots(current: state.currentPomodoro, total: state.totalPomodoros, phase: state.phase, accent: accent, size: 6)
                 Text("\(state.currentPomodoro)/\(state.totalPomodoros)").font(.caption2).foregroundStyle(.secondary)
             }
+            if let title = state.taskTitle, !title.isEmpty {
+                Text(title).font(.caption2).lineLimit(1).foregroundStyle(.secondary)
+            }
 
             HStack(spacing: 8) {
                 Button { model.send(state.isRunning ? .pause : .resume) } label: {

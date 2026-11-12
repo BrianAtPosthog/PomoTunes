@@ -101,7 +101,8 @@ struct LockScreenSessionView: View {
                         .font(.system(size: 36, weight: .light, design: .rounded)).monospacedDigit()
                 }
                 HStack(spacing: 8) {
-                    Text("Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros)")
+                    Text(state.taskTitle.isEmpty ? "Pomodoro \(state.currentPomodoro) of \(state.totalPomodoros)" : state.taskTitle)
+                        .lineLimit(1)
                     if !state.nowPlaying.isEmpty {
                         Text("·")
                         Label(state.nowPlaying, systemImage: "music.note").lineLimit(1)

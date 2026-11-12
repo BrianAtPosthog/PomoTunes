@@ -43,6 +43,12 @@ struct FooterBar: View {
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
+            Button {
+                model.showMainWindow()
+            } label: { Label("Tasks", systemImage: "checklist") }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .help("Open the PomoTunes window with your tasks and stats")
             Spacer()
             Button("Quit") { NSApplication.shared.terminate(nil) }
                 .buttonStyle(.plain)

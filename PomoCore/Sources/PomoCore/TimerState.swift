@@ -47,11 +47,15 @@ public struct TimerState: Codable, Equatable, Sendable {
     public var currentPomodoro = 0
     public var totalPomodoros = 0
     public var updatedAt = Date()
+    /// The task this session is running against, if any (shown on every screen).
+    public var taskID: Int64?
+    public var taskTitle: String?
 
     public static let storageKey = "timerState"
 
     public init(phase: Phase = .idle, isRunning: Bool = false, phaseEnd: Date? = nil, remainingSeconds: Int = 0,
-                phaseDuration: Int = 0, currentPomodoro: Int = 0, totalPomodoros: Int = 0, updatedAt: Date = Date()) {
+                phaseDuration: Int = 0, currentPomodoro: Int = 0, totalPomodoros: Int = 0, updatedAt: Date = Date(),
+                taskID: Int64? = nil, taskTitle: String? = nil) {
         self.phase = phase
         self.isRunning = isRunning
         self.phaseEnd = phaseEnd
@@ -60,6 +64,8 @@ public struct TimerState: Codable, Equatable, Sendable {
         self.currentPomodoro = currentPomodoro
         self.totalPomodoros = totalPomodoros
         self.updatedAt = updatedAt
+        self.taskID = taskID
+        self.taskTitle = taskTitle
     }
 
     public var isActive: Bool { phase == .focus || phase.isBreak }

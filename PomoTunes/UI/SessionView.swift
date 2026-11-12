@@ -63,6 +63,14 @@ struct SessionView: View {
 
             PomodoroDots(current: state.currentPomodoro, total: state.totalPomodoros, phase: state.phase, accent: accent)
 
+            if let title = state.taskTitle, !title.isEmpty {
+                HStack(spacing: 6) {
+                    Image(systemName: "checklist").foregroundStyle(accent)
+                    Text(title).lineLimit(1)
+                }
+                .font(.callout)
+            }
+
             nowPlaying
 
             HStack(spacing: 10) {

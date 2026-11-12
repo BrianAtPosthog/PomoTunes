@@ -54,6 +54,11 @@ enum DebugHooks {
             engine.config.breathingSeconds = Int(ProcessInfo.processInfo.environment["POMOTUNES_BREATHING_SECONDS"] ?? "") ?? 40
         }
         engine.config.focusPickID = nil
+        var taskID: Int64? = nil, taskTitle: String? = nil
+        if let title = ProcessInfo.processInfo.environment["POMOTUNES_TASK"], let t = model.addTask(title: title, by: "debug") {
+            taskID = t.id; taskTitle = t.title
+            print("[debug] task #\(t.id) '\(t.title)' db=\(model.tasks?.path ?? "-")")
+        }
         engine.config.breakPickID = nil
         if parts.count >= 4, let pick = model.library.add(parts[3]) { engine.config.focusPickID = pick.id }
         if parts.count >= 5, let pick = model.library.add(parts[4]) { engine.config.breakPickID = pick.id }
@@ -69,7 +74,13 @@ enum DebugHooks {
         if let s = ProcessInfo.processInfo.environment["POMOTUNES_SKIP_TRACK_AT"], let at = Double(s) {
             DispatchQueue.main.asyncAfter(deadline: .now() + at) { model.skipTrack(); print("[debug] skip track") }
         }
-        model.startSession()
+        if let taskID { model.startSession(taskID: taskID, taskTitle: taskTitle) } else { model.startSession() }
+        if ProcessInfo.processInfo.environment["POMOTUNES_OPEN_WINDOW"] != nil { model.showMainWindow() }
+        let logFocus = model.engine.onFocusCompleted
+        model.engine.onFocusCompleted = { [weak model] start, end, task in
+            logFocus?(start, end, task)   // the app's own logging
+            print("[debug] focus logged: \(Int(end.timeIntervalSince(start)))s task=\(task.map(String.init) ?? "none") stats today=\(model?.stats.pomodorosToday ?? -1)")
+        }
         // Periodically report music state so playback can be verified from the log.
         Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { _ in
             MainActor.assumeIsolated {

@@ -121,6 +121,7 @@
 		E5D1653CD904B7767089D31C /* lofi-holiznacc0-a-little-shade.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CCF0B7B18CB678E01F45DC17 /* lofi-holiznacc0-a-little-shade.m4a */; };
 		E6975DF34BFE2C15477FB82F /* WebPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B589B4298DA22E606879BCAC /* WebPlayer.swift */; };
 		E907FBA0CBD1C81DFC770662 /* BreathingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE081916C59BD793E040F8A8 /* BreathingView.swift */; };
+		EC9FBA0ED2A813077E44749F /* MainWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ACE44CCBFFBD8D29A8CD83F /* MainWindow.swift */; };
 		EF210468C0431B987A2F835C /* SessionWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453A5E6D3EF81979F81E02FD /* SessionWidgetView.swift */; };
 		F13402F19E1E51A703BF3244 /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D6BAF2AA52ADFE699E9C2346 /* WatchConnectivity.framework */; };
 		F435DB4DE2AE4EDB5E9F2214 /* WatchSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A5634941041ABADEF199C8C /* WatchSessionView.swift */; };
@@ -223,6 +224,7 @@
 		645003152BDF30B2533A6AA2 /* SetupScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupScreen.swift; sourceTree = "<group>"; };
 		655F6DB253B18B06628F1A07 /* SessionActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionActivity.swift; sourceTree = "<group>"; };
 		6584605BCF19BFB2DE6E2373 /* SessionScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionScreen.swift; sourceTree = "<group>"; };
+		6ACE44CCBFFBD8D29A8CD83F /* MainWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindow.swift; sourceTree = "<group>"; };
 		6C4666E5204515D5921A5C93 /* lofi-holiznacc0-dream-pop.m4a */ = {isa = PBXFileReference; path = "lofi-holiznacc0-dream-pop.m4a"; sourceTree = "<group>"; };
 		6CF133BF557FD01071FF9DE3 /* AmbientPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientPlayer.swift; sourceTree = "<group>"; };
 		6FA6063C2AC3AC6BF3F8132F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -509,6 +511,7 @@
 			isa = PBXGroup;
 			children = (
 				E41A14D1129B690238098911 /* BreathingPanel.swift */,
+				6ACE44CCBFFBD8D29A8CD83F /* MainWindow.swift */,
 				4470F40F3E5798F825EE077E /* MenuBarLabel.swift */,
 				21598420E5C4343C1356434B /* PopoverView.swift */,
 				E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */,
@@ -826,6 +829,7 @@
 				A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */,
 				A25A8C4FBA7E3759609CEDCA /* LibraryPlayer.swift in Sources */,
 				937B661F635725F8807311AA /* LibraryStore.swift in Sources */,
+				EC9FBA0ED2A813077E44749F /* MainWindow.swift in Sources */,
 				3B2BCDE5478D0DA2C0280A3A /* MenuBarLabel.swift in Sources */,
 				3621823550E0080F154B5FEF /* MusicController.swift in Sources */,
 				13219DF07B2DCBF59A7BAE25 /* MusicLibrary.swift in Sources */,

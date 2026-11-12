@@ -26,8 +26,14 @@ final class LinkParsingTests: XCTestCase {
 
 @MainActor
 final class EngineTests: XCTestCase {
+    /// Fresh defaults per test so saved settings don't leak between tests.
+    private func makeEngine() -> PomodoroEngine {
+        let suite = "PomoCoreTests-\(UUID().uuidString)"
+        return PomodoroEngine(defaults: UserDefaults(suiteName: suite)!, configDefaults: UserDefaults(suiteName: suite + "-config")!)
+    }
+
     func testFullSessionRunsFocusBreakFocusThenFinishes() {
-        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        let engine = makeEngine()
         engine.config.pomodoroCount = 2
         engine.debugDurations = (focus: 10, breakTime: 5)
         var phases: [Phase] = []
@@ -46,7 +52,7 @@ final class EngineTests: XCTestCase {
     }
 
     func testPauseKeepsRemaining() {
-        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        let engine = makeEngine()
         engine.debugDurations = (focus: 60, breakTime: 5)
         engine.start()
         engine.pause()
@@ -59,7 +65,7 @@ final class EngineTests: XCTestCase {
     }
 
     func testCatchUpAdvancesThroughMissedPhases() {
-        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        let engine = makeEngine()
         engine.config.pomodoroCount = 3
         engine.debugDurations = (focus: 10, breakTime: 5)
         engine.start()
@@ -76,7 +82,7 @@ final class EngineTests: XCTestCase {
     }
 
     func testUpcomingPhaseEnds() {
-        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        let engine = makeEngine()
         engine.config.pomodoroCount = 2
         engine.debugDurations = (focus: 10, breakTime: 5)
         engine.start()
@@ -87,7 +93,7 @@ final class EngineTests: XCTestCase {
     }
 
     func testLongBreakEveryTwo() {
-        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        let engine = makeEngine()
         engine.config.pomodoroCount = 4
         engine.config.longBreakEvery = 2
         engine.config.longBreakMinutes = 15
@@ -105,7 +111,7 @@ final class EngineTests: XCTestCase {
     }
 
     func testCountdownTicksFireOncePerSecondInTheLastTen() {
-        let engine = PomodoroEngine(defaults: UserDefaults(suiteName: "PomoCoreTests")!)
+        let engine = makeEngine()
         engine.debugDurations = (focus: 30, breakTime: 5)
         var ticks: [Int] = []
         engine.onCountdownTick = { ticks.append($0) }
@@ -117,6 +123,25 @@ final class EngineTests: XCTestCase {
         engine.rewindForTesting(seconds: 1)    // 7 s left
         engine.tickForTesting()
         XCTAssertEqual(ticks, [8, 7])
+    }
+
+    func testFocusCompletionIsLoggedWithTheTask() {
+        let engine = makeEngine()
+        engine.config.pomodoroCount = 2
+        engine.debugDurations = (focus: 10, breakTime: 5)
+        var logged: [(Int, Int64?)] = []
+        engine.onFocusCompleted = { start, end, task in logged.append((Int(end.timeIntervalSince(start).rounded()), task)) }
+        engine.start(taskID: 7, taskTitle: "Write tests")
+        XCTAssertEqual(engine.state.taskTitle, "Write tests")
+        engine.rewindForTesting(seconds: 10)
+        engine.catchUp()                       // focus 1 completes naturally
+        XCTAssertEqual(logged.count, 1)
+        XCTAssertEqual(logged[0].0, 10)
+        XCTAssertEqual(logged[0].1, 7)
+        engine.skip()                          // break -> focus 2
+        engine.skip()                          // focus 2 skipped: not logged
+        XCTAssertEqual(engine.state.phase, .finished)
+        XCTAssertEqual(logged.count, 1)
     }
 
     func testClockFormat() {

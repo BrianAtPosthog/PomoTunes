@@ -15,6 +15,7 @@ struct SessionActivityAttributes: ActivityAttributes {
         var currentPomodoro: Int
         var totalPomodoros: Int
         var nowPlaying: String
+        var taskTitle: String
 
         init(state: TimerState, nowPlaying: String) {
             phase = state.phase
@@ -24,6 +25,7 @@ struct SessionActivityAttributes: ActivityAttributes {
             phaseDuration = state.phaseDuration
             currentPomodoro = state.currentPomodoro
             totalPomodoros = state.totalPomodoros
+            taskTitle = state.taskTitle ?? ""
             self.nowPlaying = nowPlaying
         }
 
