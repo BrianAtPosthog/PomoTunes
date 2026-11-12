@@ -18,6 +18,16 @@ enum DebugHooks {
         guard env["POMOTUNES_AUTOSTART"] != nil || env["POMOTUNES_SNAPSHOT_DIR"] != nil || env["POMOTUNES_EXIT_AFTER"] != nil else { return }
         setlinebuf(stdout)   // so logs show up immediately when piped to a file
         if env["POMOTUNES_RESET_ONBOARDING"] != nil { Onboarding.seen = false }
+        if env["POMOTUNES_PROBE_SHORTCUTS"] != nil {
+            let p = Process()
+            p.executableURL = URL(fileURLWithPath: "/usr/bin/shortcuts")
+            p.arguments = ["list"]
+            let out = Pipe(); p.standardOutput = out; p.standardError = out
+            do { try p.run(); p.waitUntilExit()
+                 let text = String(decoding: out.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+                 print("[probe] shortcuts list exit=\(p.terminationStatus) lines=\(text.split(separator: "\n").count) first=\(text.split(separator: "\n").first.map(String.init) ?? "-")")
+            } catch { print("[probe] shortcuts failed: \(error)") }
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             let model = AppModel.shared
             let engine = model.engine

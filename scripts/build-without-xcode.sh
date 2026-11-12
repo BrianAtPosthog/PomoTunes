@@ -22,6 +22,7 @@ swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macosx14.0 -sdk
   -o "$OUT/Contents/MacOS/PomoTunes" \
   PomoTunes/*.swift PomoTunes/*/*.swift Shared/*/*.swift
 cp Shared/Resources/Library/*.m4a "$OUT/Contents/Resources/"
+cp PomoTunes/Resources/Shortcuts/*.shortcut "$OUT/Contents/Resources/"
 # 3. The MCP helper, next to the app binary.
 swiftc -O -swift-version 5 -target arm64-apple-macosx14.0 -sdk "$SDK" -o "$OUT/Contents/MacOS/pomotunes-mcp" Tools/pomotunes-mcp/main.swift
 cat > "$OUT/Contents/Info.plist" <<PLIST

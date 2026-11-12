@@ -52,6 +52,23 @@ struct SetupView: View {
                 Toggle("Fade the music out at the end", isOn: $engine.config.fadeMusicAtEnd)
                     .toggleStyle(.checkbox)
                     .font(.callout)
+                Toggle("Do Not Disturb during focus", isOn: $engine.config.dndDuringFocus)
+                    .toggleStyle(.checkbox)
+                    .font(.callout)
+                if engine.config.dndDuringFocus {
+                    HStack(spacing: 6) {
+                        if model.focusMode.installed {
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                            Text("Focus shortcuts installed").font(.caption).foregroundStyle(.secondary)
+                        } else {
+                            Image(systemName: "exclamationmark.circle").foregroundStyle(.orange)
+                            Text("Needs two Shortcuts").font(.caption).foregroundStyle(.secondary)
+                            Button("Install…") { model.focusMode.install() }.font(.caption).buttonStyle(.link)
+                        }
+                        Button { model.focusMode.refresh() } label: { Image(systemName: "arrow.clockwise") }.buttonStyle(.plain).font(.caption)
+                    }
+                    if let err = model.focusMode.lastError { Text(err).font(.caption2).foregroundStyle(.red) }
+                }
             }
 
             section("Breaks") {

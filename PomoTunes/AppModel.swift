@@ -17,6 +17,7 @@ final class AppModel {
     let tasks: TaskStore? = try? TaskStore(path: TaskStore.defaultPath())
     @ObservationIgnored private lazy var mainWindow = MainWindowController(model: self)
     @ObservationIgnored private lazy var control = ControlServer(model: self)
+    let focusMode = FocusModeController()
 
     /// Cached task lists; call `reloadTasks()` after any change.
     private(set) var openTasks: [PomoTask] = []
@@ -28,16 +29,20 @@ final class AppModel {
     init() {
         engine.onEnterPhase = { [unowned self] phase in
             music.apply(phase: phase)
+            if engine.config.dndDuringFocus { focusMode.set(phase == .focus) }
             if let window = BreathingWindow.current(state: engine.state, style: engine.config.breathing, seconds: engine.config.breathingSeconds, now: engine.now) {
                 breathingPanel.show(window: window, engine: engine)
             } else {
                 breathingPanel.close()
             }
         }
-        engine.onPlaybackChange = { [unowned self] playing in music.setPlaying(playing) }
+        engine.onPlaybackChange = { [unowned self] playing in
+            music.setPlaying(playing)
+            if engine.config.dndDuringFocus { focusMode.set(playing && engine.state.phase == .focus) }
+        }
         engine.onNotify = { title, body in Notifier.shared.notify(title: title, body: body) }
         engine.onPublish = { _ in WidgetCenter.shared.reloadAllTimelines() }
-        engine.onStop = { [unowned self] in music.stop(); breathingPanel.close() }
+        engine.onStop = { [unowned self] in music.stop(); breathingPanel.close(); focusMode.set(false) }
         engine.onFocusCompleted = { [unowned self] start, end, taskID in
             try? tasks?.logPomodoro(taskID: taskID, startedAt: start, endedAt: end)
             reloadTasks()

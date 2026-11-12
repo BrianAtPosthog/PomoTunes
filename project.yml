@@ -32,6 +32,8 @@ targets:
       - Shared/Music
       - path: Shared/Resources/Library
         buildPhase: resources
+      - path: PomoTunes/Resources/Shortcuts
+        buildPhase: resources
     dependencies:
       - package: PomoCore
       - target: PomoTunesWidget
