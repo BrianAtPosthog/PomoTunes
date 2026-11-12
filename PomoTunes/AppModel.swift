@@ -16,6 +16,7 @@ final class AppModel {
     private let breathingPanel = BreathingPanel()
     let tasks: TaskStore? = try? TaskStore(path: TaskStore.defaultPath())
     @ObservationIgnored private lazy var mainWindow = MainWindowController(model: self)
+    @ObservationIgnored private lazy var control = ControlServer(model: self)
 
     /// Cached task lists; call `reloadTasks()` after any change.
     private(set) var openTasks: [PomoTask] = []
@@ -47,6 +48,7 @@ final class AppModel {
             if engine.config.countdownDings { Chime.shared.countdown(secondsLeft: left) }
             if ProcessInfo.processInfo.environment["POMOTUNES_LOG"] != nil { print("[chime] \(left)") }
         }
+        control.start()
     }
 
     func startSession(taskID: Int64? = nil, taskTitle: String? = nil) {

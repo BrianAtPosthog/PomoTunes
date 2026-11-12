@@ -22,6 +22,8 @@ swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macosx14.0 -sdk
   -o "$OUT/Contents/MacOS/PomoTunes" \
   PomoTunes/*.swift PomoTunes/*/*.swift Shared/*/*.swift
 cp Shared/Resources/Library/*.m4a "$OUT/Contents/Resources/"
+# 3. The MCP helper, next to the app binary.
+swiftc -O -swift-version 5 -target arm64-apple-macosx14.0 -sdk "$SDK" -o "$OUT/Contents/MacOS/pomotunes-mcp" Tools/pomotunes-mcp/main.swift
 cat > "$OUT/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -46,6 +48,7 @@ cat > dist/dev.entitlements <<ENT
 <plist version="1.0"><dict>
   <key>com.apple.security.app-sandbox</key><true/>
   <key>com.apple.security.network.client</key><true/>
+  <key>com.apple.security.network.server</key><true/>
   <key>com.apple.security.automation.apple-events</key><true/>
   <key>com.apple.security.temporary-exception.apple-events</key><array><string>com.spotify.client</string></array>
 </dict></plist>

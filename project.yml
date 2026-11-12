@@ -36,6 +36,11 @@ targets:
       - package: PomoCore
       - target: PomoTunesWidget
         embed: true
+      - target: pomotunes-mcp
+        embed: true
+        codeSign: true
+        copy:
+          destination: executables
       - sdk: AVFoundation.framework
       - sdk: WidgetKit.framework
       - sdk: WebKit.framework
@@ -45,6 +50,7 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
+        com.apple.security.network.server: true      # localhost control API for the MCP helper
         # Drive the Spotify desktop app with Apple Events (play/pause).
         com.apple.security.automation.apple-events: true
         com.apple.security.temporary-exception.apple-events:
@@ -198,3 +204,16 @@ targets:
         TARGETED_DEVICE_FAMILY: "4"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  # ---------- MCP helper (stdio JSON-RPC → the app's localhost API) ----------
+  pomotunes-mcp:
+    type: tool
+    platform: macOS
+    sources:
+      - Tools/pomotunes-mcp
+    settings:
+      base:
+        PRODUCT_NAME: pomotunes-mcp
+        PRODUCT_BUNDLE_IDENTIFIER: com.brianyoung.pomotunes.mcp
+        SKIP_INSTALL: true
+        ENABLE_HARDENED_RUNTIME: true

@@ -35,6 +35,7 @@
 		259C64E41B98BEF868C3F06B /* lofi-holiznacc0-dream-pop.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6C4666E5204515D5921A5C93 /* lofi-holiznacc0-dream-pop.m4a */; };
 		2C69B4062C002F388B2A7BEB /* piano-kimiko-ishizaka-goldberg-variations-variatio-13-a-2-clav.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 37D058552B51508847ED1B9C /* piano-kimiko-ishizaka-goldberg-variations-variatio-13-a-2-clav.m4a */; };
 		2E5BAD2F94E93374CA9FDBFB /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4068CE2959174FD1BA0653D /* OnboardingView.swift */; };
+		2EB282056F88888FB87E956D /* pomotunes-mcp in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = E9E13895091817925B341806 /* pomotunes-mcp */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		2F688FB851B5FFA9153EBFBC /* piano-kimiko-ishizaka-goldberg-variations-aria.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 73A5A2F63D2A18D49299E87A /* piano-kimiko-ishizaka-goldberg-variations-aria.m4a */; };
 		3621823550E0080F154B5FEF /* MusicController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501281647ED0D0127630A862 /* MusicController.swift */; };
 		3967D543D8CADBB014F5D6A3 /* piano-kimiko-ishizaka-goldberg-variations-variatio-15-a-1-clav-canone-alla-quinta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3F60D53918812B8B48EA26D2 /* piano-kimiko-ishizaka-goldberg-variations-variatio-15-a-1-clav-canone-alla-quinta.m4a */; };
@@ -93,6 +94,7 @@
 		A1994E7B6978701890613748 /* PomoTunesWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BFE43C9F61A3E17D964BFE6 /* PomoTunesWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		A19B740A8A37BA2E2428858C /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FF9A8ADE8CEBB9DDDACB4B5 /* AVFoundation.framework */; };
 		A25A8C4FBA7E3759609CEDCA /* LibraryPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735D5E1ADF08347C087A711B /* LibraryPlayer.swift */; };
+		A41EF038177FDE48216147BA /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C40E93F90848F24F701B2C /* main.swift */; };
 		A4BA91556A845B987E45590E /* SyncMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 004D8AEF7AEF41D5D8531380 /* SyncMessages.swift */; };
 		A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1395A787315B0480D4D8839 /* DebugHooks.swift */; };
 		A894851E0D8192AC90D7B773 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6FA6063C2AC3AC6BF3F8132F /* Assets.xcassets */; };
@@ -128,6 +130,7 @@
 		F629B1714C17576F09A1D745 /* PomoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9D47316485F2F5B648D6FFD6 /* PomoCore */; };
 		F73A67A7B756E9FE64C3733B /* lofi-holiznacc0-everything-you-ever-dreamed.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9F16297C02451B20460D4B5F /* lofi-holiznacc0-everything-you-ever-dreamed.m4a */; };
 		FA5F3A0B0E14CE3D914F5EE1 /* PomoTunesWidgetiOS.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8D99508E09BEAE13A5C3A73F /* PomoTunesWidgetiOS.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FAC43CE46A1E1778EA0FC8E5 /* ControlServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2B343D07B25DEC6F6AC9F6 /* ControlServer.swift */; };
 		FBE42ED840B7B8274BB5F064 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 493312D010E975BA493D722A /* WidgetKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -146,6 +149,13 @@
 			remoteGlobalIDString = DCBD8C64D0C57C0F6373BADE;
 			remoteInfo = PomoTunesWidgetiOS;
 		};
+		6EB748FB72C5568D44BDDA98 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E2FE4E5CC99BF629D49A8018 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D4422F71BFB6D1D71FFBE011;
+			remoteInfo = "pomotunes-mcp";
+		};
 		ADB236EDE79E9CDE0583A35C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = E2FE4E5CC99BF629D49A8018 /* Project object */;
@@ -156,6 +166,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		870FA6A4021DAEE1FBEEDC7A /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				2EB282056F88888FB87E956D /* pomotunes-mcp in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		8CF0C65B0B118501E235A000 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -249,6 +270,7 @@
 		A979BF83779E0867160A365C /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		AAD9C7F39CCE66CD44BE6C0F /* piano-kimiko-ishizaka-goldberg-variations-variatio-21-canone-alla-settima.m4a */ = {isa = PBXFileReference; path = "piano-kimiko-ishizaka-goldberg-variations-variatio-21-canone-alla-settima.m4a"; sourceTree = "<group>"; };
 		B589B4298DA22E606879BCAC /* WebPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPlayer.swift; sourceTree = "<group>"; };
+		BA2B343D07B25DEC6F6AC9F6 /* ControlServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlServer.swift; sourceTree = "<group>"; };
 		BB29C1CCA2E79420720C25C1 /* SessionLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLiveActivityView.swift; sourceTree = "<group>"; };
 		BB59573D0CA23AEF8BB826B3 /* PomoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PomoCore; path = PomoCore; sourceTree = SOURCE_ROOT; };
 		C428C9D3A3B1588AEA436EE0 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
@@ -261,8 +283,10 @@
 		E0E47949387D5200D75FA603 /* PomoTunesiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PomoTunesiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E41A14D1129B690238098911 /* BreathingPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingPanel.swift; sourceTree = "<group>"; };
 		E4A9DE789DE8A308F0A77EF5 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		E9E13895091817925B341806 /* pomotunes-mcp */ = {isa = PBXFileReference; includeInIndex = 0; path = "pomotunes-mcp"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F2B060367A6391980F6939EA /* lofi-lee-rosevere-not-alone.m4a */ = {isa = PBXFileReference; path = "lofi-lee-rosevere-not-alone.m4a"; sourceTree = "<group>"; };
 		F7CD8D21961880BE0FD64080 /* Chime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Chime.swift; sourceTree = "<group>"; };
+		F9C40E93F90848F24F701B2C /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		FA9498969C4E04684B6CC716 /* PomoTunesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomoTunesWidget.swift; sourceTree = "<group>"; };
 		FE081916C59BD793E040F8A8 /* BreathingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -332,6 +356,7 @@
 				A639A34B59A00DCD5DA3EFEF /* Info.plist */,
 				142201D69AE437B4D9284D71 /* PomoTunes.entitlements */,
 				0B3FACB9165B7E6EB3CB43E1 /* PomoTunesApp.swift */,
+				FE3F5CF093415B9E4BEC28BA /* Control */,
 				8D114059D29DD691891E51B1 /* Music */,
 				B52EAFFCA25F05FD68304AEB /* Timer */,
 				C9F5DF966D5FFAB802B949A3 /* UI */,
@@ -378,9 +403,18 @@
 			path = PomoTunesWatch;
 			sourceTree = "<group>";
 		};
+		585FCF5E39F0B1562E5CB522 /* Tools */ = {
+			isa = PBXGroup;
+			children = (
+				9EA4B6E9CE6E1A8E171F5627 /* pomotunes-mcp */,
+			);
+			path = Tools;
+			sourceTree = "<group>";
+		};
 		5996A87CEFFDBBCF5C163639 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				E9E13895091817925B341806 /* pomotunes-mcp */,
 				820B0CB9DBF45E329C4E1879 /* PomoTunes.app */,
 				E0E47949387D5200D75FA603 /* PomoTunesiOS.app */,
 				3EE323C8534DBA6895468AD4 /* PomoTunesWatch.app */,
@@ -493,10 +527,19 @@
 				041B611289F58DF562FD50BE /* PomoTunes */,
 				88ACA37BE0A859ACDBC6B6FF /* PomoTunesWidget */,
 				F026A11FECE30E6F121748FA /* Shared */,
+				585FCF5E39F0B1562E5CB522 /* Tools */,
 				75DF50BBC6B3288F34F97E44 /* watchOS */,
 				653A0D69A6735973C4CFD648 /* Frameworks */,
 				5996A87CEFFDBBCF5C163639 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		9EA4B6E9CE6E1A8E171F5627 /* pomotunes-mcp */ = {
+			isa = PBXGroup;
+			children = (
+				F9C40E93F90848F24F701B2C /* main.swift */,
+			);
+			path = "pomotunes-mcp";
 			sourceTree = "<group>";
 		};
 		B52EAFFCA25F05FD68304AEB /* Timer */ = {
@@ -536,6 +579,14 @@
 				20551F887C24A885014CF54F /* UI */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		FE3F5CF093415B9E4BEC28BA /* Control */ = {
+			isa = PBXGroup;
+			children = (
+				BA2B343D07B25DEC6F6AC9F6 /* ControlServer.swift */,
+			);
+			path = Control;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -612,11 +663,13 @@
 				B6AE40AA39440CDA81FE9B51 /* Resources */,
 				15E0563BF73BE6248CF2F7BE /* Frameworks */,
 				C24CDB638807C1E3308AD09A /* Embed Foundation Extensions */,
+				870FA6A4021DAEE1FBEEDC7A /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				85E549B1053AC2ED4C023575 /* PBXTargetDependency */,
+				773071344EB7D4E128435F34 /* PBXTargetDependency */,
 			);
 			name = PomoTunes;
 			packageProductDependencies = (
@@ -625,6 +678,23 @@
 			productName = PomoTunes;
 			productReference = 820B0CB9DBF45E329C4E1879 /* PomoTunes.app */;
 			productType = "com.apple.product-type.application";
+		};
+		D4422F71BFB6D1D71FFBE011 /* pomotunes-mcp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04130AD970274D825C797E83 /* Build configuration list for PBXNativeTarget "pomotunes-mcp" */;
+			buildPhases = (
+				57D2997DB608309BC17C221A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "pomotunes-mcp";
+			packageProductDependencies = (
+			);
+			productName = "pomotunes-mcp";
+			productReference = E9E13895091817925B341806 /* pomotunes-mcp */;
+			productType = "com.apple.product-type.tool";
 		};
 		DCBD8C64D0C57C0F6373BADE /* PomoTunesWidgetiOS */ = {
 			isa = PBXNativeTarget;
@@ -670,6 +740,10 @@
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
+					D4422F71BFB6D1D71FFBE011 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					DCBD8C64D0C57C0F6373BADE = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -698,6 +772,7 @@
 				22597B9960B080C0B0AA724A /* PomoTunesiOS */,
 				DCBD8C64D0C57C0F6373BADE /* PomoTunesWidgetiOS */,
 				142725E4209B194D5DE34B09 /* PomoTunesWatch */,
+				D4422F71BFB6D1D71FFBE011 /* pomotunes-mcp */,
 			);
 		};
 /* End PBXProject section */
@@ -816,6 +891,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		57D2997DB608309BC17C221A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A41EF038177FDE48216147BA /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5EC9EB06D09FFEE78CE956A3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -825,6 +908,7 @@
 				0530217BB4F65A52F9C29AB0 /* BreathingPanel.swift in Sources */,
 				3E19A0D298F74FEBCFD55A23 /* BreathingView.swift in Sources */,
 				86E16C3FAAFD48D8EC29D86E /* Chime.swift in Sources */,
+				FAC43CE46A1E1778EA0FC8E5 /* ControlServer.swift in Sources */,
 				3D6A96FC6E0D9AA0250EBFFC /* CreditsView.swift in Sources */,
 				A631CED2A39954A525CD28AA /* DebugHooks.swift in Sources */,
 				A25A8C4FBA7E3759609CEDCA /* LibraryPlayer.swift in Sources */,
@@ -871,6 +955,11 @@
 			isa = PBXTargetDependency;
 			target = DCBD8C64D0C57C0F6373BADE /* PomoTunesWidgetiOS */;
 			targetProxy = 5482FD44318915AE2459EB43 /* PBXContainerItemProxy */;
+		};
+		773071344EB7D4E128435F34 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D4422F71BFB6D1D71FFBE011 /* pomotunes-mcp */;
+			targetProxy = 6EB748FB72C5568D44BDDA98 /* PBXContainerItemProxy */;
 		};
 		85E549B1053AC2ED4C023575 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -976,6 +1065,22 @@
 			};
 			name = Debug;
 		};
+		7F0A0BC2EDC5CC3B69ABC47C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brianyoung.pomotunes.mcp;
+				PRODUCT_NAME = "pomotunes-mcp";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 		92063DC343AEE38F1725C296 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1038,6 +1143,22 @@
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
 			name = Release;
+		};
+		A2F3036BB9270B721FA93211 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.brianyoung.pomotunes.mcp;
+				PRODUCT_NAME = "pomotunes-mcp";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
 		};
 		AE2904E5F1C13D76B4633081 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1203,6 +1324,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		04130AD970274D825C797E83 /* Build configuration list for PBXNativeTarget "pomotunes-mcp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2F3036BB9270B721FA93211 /* Debug */,
+				7F0A0BC2EDC5CC3B69ABC47C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		0EE4A7EA261D91A5DB8C93EA /* Build configuration list for PBXProject "PomoTunes" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
